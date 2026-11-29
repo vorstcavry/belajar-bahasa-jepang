@@ -780,7 +780,7 @@
       
       <!-- Baris Atas: Tombol Balik, Judul & Kontrol Persegi (Tema & Pindah Bab) -->
       <div class="header-top-row">
-        <a href="/belajar-bahasa-jepang/menu/latihan-soal/latihan-soal.html" class="btn-back-nav">
+        <a href="/menu/latihan-soal/latihan-soal.html" class="btn-back-nav">
           <span>←</span> Kembali
         </a>
 
@@ -1074,11 +1074,11 @@
       container.innerHTML = '';
 
       const earlyPairs = [
-        { label: "Bab 1 & 2", url: "/belajar-bahasa-jepang/menu/latihan-soal/bab-1-dan-2.html" },
-        { label: "Bab 3 & 4 (Aktif)", url: "/belajar-bahasa-jepang/menu/latihan-soal/bab-3-dan-4.html", current: true },
-        { label: "Bab 5 & 6", url: "/belajar-bahasa-jepang/menu/latihan-soal/bab-5-dan-6.html" },
-        { label: "Bab 7 & 8", url: "/belajar-bahasa-jepang/menu/latihan-soal/bab-7-dan-8.html" },
-        { label: "Bab 9 & 10", url: "/belajar-bahasa-jepang/menu/latihan-soal/bab-9-dan-10.html" }
+        { label: "Bab 1 & 2", url: "/menu/latihan-soal/bab-1-dan-2.html" },
+        { label: "Bab 3 & 4 (Aktif)", url: "/menu/latihan-soal/bab-3-dan-4.html", current: true },
+        { label: "Bab 5 & 6", url: "/menu/latihan-soal/bab-5-dan-6.html" },
+        { label: "Bab 7 & 8", url: "/menu/latihan-soal/bab-7-dan-8.html" },
+        { label: "Bab 9 & 10", url: "/menu/latihan-soal/bab-9-dan-10.html" }
       ];
 
       earlyPairs.forEach(item => {
@@ -1091,7 +1091,7 @@
 
       for (let i = 11; i <= 50; i++) {
         const a = document.createElement('a');
-        a.href = `/belajar-bahasa-jepang/menu/latihan-soal/bab-${i}.html`;
+        a.href = `/menu/latihan-soal/bab-${i}.html`;
         a.className = 'chapter-menu-item';
         a.innerHTML = `<span>Bab ${i}</span> <span>→</span>`;
         container.appendChild(a);
