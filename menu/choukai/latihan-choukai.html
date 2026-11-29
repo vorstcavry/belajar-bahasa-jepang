@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <base target="_blank">
+  <title>Menu Latihan Choukai JLPT N5</title>
+
+  <!-- Inisialisasi Tema Instan untuk Mencegah Efek Kedip (FOUC) -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('theme_preference');
+        if (savedTheme === 'light' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+          document.documentElement.classList.add('light-theme');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+    /* ================= TEMA DEFAULT (DARK MODE) ================= */
+    :root {
+      --primary: #818cf8;
+      --primary-dark: #6366f1;
+      --accent: #38bdf8;
+      --bg-body: #0f172a;
+      --bg-card: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-heading: #ffffff;
+      --border-color: #334155;
+      --shadow-color: rgba(0, 0, 0, 0.3);
+      --badge-bg: #1e1b4b;
+      --badge-text: #a5b4fc;
+      --toggle-btn-bg: #1e293b;
+      --toggle-btn-border: #475569;
+      --toggle-btn-text: #f8fafc;
+      --footer-bg: #1e293b;
+      --footer-border: #334155;
+      --arrow-bg: #0f172a;
+      --arrow-text: #94a3b8;
+
+      --lvl-badge-bg: linear-gradient(135deg, rgba(99, 102, 241, 0.28) 0%, rgba(56, 189, 248, 0.22) 100%);
+      --lvl-badge-color: #a5b4fc;
+      --exam-badge-bg: linear-gradient(135deg, rgba(220, 38, 38, 0.28) 0%, rgba(248, 113, 113, 0.2) 100%);
+      --exam-badge-color: #fca5a5;
+
+      --tag-basic-bg: #1e1b4b; --tag-basic-color: #a5b4fc;
+      --tag-pattern-bg: #082f49; --tag-pattern-color: #7dd3fc;
+      --tag-interactive-bg: #052e16; --tag-interactive-color: #86efac;
+      --tag-exam-bg: #451a03; --tag-exam-color: #fde68a;
+    }
+
+    /* ================= TEMA TERANG (LIGHT MODE) ================= */
+    html.light-theme, body.light-theme {
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --accent: #0284c7;
+      --bg-body: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --text-heading: #0f172a;
+      --border-color: #f1f5f9;
+      --shadow-color: rgba(100, 116, 139, 0.12);
+      --badge-bg: #e0e7ff;
+      --badge-text: #4338ca;
+      --toggle-btn-bg: #ffffff;
+      --toggle-btn-border: #cbd5e1;
+      --toggle-btn-text: #0f172a;
+      --footer-bg: #ffffff;
+      --footer-border: #e2e8f0;
+      --arrow-bg: #f8fafc;
+      --arrow-text: #94a3b8;
+
+      --lvl-badge-bg: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+      --lvl-badge-color: #4338ca;
+      --exam-badge-bg: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+      --exam-badge-color: #dc2626;
+
+      --tag-basic-bg: #eef2ff; --tag-basic-color: #4338ca;
+      --tag-pattern-bg: #e0f2fe; --tag-pattern-color: #0284c7;
+      --tag-interactive-bg: #dcfce7; --tag-interactive-color: #16a34a;
+      --tag-exam-bg: #fef3c7; --tag-exam-color: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      padding: 16px 8px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      width: 100%;
+      position: relative;
+    }
+
+    /* Top Navigation Controls */
+    .top-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 10px;
+    }
+
+    .btn-back-hub {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--toggle-btn-bg);
+      border: 1.5px solid var(--toggle-btn-border);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 8px 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 2px 8px var(--shadow-color);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-back-hub:hover {
+      transform: translateX(-3px);
+    }
+
+    .theme-toggle-btn {
+      background: var(--toggle-btn-bg);
+      border: 1.5px solid var(--toggle-btn-border);
+      color: var(--toggle-btn-text);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px var(--shadow-color);
+      font-size: 1.2rem;
+      user-select: none;
+    }
+
+    .theme-toggle-btn:hover {
+      transform: scale(1.08);
+    }
+
+    /* Header Navigasi Terpusat */
+    .header-box {
+      text-align: center;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto 28px;
+      padding: 0 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: clamp(0.72rem, 2vw, 0.8rem);
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.6px;
+      box-shadow: 0 2px 6px var(--shadow-color);
+      text-align: center;
+    }
+
+    .header-box h1 {
+      font-size: clamp(1.35rem, 4.2vw, 2.1rem);
+      font-weight: 800;
+      color: var(--text-heading);
+      line-height: 1.3;
+      margin-bottom: 10px;
+      text-align: center;
+      width: 100%;
+    }
+
+    .header-box h1 span {
+      background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-box p {
+      font-size: clamp(0.82rem, 2.8vw, 0.95rem);
+      color: var(--text-muted);
+      line-height: 1.6;
+      text-align: center;
+      max-width: 680px;
+    }
+
+    /* Grid Layout */
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    /* Level Card */
+    .level-card {
+      display: flex;
+      align-items: center;
+      background: var(--bg-card);
+      border-radius: 14px;
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 4px 10px -2px var(--shadow-color);
+      border: 1.5px solid var(--border-color);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+      width: 100%;
+    }
+
+    /* Efek Hover Desktop */
+    @media (hover: hover) {
+      .level-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--primary);
+        box-shadow: 0 12px 22px -6px var(--shadow-color);
+      }
+      .level-card:hover .action-icon {
+        background: var(--primary);
+        color: #ffffff;
+        transform: translateX(3px);
+      }
+      .level-card:hover .level-badge {
+        transform: scale(1.05);
+      }
+    }
+
+    /* Sentuhan Mobile */
+    .level-card:active {
+      transform: scale(0.98);
+      border-color: var(--primary);
+    }
+
+    /* Level Badge */
+    .level-badge {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      background: var(--lvl-badge-bg);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-right: 14px;
+      color: var(--lvl-badge-color);
+      font-weight: 800;
+      transition: transform 0.2s ease;
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+
+    .level-badge .label {
+      font-size: 0.6rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .level-badge .number {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    /* Variasi Warna Badge untuk Mock Exam */
+    .badge-exam {
+      background: var(--exam-badge-bg);
+      color: var(--exam-badge-color);
+    }
+
+    /* Content Area */
+    .level-info {
+      flex: 1;
+      min-width: 0;
+      pointer-events: none;
+    }
+
+    .tag-category {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .tag-basic { background: var(--tag-basic-bg); color: var(--tag-basic-color); }
+    .tag-pattern { background: var(--tag-pattern-bg); color: var(--tag-pattern-color); }
+    .tag-interactive { background: var(--tag-interactive-bg); color: var(--tag-interactive-color); }
+    .tag-exam { background: var(--tag-exam-bg); color: var(--tag-exam-color); }
+
+    .level-info h2 {
+      font-size: clamp(0.95rem, 3.2vw, 1.05rem);
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 4px;
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    .level-info p {
+      font-size: clamp(0.78rem, 2.5vw, 0.83rem);
+      color: var(--text-muted);
+      line-height: 1.4;
+      white-space: normal;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Action Arrow Button */
+    .action-icon {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 50%;
+      background: var(--arrow-bg);
+      color: var(--arrow-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: bold;
+      margin-left: 10px;
+      transition: all 0.2s ease;
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+
+    /* Footer & Social Section */
+    .footer-section {
+      width: 100%;
+      max-width: 1000px;
+      margin-top: 36px;
+      background: var(--footer-bg);
+      border: 1.5px solid var(--footer-border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px var(--shadow-color);
+    }
+
+    .footer-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-heading);
+      margin-bottom: 6px;
+    }
+
+    .footer-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .social-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-wa { background: #14532d; color: #4ade80; border: 1px solid #16a34a; }
+    .btn-email { background: #7f1d1d; color: #f87171; border: 1px solid #dc2626; }
+    .btn-fb { background: #1e3a8a; color: #60a5fa; border: 1px solid #2563eb; }
+    .btn-ig { background: #831843; color: #f472b6; border: 1px solid #db2777; }
+    .btn-saweria { background: #78350f; color: #fbbf24; border: 1px solid #d97706; }
+    .btn-trakteer { background: #7f1d1d; color: #f87171; border: 1px solid #dc2626; }
+    .btn-kofi { background: #075985; color: #38bdf8; border: 1px solid #0284c7; }
+
+    html.light-theme .btn-wa, body.light-theme .btn-wa { background: #dcfce7; color: #15803d; border-color: #86efac; }
+    html.light-theme .btn-email, body.light-theme .btn-email { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+    html.light-theme .btn-fb, body.light-theme .btn-fb { background: #dbeafe; color: #1d4ed8; border-color: #93c5fd; }
+    html.light-theme .btn-ig, body.light-theme .btn-ig { background: #fce7f3; color: #be185d; border-color: #f9a8d4; }
+    html.light-theme .btn-saweria, body.light-theme .btn-saweria { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+    html.light-theme .btn-trakteer, body.light-theme .btn-trakteer { background: #fee2e2; color: #dc2626; border-color: #fecaca; }
+    html.light-theme .btn-kofi, body.light-theme .btn-kofi { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+
+    .copyright {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      padding-top: 12px;
+    }
+
+    /* Responsif Layar Smartphone */
+    @media (max-width: 480px) {
+      .level-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .level-card {
+        padding: 12px 14px;
+      }
+      .level-badge {
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+        margin-right: 10px;
+      }
+      .level-badge .number {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Top Navigation Controls -->
+    <div class="top-controls">
+      <a href="/index.html" target="_self" class="btn-back-hub">
+        <span>←</span> Beranda Hub
+      </a>
+      <button class="theme-toggle-btn" id="themeToggleBtn" type="button" title="Ubah Tema">
+        <span id="themeIcon">🌙</span>
+      </button>
+    </div>
+
+    <!-- Header Section -->
+    <div class="header-box">
+      <div class="badge-top">DEVELOPED BY VORST CAVRY</div>
+      <h1>Menu Level <span>Latihan Choukai</span></h1>
+      <p>Pilih tingkatan latihan audio di bawah ini untuk melatih kepekaan telinga dari pemahaman dasar hingga simulasi ujian JLPT N5.</p>
+    </div>
+
+    <!-- Grid Level Choukai -->
+    <div class="level-grid">
+
+      <!-- LEVEL 1 -->
+      <a href="https://sites.google.com/view/vorstcavry/menu/latihan-choukai/level-1" target="_blank" rel="noopener noreferrer" class="level-card">
+        <div class="level-badge">
+          <span class="label">Lvl</span>
+          <span class="number">01</span>
+        </div>
+        <div class="level-info">
+          <span class="tag-category tag-basic">Dasar • Angka &amp; Waktu</span>
+          <h2>Pengenalan Angka, Jam &amp; Harga</h2>
+          <p>Latihan menangkap angka jam (よじ, しちじ), menit (~ぷん), nomor telepon, dan nominal uang belanja.</p>
+        </div>
+        <div class="action-icon">→</div>
+      </a>
+
+      <!-- LEVEL 2 -->
+      <a href="https://sites.google.com/view/vorstcavry/menu/latihan-choukai/level-2" target="_blank" rel="noopener noreferrer" class="level-card">
+        <div class="level-badge">
+          <span class="label">Lvl</span>
+          <span class="number">02</span>
+        </div>
+        <div class="level-info">
+          <span class="tag-category tag-pattern">Benda &amp; Posisi Letak</span>
+          <h2>Identifikasi Objek &amp; Lokasi</h2>
+          <p>Latihan membedakan penunjuk benda (Kore/Sore/Are), kepemilikan, dan letak posisi ruang (Ue, Shita, Naka).</p>
+        </div>
+        <div class="action-icon">→</div>
+      </a>
+
+      <!-- LEVEL 3 -->
+      <a href="https://sites.google.com/view/vorstcavry/menu/latihan-choukai/level-3" target="_blank" rel="noopener noreferrer" class="level-card">
+        <div class="level-badge">
+          <span class="label">Lvl</span>
+          <span class="number">03</span>
+        </div>
+        <div class="level-info">
+          <span class="tag-category tag-pattern">Aktivitas &amp; Transportasi</span>
+          <h2>Rute Gerak, Arah &amp; Kegiatan</h2>
+          <p>Latihan menyaring informasi tujuan (へ), alat kendaraan (で), teman pergi (と), serta jadwal kegiatan.</p>
+        </div>
+        <div class="action-icon">→</div>
+      </a>
+
+      <!-- LEVEL 4 -->
+      <a href="https://sites.google.com/view/vorstcavry/menu/latihan-choukai/level-4" target="_blank" rel="noopener noreferrer" class="level-card">
+        <div class="level-badge">
+          <span class="label">Lvl</span>
+          <span class="number">04</span>
+        </div>
+        <div class="level-info">
+          <span class="tag-category tag-interactive">Tugas • Kadai Rikai</span>
+          <h2>Instruksi Aksi Selanjutnya</h2>
+          <p>Mendengarkan dialog dan menentukan tindakan apa yang akan dilakukan tokoh berikutnya (このあと何をしますか).</p>
+        </div>
+        <div class="action-icon">→</div>
+      </a>
+
+      <!-- LEVEL 5 -->
+      <a href="https://sites.google.com/view/vorstcavry/menu/latihan-choukai/level-5" target="_blank" rel="noopener noreferrer" class="level-card">
+        <div class="level-badge">
+          <span class="label">Lvl</span>
+          <span class="number">05</span>
+        </div>
+        <div class="level-info">
+          <span class="tag-category tag-interactive">Poin • Point Rikai</span>
+          <h2>Menyaring Poin &amp; Jebakan Dialog</h2>
+          <p>Menjawab pertanyaan spesifik dengan menyaring kata-kata pengubah arti seperti: demo, janakute, dan chotto.</p>
+        </div>
+        <div class="action-icon">→</div>
+      </a>
+
+      <!-- LEVEL 6 -->
+      <a href="https://sites.google.com/view/vorstcavry/menu/latihan-choukai/level-6" target="_blank" rel="noopener noreferrer" class="level-card">
+        <div class="level-badge">
+          <span class="label">Lvl</span>
+          <span class="number">06</span>
+        </div>
+        <div class="level-info">
+          <span class="tag-category tag-pattern">Ungkapan • Hatsugen</span>
+          <h2>Ungkapan Bergambar &amp; Etika</h2>
+          <p>Memilih ucapan salam, izin, pemberian, atau tawaran bantuan yang tepat berdasarkan ilustrasi kondisi situasi.</p>
+        </div>
+        <div class="action-icon">→</div>
+      </a>
+
+      <!-- LEVEL 7 -->
+      <a href="https://sites.google.com/view/vorstcavry/menu/latihan-choukai/level-7" target="_blank" rel="noopener noreferrer" class="level-card">
+        <div class="level-badge">
+          <span class="label">Lvl</span>
+          <span class="number">07</span>
+        </div>
+        <div class="level-info">
+          <span class="tag-category tag-interactive">Respon Cepat • Sokuji</span>
+          <h2>Respon Cepat Spontan (即時応答)</h2>
+          <p>Mendengar satu kalimat pendek dan langsung memilih 1 dari 3 pilihan respon balasan yang paling alami.</p>
+        </div>
+        <div class="action-icon">→</div>
+      </a>
+
+      <!-- LEVEL 8 (SIMULASI UJIAN) -->
+      <a href="https://sites.google.com/view/vorstcavry/menu/latihan-choukai/level-8" target="_blank" rel="noopener noreferrer" class="level-card">
+        <div class="level-badge badge-exam">
+          <span class="label">Test</span>
+          <span class="number">08</span>
+        </div>
+        <div class="level-info">
+          <span class="tag-category tag-exam">Simulasi • Mock Test</span>
+          <h2>Simulasi Lengkap Ujian N5</h2>
+          <p>Latihan simulasi menyeluruh format ujian asli JLPT N5 lengkap dengan batas waktu dan perhitungan skor.</p>
+        </div>
+        <div class="action-icon">→</div>
+      </a>
+
+    </div>
+
+    <!-- Kontak & Donasi Section -->
+    <div class="footer-section">
+      <div class="footer-title">Hubungi Pengembang &amp; Dukung Proyek Ini</div>
+      <div class="footer-desc">Punya pertanyaan, kritik, saran, atau ingin memberikan dukungan donasi? Hubungi lewat tautan resmi berikut:</div>
+      
+      <div class="social-group">
+        <!-- WhatsApp -->
+        <a href="https://wa.me/6285726996330" target="_blank" rel="noopener noreferrer" class="social-btn btn-wa">
+          💬 WhatsApp
+        </a>
+
+        <!-- Email -->
+        <a href="mailto:vorstcavry@gmail.com" target="_blank" rel="noopener noreferrer" class="social-btn btn-email">
+          ✉️ Email
+        </a>
+
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/VorstCavry.VendyVannessa/" target="_blank" rel="noopener noreferrer" class="social-btn btn-fb">
+          🌐 Facebook
+        </a>
+
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/vorst_cavry/" target="_blank" rel="noopener noreferrer" class="social-btn btn-ig">
+          📸 Instagram
+        </a>
+      </div>
+
+      <div class="social-group">
+        <!-- Saweria -->
+        <a href="https://saweria.co/VorstCavry" target="_blank" rel="noopener noreferrer" class="social-btn btn-saweria">
+          ☕ Saweria
+        </a>
+
+        <!-- Trakteer -->
+        <a href="https://trakteer.id/vorstcavry/tip" target="_blank" rel="noopener noreferrer" class="social-btn btn-trakteer">
+          🍜 Trakteer
+        </a>
+
+        <!-- Ko-fi -->
+        <a href="https://ko-fi.com/vorstcavry" target="_blank" rel="noopener noreferrer" class="social-btn btn-kofi">
+          🍵 Ko-fi
+        </a>
+      </div>
+
+      <div class="copyright">
+        &copy; 2026 Vorst Cavry &bull; Modul Pembelajaran Interaktif Bahasa Jepang
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- 1. SINKRONISASI & PENGENDALI TEMA ---
+    const themeBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const rootHtml = document.documentElement;
+    const bodyEl = document.body;
+
+    function applyThemeState(isLight) {
+      if (isLight) {
+        rootHtml.classList.add('light-theme');
+        bodyEl.classList.add('light-theme');
+        themeIcon.textContent = '☀️';
+        try { localStorage.setItem('theme_preference', 'light'); } catch (e) {}
+      } else {
+        rootHtml.classList.remove('light-theme');
+        bodyEl.classList.remove('light-theme');
+        themeIcon.textContent = '🌙';
+        try { localStorage.setItem('theme_preference', 'dark'); } catch (e) {}
+      }
+    }
+
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('theme_preference'); } catch (e) {}
+
+    if (savedTheme === 'light' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+      applyThemeState(true);
+    } else {
+      applyThemeState(false);
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const isCurrentlyLight = rootHtml.classList.contains('light-theme') || bodyEl.classList.contains('light-theme');
+      applyThemeState(!isCurrentlyLight);
+    });
+  </script>
+
+</body>
+</html>
