@@ -1,0 +1,3569 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kamus &amp; Flashcard Kanji N4 Lengkap &amp; Prioritas</title>
+
+  <!-- Inisialisasi Tema Instan untuk Mencegah Efek Kedip (FOUC) -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('theme_preference');
+        if (savedTheme === 'light' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+          document.documentElement.classList.add('light-theme');
+        } else {
+          document.documentElement.classList.remove('light-theme');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+
+    /* ================= TEMA DEFAULT (DARK MODE) ================= */
+    :root {
+      --primary: #f87171;
+      --primary-dark: #dc2626;
+      --primary-light: #450a0a;
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f8fafc;
+      --subtext: #94a3b8;
+      --border: #334155;
+      --accent: #fbbf24;
+      --gold: #fbbf24;
+      --gold-bg: #451a03;
+      --shadow-color: rgba(0, 0, 0, 0.3);
+      --toggle-btn-bg: #1e293b;
+      --toggle-btn-border: #475569;
+      --toggle-btn-text: #f8fafc;
+      --app-header-bg: #1e293b;
+      --view-tab-bg: #0f172a;
+      --btn-priority-bg: #0f172a;
+      --btn-cat-bg: #0f172a;
+      --flip-front-bg: linear-gradient(145deg, #1e293b 0%, #450a0a 100%);
+      --flip-front-border: #7f1d1d;
+      --flip-back-bg: linear-gradient(145deg, #1e293b 0%, #451a03 100%);
+      --flip-back-border: #b45309;
+      --flip-reading-box-bg: rgba(15, 23, 42, 0.85);
+      --flip-reading-box-border: #f59e0b;
+      --flip-id-text: #fde68a;
+      --flex-back-bg: #064e3b;
+      --flex-back-border: #059669;
+      --flex-hiragana-text: #86efac;
+      --flex-meaning-bg: #052e16;
+      --flex-meaning-text: #86efac;
+      --mini-illus-bg: #450a0a;
+      --mini-illus-border: #7f1d1d;
+      --mini-illus-text: #fca5a5;
+      --btn-audio-bg: #450a0a;
+      --btn-audio-border: #991b1b;
+      --btn-audio-text: #fca5a5;
+      --footer-bg: #1e293b;
+      --footer-border: #334155;
+      --jp-font: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+    }
+
+    /* ================= TEMA TERANG (LIGHT MODE) ================= */
+    html.light-theme, body.light-theme {
+      --primary: #dc2626;
+      --primary-dark: #991b1b;
+      --primary-light: #fee2e2;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --subtext: #64748b;
+      --border: #cbd5e1;
+      --accent: #f59e0b;
+      --gold: #d97706;
+      --gold-bg: #fef3c7;
+      --shadow-color: rgba(100, 116, 139, 0.12);
+      --toggle-btn-bg: #ffffff;
+      --toggle-btn-border: #cbd5e1;
+      --toggle-btn-text: #0f172a;
+      --app-header-bg: #ffffff;
+      --view-tab-bg: #e2e8f0;
+      --btn-priority-bg: #f8fafc;
+      --btn-cat-bg: #f8fafc;
+      --flip-front-bg: linear-gradient(145deg, #ffffff 0%, #fef2f2 100%);
+      --flip-front-border: #fca5a5;
+      --flip-back-bg: linear-gradient(145deg, #ffffff 0%, #fef3c7 100%);
+      --flip-back-border: #fde68a;
+      --flip-reading-box-bg: rgba(255, 255, 255, 0.85);
+      --flip-reading-box-border: #f59e0b;
+      --flip-id-text: #92400e;
+      --flex-back-bg: #f0fdf4;
+      --flex-back-border: #86efac;
+      --flex-hiragana-text: #15803d;
+      --flex-meaning-bg: #dcfce7;
+      --flex-meaning-text: #14532d;
+      --mini-illus-bg: #fef2f2;
+      --mini-illus-border: #fca5a5;
+      --mini-illus-text: var(--primary-dark);
+      --btn-audio-bg: #fee2e2;
+      --btn-audio-border: #fca5a5;
+      --btn-audio-text: var(--primary-dark);
+      --footer-bg: #ffffff;
+      --footer-border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 60px;
+      min-height: 100vh;
+    }
+
+    /* Header Navigasi */
+    .app-header {
+      background: var(--app-header-bg);
+      border-bottom: 2px solid var(--border);
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px var(--shadow-color);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      background: var(--primary-dark);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-text {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-back-hub {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      box-shadow: 0 2px 6px var(--shadow-color);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-back-hub:hover {
+      transform: translateX(-2px);
+    }
+
+    .theme-toggle-btn {
+      background: var(--toggle-btn-bg);
+      border: 1.5px solid var(--toggle-btn-border);
+      color: var(--toggle-btn-text);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px var(--shadow-color);
+      font-size: 1.1rem;
+      user-select: none;
+    }
+
+    .theme-toggle-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .view-mode-tabs {
+      display: flex;
+      background: var(--view-tab-bg);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 3px;
+      border: 1px solid var(--border);
+    }
+
+    .btn-view-mode {
+      padding: 6px 12px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--subtext);
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-view-mode.active {
+      background: var(--card-bg);
+      color: var(--primary);
+      box-shadow: 0 2px 4px var(--shadow-color);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 16px auto;
+      padding: 0 12px;
+    }
+
+    /* Kontrol Pencarian & Filter */
+    .control-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 4px 12px var(--shadow-color);
+    }
+
+    .search-input-box {
+      width: 100%;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 14px 12px 40px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      color: var(--subtext);
+    }
+
+    /* Filter Prioritas */
+    .priority-filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-priority {
+      flex: 1;
+      min-width: 160px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--btn-priority-bg);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-priority.active {
+      background: var(--gold-bg);
+      color: var(--gold);
+      border-color: var(--accent);
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.15);
+    }
+
+    .btn-priority.all-active {
+      background: var(--primary-dark);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.2);
+    }
+
+    .category-scroll-group {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .category-scroll-group::-webkit-scrollbar {
+      display: none;
+    }
+
+    .btn-cat {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--btn-cat-bg);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .btn-cat.active {
+      background: var(--primary-dark);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* MODE 1: FLIP CARD TUNGGAL */
+    .flashcard-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      max-width: 520px;
+      margin: 20px auto;
+    }
+
+    .flip-scene {
+      width: 100%;
+      height: 310px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 20px;
+      box-shadow: 0 10px 25px -5px var(--shadow-color);
+    }
+
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      border: 2px solid var(--border);
+      background: var(--card-bg);
+    }
+
+    .flip-face-front {
+      background: var(--flip-front-bg);
+      border-color: var(--flip-front-border);
+    }
+
+    .flip-face-back {
+      background: var(--flip-back-bg);
+      border-color: var(--flip-back-border);
+      transform: rotateY(180deg);
+    }
+
+    .flip-header-meta {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .badge-mandatory {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--gold-bg);
+      color: var(--gold);
+      border: 1px solid var(--accent);
+    }
+
+    .badge-support {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--btn-cat-bg);
+      color: var(--subtext);
+      border: 1px solid var(--border);
+    }
+
+    .flip-center-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      width: 100%;
+    }
+
+    .flip-kanji-big {
+      font-family: var(--jp-font);
+      font-size: 4.8rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.1;
+      margin: 4px 0;
+      text-shadow: 0 2px 4px var(--shadow-color);
+    }
+
+    .flip-reading-box {
+      background: var(--flip-reading-box-bg);
+      border: 1px dashed var(--flip-reading-box-border);
+      border-radius: 12px;
+      padding: 8px 16px;
+      margin-bottom: 10px;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .flip-reading-text {
+      font-family: var(--jp-font);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+
+    .flip-romaji-text {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-style: italic;
+      margin-top: 2px;
+    }
+
+    .flip-id-text {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--flip-id-text);
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .flip-example-text {
+      font-family: var(--jp-font);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--subtext);
+      background: var(--bg);
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      max-width: 95%;
+    }
+
+    .flip-hint {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--subtext);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .flip-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 10px;
+    }
+
+    .btn-flash-nav {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-flash-nav:hover {
+      background: var(--bg);
+      border-color: var(--primary);
+    }
+
+    .btn-flash-audio {
+      background: var(--primary-dark);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-flash-audio:hover {
+      background: var(--primary);
+    }
+
+    .card-counter {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--subtext);
+    }
+
+    /* MODE 2: DAFTAR GRID KAMUS */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .vocab-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.2s;
+      box-shadow: 0 2px 6px var(--shadow-color);
+    }
+
+    .vocab-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(220, 38, 38, 0.15);
+    }
+
+    .vocab-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .vocab-mini-illus {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: var(--mini-illus-bg);
+      border: 1.5px solid var(--mini-illus-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--jp-font);
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--mini-illus-text);
+      flex-shrink: 0;
+    }
+
+    .vocab-text-group {
+      flex: 1;
+    }
+
+    .vocab-jp {
+      font-family: var(--jp-font);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .vocab-reading-mini {
+      font-family: var(--jp-font);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 1px;
+    }
+
+    .vocab-id {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--subtext);
+      line-height: 1.35;
+      margin-top: 3px;
+    }
+
+    .vocab-examples-mini {
+      font-size: 0.74rem;
+      color: var(--subtext);
+      margin-top: 3px;
+      font-family: var(--jp-font);
+    }
+
+    .vocab-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+      margin-top: 4px;
+    }
+
+    .btn-audio-mini {
+      background: var(--btn-audio-bg);
+      border: 1px solid var(--btn-audio-border);
+      color: var(--btn-audio-text);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .tag-category {
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: var(--btn-cat-bg);
+      color: var(--subtext);
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    /* MODE 3: GRID FLEKSIBEL */
+    .flex-header-action {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .flex-total-count {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--subtext);
+    }
+
+    .btn-flex-shuffle {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-flex-shuffle:hover {
+      border-color: var(--primary);
+      background: var(--bg);
+      color: var(--primary);
+    }
+
+    .flex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+      margin-bottom: 20px;
+    }
+
+    .flex-card {
+      perspective: 1000px;
+      height: 200px;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+    }
+
+    .flex-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+      border-radius: 16px;
+      box-shadow: 0 3px 10px var(--shadow-color);
+    }
+
+    .flex-card.flipped .flex-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flex-card-front, .flex-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 8px;
+      border: 1.5px solid var(--border);
+    }
+
+    .flex-card-front {
+      background-color: var(--card-bg);
+      transition: all 0.2s ease;
+    }
+
+    .flex-card-front:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(220, 38, 38, 0.15);
+    }
+
+    .flex-card.is-must .flex-card-front {
+      border-color: #fde68a;
+    }
+
+    .flex-card-back {
+      background-color: var(--flex-back-bg);
+      transform: rotateY(180deg);
+      border-color: var(--flex-back-border);
+    }
+
+    .flex-tag-must {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--gold-bg);
+      color: var(--gold);
+      border: 1px solid #fde68a;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .flex-kanji-char {
+      font-family: var(--jp-font);
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+      letter-spacing: 1px;
+      word-break: break-all;
+      margin-top: 8px;
+    }
+
+    .flex-hint-tap {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--subtext);
+      margin-top: 10px;
+      background: var(--bg);
+      padding: 3px 9px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .flex-visual-icon {
+      font-size: 1.8rem;
+      margin-bottom: 2px;
+      line-height: 1;
+    }
+
+    .flex-hiragana {
+      font-family: var(--jp-font);
+      font-size: 0.95rem;
+      color: var(--flex-hiragana-text);
+      font-weight: 800;
+      margin-bottom: 2px;
+      line-height: 1.2;
+    }
+
+    .flex-romaji {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-style: italic;
+      font-weight: 700;
+      margin-bottom: 4px;
+      letter-spacing: 0.3px;
+    }
+
+    .flex-meaning {
+      font-size: 0.78rem;
+      color: var(--flex-meaning-text);
+      font-weight: 700;
+      background: var(--flex-meaning-bg);
+      padding: 3px 8px;
+      border-radius: 6px;
+      max-width: 95%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      line-height: 1.2;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--subtext);
+      grid-column: 1 / -1;
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1.5px dashed var(--border);
+    }
+
+    /* Footer Section */
+    .footer-section {
+      width: 100%;
+      max-width: 1140px;
+      margin: 36px auto 0;
+      background: var(--footer-bg);
+      border: 1.5px solid var(--footer-border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px var(--shadow-color);
+    }
+
+    .footer-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .footer-desc {
+      font-size: 0.84rem;
+      color: var(--subtext);
+      margin-bottom: 16px;
+    }
+
+    .social-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-wa { background: #14532d; color: #4ade80; border: 1px solid #16a34a; }
+    .btn-email { background: #7f1d1d; color: #f87171; border: 1px solid #dc2626; }
+    .btn-fb { background: #1e3a8a; color: #60a5fa; border: 1px solid #2563eb; }
+    .btn-ig { background: #831843; color: #f472b6; border: 1px solid #db2777; }
+    .btn-saweria { background: #78350f; color: #fbbf24; border: 1px solid #d97706; }
+    .btn-trakteer { background: #7f1d1d; color: #f87171; border: 1px solid #dc2626; }
+    .btn-kofi { background: #075985; color: #38bdf8; border: 1px solid #0284c7; }
+
+    html.light-theme .btn-wa, body.light-theme .btn-wa { background: #dcfce7; color: #15803d; border-color: #86efac; }
+    html.light-theme .btn-email, body.light-theme .btn-email { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+    html.light-theme .btn-fb, body.light-theme .btn-fb { background: #dbeafe; color: #1d4ed8; border-color: #93c5fd; }
+    html.light-theme .btn-ig, body.light-theme .btn-ig { background: #fce7f3; color: #be185d; border-color: #f9a8d4; }
+    html.light-theme .btn-saweria, body.light-theme .btn-saweria { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+    html.light-theme .btn-trakteer, body.light-theme .btn-trakteer { background: #fee2e2; color: #dc2626; border-color: #fecaca; }
+    html.light-theme .btn-kofi, body.light-theme .btn-kofi { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+
+    .copyright {
+      font-size: 0.78rem;
+      color: var(--subtext);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .flex-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .flex-card {
+        height: 185px;
+      }
+      .flex-kanji-char {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-title">
+        <span class="brand-badge">KANJI N4</span>
+        <span class="brand-text">Bank Kanji Lengkap &amp; Prioritas</span>
+      </div>
+
+      <div class="header-actions">
+        <a href="/menu/kanji/kanji.html" class="btn-back-hub">
+          <span>←</span> Kembali
+        </a>
+
+        <!-- Tab Pilihan Mode Belajar (3 Mode) -->
+        <div class="view-mode-tabs">
+          <button class="btn-view-mode active" id="btnModeFlip" onclick="switchViewMode('flip')">🎴 Flashcard</button>
+          <button class="btn-view-mode" id="btnModeFlex" onclick="switchViewMode('flex')">⚡ Fleksibel</button>
+          <button class="btn-view-mode" id="btnModeList" onclick="switchViewMode('list')">📑 Kamus</button>
+        </div>
+
+        <button class="theme-toggle-btn" id="themeToggleBtn" type="button" title="Ubah Tema">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Kontrol Filter Kategori & Pencarian -->
+    <div class="control-card">
+      <div class="search-input-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Cari kanji, cara baca hiragana/romaji, atau arti..." oninput="handleSearch()">
+      </div>
+
+      <!-- Filter Prioritas (Wajib vs Semua) -->
+      <div class="priority-filter-group">
+        <button class="btn-priority all-active" id="btnFilterAll" onclick="setPriorityFilter('ALL', this)">
+          📚 Semua Kanji (219 Kanji N4)
+        </button>
+        <button class="btn-priority" id="btnFilterMandatory" onclick="setPriorityFilter('MANDATORY', this)">
+          ⭐ Kanji Wajib Diketahui (Core N4)
+        </button>
+      </div>
+
+      <!-- Filter Kategori Tematik -->
+      <div class="category-scroll-group" id="categoryFilterButtons">
+        <button class="btn-cat active" onclick="setCategoryFilter('ALL', this)">Semua Kategori</button>
+        <button class="btn-cat" onclick="setCategoryFilter('WAKTU', this)">📅 Waktu &amp; Musim</button>
+        <button class="btn-cat" onclick="setCategoryFilter('MANUSIA', this)">👥 Manusia &amp; Tubuh</button>
+        <button class="btn-cat" onclick="setCategoryFilter('TEMPAT', this)">🏙️ Tempat &amp; Bangunan</button>
+        <button class="btn-cat" onclick="setCategoryFilter('ALAM', this)">🌲 Alam &amp; Benda</button>
+        <button class="btn-cat" onclick="setCategoryFilter('BUDAYA', this)">📚 Pendidikan &amp; Budaya</button>
+        <button class="btn-cat" onclick="setCategoryFilter('VERBA', this)">⚡ Kata Kerja</button>
+        <button class="btn-cat" onclick="setCategoryFilter('ADJEKTIVA', this)">🎨 Kata Sifat &amp; Konsep</button>
+      </div>
+    </div>
+
+    <!-- TAMPILAN 1: MODE FLIP CARD TUNGGAL -->
+    <div id="flipModeView" class="flashcard-wrapper">
+      <div class="card-counter" id="flipCounterText">Kartu 1 dari 1</div>
+      
+      <div class="flip-scene" onclick="toggleCardFlip()">
+        <div class="flip-card-inner" id="flipCardInner">
+          <!-- Sisi Depan -->
+          <div class="flip-face flip-face-front">
+            <div class="flip-header-meta">
+              <span id="flipFrontPriorityBadge" class="badge-mandatory">⭐ WAJIB</span>
+            </div>
+            <div class="flip-center-content">
+              <div class="flip-kanji-big" id="flipFrontKanji">春</div>
+            </div>
+            <div class="flip-hint">👆 Klik kartu untuk melihat cara baca &amp; arti</div>
+          </div>
+          <!-- Sisi Belakang -->
+          <div class="flip-face flip-face-back">
+            <div class="flip-header-meta">
+              <span id="flipBackPriorityBadge" class="badge-mandatory">⭐ WAJIB</span>
+            </div>
+            <div class="flip-center-content">
+              <div class="flip-reading-box">
+                <div class="flip-reading-text" id="flipBackReading">はる、しゅん</div>
+                <div class="flip-romaji-text" id="flipBackRomaji">haru, shun</div>
+              </div>
+              <div class="flip-id-text" id="flipBackMeaning">Musim Semi</div>
+              <div class="flip-example-text" id="flipBackExample">Contoh: 春休み (はるやすみ), 青春 (せいしゅん)</div>
+            </div>
+            <div class="flip-hint">👆 Klik kartu untuk kembali</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kontrol Navigasi Flashcard -->
+      <div class="flip-controls">
+        <button class="btn-flash-nav" onclick="navigateFlashcard(-1)">← Sebelumnya</button>
+        <button class="btn-flash-nav btn-flash-audio" onclick="playCurrentFlashVoice()">🔊 Dengar Suara</button>
+        <button class="btn-flash-nav" onclick="navigateFlashcard(1)">Selanjutnya →</button>
+      </div>
+      <button class="btn-flash-nav" style="width: 100%;" onclick="shuffleCurrentList()">🎲 Acak Kartu</button>
+    </div>
+
+    <!-- TAMPILAN 2: MODE FLEKSIBEL (GRID MULTI FLIP CARD) -->
+    <div id="flexModeSection" style="display: none;">
+      <div class="flex-header-action">
+        <div class="flex-total-count" id="flexTotalText">Menampilkan 0 Kanji</div>
+        <button class="btn-flex-shuffle" onclick="shuffleCurrentList()">🎲 Acak Posisi Kanji</button>
+      </div>
+      <div id="flexModeView" class="flex-grid"></div>
+    </div>
+
+    <!-- TAMPILAN 3: MODE DAFTAR GRID KAMUS -->
+    <div id="listModeView" class="vocab-grid" style="display: none;"></div>
+
+    <!-- Kontak & Donasi Section -->
+    <div class="footer-section">
+      <div class="footer-title">Hubungi Pengembang &amp; Dukung Proyek Ini</div>
+      <div class="footer-desc">Punya pertanyaan, kritik, saran, atau ingin memberikan dukungan donasi? Hubungi lewat tautan resmi berikut:</div>
+      
+      <div class="social-group">
+        <a href="https://wa.me/6285726996330" target="_blank" rel="noopener noreferrer" class="social-btn btn-wa">💬 WhatsApp</a>
+        <a href="mailto:vorstcavry@gmail.com" target="_blank" rel="noopener noreferrer" class="social-btn btn-email">✉️ Email</a>
+        <a href="https://www.facebook.com/VorstCavry.VendyVannessa/" target="_blank" rel="noopener noreferrer" class="social-btn btn-fb">🌐 Facebook</a>
+        <a href="https://www.instagram.com/vorst_cavry/" target="_blank" rel="noopener noreferrer" class="social-btn btn-ig">📸 Instagram</a>
+      </div>
+
+      <div class="social-group">
+        <a href="https://saweria.co/VorstCavry" target="_blank" rel="noopener noreferrer" class="social-btn btn-saweria">☕ Saweria</a>
+        <a href="https://trakteer.id/vorstcavry/tip" target="_blank" rel="noopener noreferrer" class="social-btn btn-trakteer">🍜 Trakteer</a>
+        <a href="https://ko-fi.com/vorstcavry" target="_blank" rel="noopener noreferrer" class="social-btn btn-kofi">🍵 Ko-fi</a>
+      </div>
+
+      <div class="copyright">
+        &copy; 2026 Vorst Cavry &bull; Modul Pembelajaran Interaktif Bahasa Jepang
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- 1. SINKRONISASI TEMA OTOMATIS & INTEGRATIF ---
+    const themeBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const rootHtml = document.documentElement;
+    const bodyEl = document.body;
+
+    function applyThemeState(isLight) {
+      if (isLight) {
+        rootHtml.classList.add('light-theme');
+        if (bodyEl) bodyEl.classList.add('light-theme');
+        if (themeIcon) themeIcon.textContent = '☀️';
+        try { localStorage.setItem('theme_preference', 'light'); } catch (e) {}
+      } else {
+        rootHtml.classList.remove('light-theme');
+        if (bodyEl) bodyEl.classList.remove('light-theme');
+        if (themeIcon) themeIcon.textContent = '🌙';
+        try { localStorage.setItem('theme_preference', 'dark'); } catch (e) {}
+      }
+    }
+
+    function initTheme() {
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('theme_preference'); } catch (e) {}
+
+      if (savedTheme === 'light' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+        applyThemeState(true);
+      } else {
+        applyThemeState(false);
+      }
+    }
+
+    // Inisialisasi tema saat script dimuat
+    initTheme();
+
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const isCurrentlyLight = rootHtml.classList.contains('light-theme') || (bodyEl && bodyEl.classList.contains('light-theme'));
+        applyThemeState(!isCurrentlyLight);
+      });
+    }
+
+    // Sinkronisasi otomatis jika tema diubah dari tab lain
+    window.addEventListener('storage', (event) => {
+      if (event.key === 'theme_preference') {
+        applyThemeState(event.newValue === 'light');
+      }
+    });
+
+    // --- 2. DATA KANJI MASTER N4 ---
+    const kanjiN4MasterData = [
+      {
+            "k": "春",
+            "rd": "はる、しゅん",
+            "romaji": "haru, shun",
+            "id": "Musim Semi",
+            "cat": "WAKTU",
+            "mandatory": true,
+            "icon": "🌸",
+            "ex": "春休み (はるやすみ), 青春 (せいしゅん)"
+      },
+      {
+            "k": "夏",
+            "rd": "なつ、か",
+            "romaji": "natsu, ka",
+            "id": "Musim Panas",
+            "cat": "WAKTU",
+            "mandatory": true,
+            "icon": "🌻",
+            "ex": "夏休み (なつやすみ), 真夏 (まなつ)"
+      },
+      {
+            "k": "秋",
+            "rd": "あき、しゅう",
+            "romaji": "aki, shuu",
+            "id": "Musim Gugur",
+            "cat": "WAKTU",
+            "mandatory": true,
+            "icon": "🍁",
+            "ex": "秋風 (あきかぜ), 秋祭り (あきまつり)"
+      },
+      {
+            "k": "冬",
+            "rd": "ふゆ、とう",
+            "romaji": "fuyu, tou",
+            "id": "Musim Dingin",
+            "cat": "WAKTU",
+            "mandatory": true,
+            "icon": "⛄",
+            "ex": "冬休み (ふゆやすみ), 真冬 (まふゆ)"
+      },
+      {
+            "k": "朝",
+            "rd": "あさ、ちょう",
+            "romaji": "asa, chou",
+            "id": "Pagi",
+            "cat": "WAKTU",
+            "mandatory": true,
+            "icon": "🌅",
+            "ex": "今朝 (けさ), 朝食 (ちょうしょく)"
+      },
+      {
+            "k": "昼",
+            "rd": "ひる、ちゅう",
+            "romaji": "hiru, chuu",
+            "id": "Siang",
+            "cat": "WAKTU",
+            "mandatory": true,
+            "icon": "☀️",
+            "ex": "昼間 (ひるま), 昼食 (ちゅうしょく)"
+      },
+      {
+            "k": "夕",
+            "rd": "ゆう、せき",
+            "romaji": "yuu, seki",
+            "id": "Sore, Petang",
+            "cat": "WAKTU",
+            "mandatory": true,
+            "icon": "🌇",
+            "ex": "夕方 (ゆうがた), 夕食 (ゆうしょく)"
+      },
+      {
+            "k": "夜",
+            "rd": "よる、よ、や",
+            "romaji": "yoru, yo, ya",
+            "id": "Malam",
+            "cat": "WAKTU",
+            "mandatory": true,
+            "icon": "🌃",
+            "ex": "今夜 (こんや), 夜景 (やけい)"
+      },
+      {
+            "k": "晩",
+            "rd": "ばん",
+            "romaji": "ban",
+            "id": "Malam (Petang)",
+            "cat": "WAKTU",
+            "mandatory": true,
+            "icon": "🌙",
+            "ex": "今晩 (こんばん), 晩ご飯 (ばんごはん)"
+      },
+      {
+            "k": "曜",
+            "rd": "よう",
+            "romaji": "you",
+            "id": "Hari dalam Minggu",
+            "cat": "WAKTU",
+            "mandatory": true,
+            "icon": "📅",
+            "ex": "日曜日 (にちようび), 何曜日 (なんようび)"
+      },
+      {
+            "k": "昔",
+            "rd": "むかし、せき",
+            "romaji": "mukashi, seki",
+            "id": "Zaman Dahulu",
+            "cat": "WAKTU",
+            "mandatory": false,
+            "icon": "📜",
+            "ex": "昔話 (むかしばなし), 大昔 (おおむかし)"
+      },
+      {
+            "k": "度",
+            "rd": "たび、ど",
+            "romaji": "tabi, do",
+            "id": "Kali, Derajat",
+            "cat": "WAKTU",
+            "mandatory": true,
+            "icon": "🌡️",
+            "ex": "今度 (こんど), 一度 (いちど), 温度 (おんど)"
+      },
+      {
+            "k": "回",
+            "rd": "まわ・る、かい",
+            "romaji": "mawaru, kai",
+            "id": "Berputar, Kali",
+            "cat": "WAKTU",
+            "mandatory": true,
+            "icon": "🔄",
+            "ex": "今回 (こんかい), 回る (まわる)"
+      },
+      {
+            "k": "次",
+            "rd": "つぎ、じ",
+            "romaji": "tsugi, ji",
+            "id": "Berikutnya, Selanjutnya",
+            "cat": "WAKTU",
+            "mandatory": true,
+            "icon": "⏭️",
+            "ex": "次回 (じかい), 次々 (つぎつぎ)"
+      },
+      {
+            "k": "昨",
+            "rd": "さく",
+            "romaji": "saku",
+            "id": "Kemarin, Lalu",
+            "cat": "WAKTU",
+            "mandatory": true,
+            "icon": "⏮️",
+            "ex": "昨日 (きのう), 昨年 (さくねん)"
+      },
+      {
+            "k": "始",
+            "rd": "はじ・める、し",
+            "romaji": "hajimeru, shi",
+            "id": "Mulai",
+            "cat": "WAKTU",
+            "mandatory": true,
+            "icon": "▶️",
+            "ex": "始まる (はじまる), 開始 (かいし)"
+      },
+      {
+            "k": "終",
+            "rd": "お・わる、しゅう",
+            "romaji": "owaru, shuu",
+            "id": "Selesai, Berakhir",
+            "cat": "WAKTU",
+            "mandatory": true,
+            "icon": "⏹️",
+            "ex": "終わる (おわる), 最終 (さいしゅう)"
+      },
+      {
+            "k": "家",
+            "rd": "いえ、や、か",
+            "romaji": "ie, ya, ka",
+            "id": "Rumah, Keluarga",
+            "cat": "MANUSIA",
+            "mandatory": true,
+            "icon": "🏠",
+            "ex": "家族 (かぞく), 作家 (さっか)"
+      },
+      {
+            "k": "族",
+            "rd": "ぞく",
+            "romaji": "zoku",
+            "id": "Suku, Keluarga",
+            "cat": "MANUSIA",
+            "mandatory": true,
+            "icon": "👪",
+            "ex": "家族 (かぞく), 親族 (しんぞく)"
+      },
+      {
+            "k": "親",
+            "rd": "おや、した・しい、しん",
+            "romaji": "oya, shitashii, shin",
+            "id": "Orang Tua, Akrab",
+            "cat": "MANUSIA",
+            "mandatory": true,
+            "icon": "👨‍👩‍👧",
+            "ex": "両親 (りょうしん), 親切 (しんせつ)"
+      },
+      {
+            "k": "兄",
+            "rd": "あに、きょう、けい",
+            "romaji": "ani, kyou, kei",
+            "id": "Kakak Laki-laki",
+            "cat": "MANUSIA",
+            "mandatory": true,
+            "icon": "👦",
+            "ex": "お兄さん (おにいさん), 兄弟 (きょうだい)"
+      },
+      {
+            "k": "弟",
+            "rd": "おとうと、てい、だい",
+            "romaji": "otouto, tei, dai",
+            "id": "Adik Laki-laki",
+            "cat": "MANUSIA",
+            "mandatory": true,
+            "icon": "👦",
+            "ex": "弟 (おとうと), 弟子 (でし)"
+      },
+      {
+            "k": "姉",
+            "rd": "あね、し",
+            "romaji": "ane, shi",
+            "id": "Kakak Perempuan",
+            "cat": "MANUSIA",
+            "mandatory": true,
+            "icon": "👧",
+            "ex": "お姉さん (おねえさん), 姉妹 (しまい)"
+      },
+      {
+            "k": "妹",
+            "rd": "いもうと、まい",
+            "romaji": "imouto, mai",
+            "id": "Adik Perempuan",
+            "cat": "MANUSIA",
+            "mandatory": true,
+            "icon": "👧",
+            "ex": "妹 (いもうと), 姉妹 (しまい)"
+      },
+      {
+            "k": "私",
+            "rd": "わたし、わたくし、し",
+            "romaji": "watashi, shi",
+            "id": "Saya, Pribadi",
+            "cat": "MANUSIA",
+            "mandatory": true,
+            "icon": "🙋",
+            "ex": "私 (わたし), 私立 (しりつ)"
+      },
+      {
+            "k": "自",
+            "rd": "みずか・ら、じ、し",
+            "romaji": "mizukara, ji, shi",
+            "id": "Diri Sendiri",
+            "cat": "MANUSIA",
+            "mandatory": true,
+            "icon": "🪞",
+            "ex": "自分 (じぶん), 自転車 (じてんしゃ)"
+      },
+      {
+            "k": "者",
+            "rd": "もの、しゃ",
+            "romaji": "mono, sha",
+            "id": "Orang (Profesi/Pelaku)",
+            "cat": "MANUSIA",
+            "mandatory": true,
+            "icon": "🧑‍💼",
+            "ex": "医者 (いしゃ), 若者 (わかもの)"
+      },
+      {
+            "k": "員",
+            "rd": "いん",
+            "romaji": "in",
+            "id": "Anggota, Pegawai",
+            "cat": "MANUSIA",
+            "mandatory": true,
+            "icon": "🪪",
+            "ex": "会社員 (かいしゃいん), 店員 (てんいん)"
+      },
+      {
+            "k": "医",
+            "rd": "い",
+            "romaji": "i",
+            "id": "Dokter, Medis",
+            "cat": "MANUSIA",
+            "mandatory": true,
+            "icon": "🩺",
+            "ex": "医者 (いしゃ), 医院 (いいん)"
+      },
+      {
+            "k": "主",
+            "rd": "ぬし、おも、しゅ",
+            "romaji": "nushi, omo, shu",
+            "id": "Utama, Pemilik, Suami",
+            "cat": "MANUSIA",
+            "mandatory": true,
+            "icon": "👑",
+            "ex": "主人 (しゅじん), 主婦 (しゅふ)"
+      },
+      {
+            "k": "頭",
+            "rd": "あたま、かしら、とう",
+            "romaji": "atama, kashira, tou",
+            "id": "Kepala",
+            "cat": "MANUSIA",
+            "mandatory": true,
+            "icon": "🗣️",
+            "ex": "頭 (あたま), 頭痛 (ずつう)"
+      },
+      {
+            "k": "顔",
+            "rd": "かお、がん",
+            "romaji": "kao, gan",
+            "id": "Wajah",
+            "cat": "MANUSIA",
+            "mandatory": true,
+            "icon": "😊",
+            "ex": "顔 (かお), 笑顔 (えがお)"
+      },
+      {
+            "k": "声",
+            "rd": "こえ、せい",
+            "romaji": "koe, sei",
+            "id": "Suara",
+            "cat": "MANUSIA",
+            "mandatory": true,
+            "icon": "🗣️",
+            "ex": "声 (こえ), 大声 (おおごえ)"
+      },
+      {
+            "k": "心",
+            "rd": "こころ、しん",
+            "romaji": "kokoro, shin",
+            "id": "Hati, Pikiran",
+            "cat": "MANUSIA",
+            "mandatory": true,
+            "icon": "❤️",
+            "ex": "安心 (あんしん), 心配 (しんぱい)"
+      },
+      {
+            "k": "体",
+            "rd": "からだ、たい",
+            "romaji": "karada, tai",
+            "id": "Tubuh, Badan",
+            "cat": "MANUSIA",
+            "mandatory": true,
+            "icon": "🧍",
+            "ex": "体 (からだ), 体育 (たいいく)"
+      },
+      {
+            "k": "首",
+            "rd": "くび、しゅ",
+            "romaji": "kubi, shu",
+            "id": "Leher",
+            "cat": "MANUSIA",
+            "mandatory": false,
+            "icon": "🧣",
+            "ex": "首 (くび), 首都 (しゅと)"
+      },
+      {
+            "k": "病",
+            "rd": "や・む、びょう",
+            "romaji": "yamu, byou",
+            "id": "Sakit, Penyakit",
+            "cat": "MANUSIA",
+            "mandatory": true,
+            "icon": "🤒",
+            "ex": "病気 (びょうき), 病院 (びょういん)"
+      },
+      {
+            "k": "死",
+            "rd": "し・ぬ、し",
+            "romaji": "shinu, shi",
+            "id": "Mati, Meninggal",
+            "cat": "MANUSIA",
+            "mandatory": true,
+            "icon": "🕯️",
+            "ex": "死ぬ (しぬ), 必死 (ひっし)"
+      },
+      {
+            "k": "院",
+            "rd": "いん",
+            "romaji": "in",
+            "id": "Institusi, Rumah Sakit",
+            "cat": "TEMPAT",
+            "mandatory": true,
+            "icon": "🏥",
+            "ex": "病院 (びょういん), 大学院 (だいがくいん)"
+      },
+      {
+            "k": "館",
+            "rd": "やかた、かん",
+            "romaji": "yakata, kan",
+            "id": "Gedung, Balai",
+            "cat": "TEMPAT",
+            "mandatory": true,
+            "icon": "🏛️",
+            "ex": "図書館 (としょかん), 映画館 (えいがかん)"
+      },
+      {
+            "k": "室",
+            "rd": "むろ、しつ",
+            "romaji": "muro, shitsu",
+            "id": "Ruangan, Kamar",
+            "cat": "TEMPAT",
+            "mandatory": true,
+            "icon": "🚪",
+            "ex": "教室 (きょうしつ), 会議室 (かいぎしつ)"
+      },
+      {
+            "k": "堂",
+            "rd": "どう",
+            "romaji": "dou",
+            "id": "Aula, Ruang Besar",
+            "cat": "TEMPAT",
+            "mandatory": true,
+            "icon": "🍽️",
+            "ex": "食堂 (しょくどう), 講堂 (こうどう)"
+      },
+      {
+            "k": "屋",
+            "rd": "や、おく",
+            "romaji": "ya, oku",
+            "id": "Toko, Atap",
+            "cat": "TEMPAT",
+            "mandatory": true,
+            "icon": "🏪",
+            "ex": "本屋 (ほんや), 部屋 (へや)"
+      },
+      {
+            "k": "場",
+            "rd": "ば、じょう",
+            "romaji": "ba, jou",
+            "id": "Tempat, Lokasi",
+            "cat": "TEMPAT",
+            "mandatory": true,
+            "icon": "📍",
+            "ex": "場所 (ばしょ), 工場 (こうじょう)"
+      },
+      {
+            "k": "所",
+            "rd": "ところ、しょ、じょ",
+            "romaji": "tokoro, sho, jo",
+            "id": "Tempat",
+            "cat": "TEMPAT",
+            "mandatory": true,
+            "icon": "🗺️",
+            "ex": "住所 (じゅうしょ), 台所 (だいどころ)"
+      },
+      {
+            "k": "京",
+            "rd": "きょう、けい",
+            "romaji": "kyou, kei",
+            "id": "Ibu Kota",
+            "cat": "TEMPAT",
+            "mandatory": true,
+            "icon": "🗼",
+            "ex": "東京 (とうきょう), 京都 (きょうと)"
+      },
+      {
+            "k": "都",
+            "rd": "みやこ、と、つ",
+            "romaji": "miyako, to, tsu",
+            "id": "Metropolis, Ibu Kota",
+            "cat": "TEMPAT",
+            "mandatory": true,
+            "icon": "🏙️",
+            "ex": "東京都 (とうきょうと), 都合 (つごう)"
+      },
+      {
+            "k": "県",
+            "rd": "けん",
+            "romaji": "ken",
+            "id": "Prefektur, Provinsi",
+            "cat": "TEMPAT",
+            "mandatory": false,
+            "icon": "🗾",
+            "ex": "千葉県 (ちばけん), 県立 (けんりつ)"
+      },
+      {
+            "k": "市",
+            "rd": "いち、し",
+            "romaji": "ichi, shi",
+            "id": "Kota, Pasar",
+            "cat": "TEMPAT",
+            "mandatory": true,
+            "icon": "🏙️",
+            "ex": "市民 (しみん), 市場 (いちば)"
+      },
+      {
+            "k": "区",
+            "rd": "く",
+            "romaji": "ku",
+            "id": "Distrik, Wilayah",
+            "cat": "TEMPAT",
+            "mandatory": false,
+            "icon": "🏘️",
+            "ex": "新宿区 (しんじゅくく), 区別 (くべつ)"
+      },
+      {
+            "k": "町",
+            "rd": "まち、ちょう",
+            "romaji": "machi, chou",
+            "id": "Kota Kecil",
+            "cat": "TEMPAT",
+            "mandatory": true,
+            "icon": "🏘️",
+            "ex": "町 (まち), 町長 (ちょうちょう)"
+      },
+      {
+            "k": "村",
+            "rd": "むら、そん",
+            "romaji": "mura, son",
+            "id": "Desa",
+            "cat": "TEMPAT",
+            "mandatory": true,
+            "icon": "🏡",
+            "ex": "村 (むら), 村長 (そんちょう)"
+      },
+      {
+            "k": "門",
+            "rd": "かど、もん",
+            "romaji": "kado, mon",
+            "id": "Gerbang",
+            "cat": "TEMPAT",
+            "mandatory": true,
+            "icon": "⛩️",
+            "ex": "専門 (せんもん), 校門 (こうもん)"
+      },
+      {
+            "k": "戸",
+            "rd": "と、こ",
+            "romaji": "to, ko",
+            "id": "Pintu",
+            "cat": "TEMPAT",
+            "mandatory": false,
+            "icon": "🚪",
+            "ex": "戸 (と), 神戸 (こうべ)"
+      },
+      {
+            "k": "工",
+            "rd": "こう、く",
+            "romaji": "kou, ku",
+            "id": "Konstruksi, Pabrik",
+            "cat": "TEMPAT",
+            "mandatory": true,
+            "icon": "🏭",
+            "ex": "工場 (こうじょう), 工事 (こうじ)"
+      },
+      {
+            "k": "図",
+            "rd": "ず、と",
+            "romaji": "zu, to",
+            "id": "Peta, Gambar, Diagram",
+            "cat": "TEMPAT",
+            "mandatory": true,
+            "icon": "🗺️",
+            "ex": "地図 (ちず), 図書館 (としょかん)"
+      },
+      {
+            "k": "地",
+            "rd": "ち、じ",
+            "romaji": "chi, ji",
+            "id": "Tanah, Bumi",
+            "cat": "TEMPAT",
+            "mandatory": true,
+            "icon": "🌍",
+            "ex": "地下鉄 (ちかてつ), 地図 (ちず)"
+      },
+      {
+            "k": "界",
+            "rd": "かい",
+            "romaji": "kai",
+            "id": "Dunia, Batas",
+            "cat": "TEMPAT",
+            "mandatory": true,
+            "icon": "🌐",
+            "ex": "世界 (せかい), 限界 (げんかい)"
+      },
+      {
+            "k": "世",
+            "rd": "よ、せ、せい",
+            "romaji": "yo, se, sei",
+            "id": "Dunia, Generasi",
+            "cat": "TEMPAT",
+            "mandatory": true,
+            "icon": "🌎",
+            "ex": "世界 (せかい), 世話 (せわ)"
+      },
+      {
+            "k": "海",
+            "rd": "うみ、かい",
+            "romaji": "umi, kai",
+            "id": "Laut",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "🌊",
+            "ex": "海外 (かいがい), 日本海 (にほんかい)"
+      },
+      {
+            "k": "池",
+            "rd": "いけ、ち",
+            "romaji": "ike, chi",
+            "id": "Kolam",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "🏞️",
+            "ex": "池 (いけ), 電池 (でんち)"
+      },
+      {
+            "k": "風",
+            "rd": "かぜ、ふう",
+            "romaji": "kaze, fuu",
+            "id": "Angin, Gaya",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "💨",
+            "ex": "台風 (たいふう), 風邪 (かぜ)"
+      },
+      {
+            "k": "雪",
+            "rd": "ゆき、せつ",
+            "romaji": "yuki, setsu",
+            "id": "Salju",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "❄️",
+            "ex": "雪 (ゆき), 大雪 (おおゆき)"
+      },
+      {
+            "k": "光",
+            "rd": "ひかり、ひか・る、こう",
+            "romaji": "hikari, hikaru, kou",
+            "id": "Cahaya, Bersinar",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "✨",
+            "ex": "光 (ひかり), 観光 (かんこう)"
+      },
+      {
+            "k": "林",
+            "rd": "はやし、りん",
+            "romaji": "hayashi, rin",
+            "id": "Hutan Kecil",
+            "cat": "ALAM",
+            "mandatory": false,
+            "icon": "🌲",
+            "ex": "林 (はやし), 森林 (しんりん)"
+      },
+      {
+            "k": "森",
+            "rd": "もり、しん",
+            "romaji": "mori, shin",
+            "id": "Hutan Lebat",
+            "cat": "ALAM",
+            "mandatory": false,
+            "icon": "🌳",
+            "ex": "森 (もり), 森林 (しんりん)"
+      },
+      {
+            "k": "野",
+            "rd": "の、や",
+            "romaji": "no, ya",
+            "id": "Ladang, Alam Liar",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "🥬",
+            "ex": "野菜 (やさい), 野球 (やきゅう)"
+      },
+      {
+            "k": "菜",
+            "rd": "な、さい",
+            "romaji": "na, sai",
+            "id": "Sayuran",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "🥦",
+            "ex": "野菜 (やさい), 前菜 (ぜんさい)"
+      },
+      {
+            "k": "茶",
+            "rd": "ちゃ、さ",
+            "romaji": "cha, sa",
+            "id": "Teh",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "🍵",
+            "ex": "お茶 (おちゃ), 喫茶店 (きっさてん)"
+      },
+      {
+            "k": "米",
+            "rd": "こめ、べい、まい",
+            "romaji": "kome, bei, mai",
+            "id": "Beras, Amerika",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "🍚",
+            "ex": "お米 (おこめ), 米国 (べいこく)"
+      },
+      {
+            "k": "肉",
+            "rd": "にく",
+            "romaji": "niku",
+            "id": "Daging",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "🥩",
+            "ex": "牛肉 (ぎゅうにく), 豚肉 (ぶたにく)"
+      },
+      {
+            "k": "牛",
+            "rd": "うし、ぎゅう",
+            "romaji": "ushi, gyuu",
+            "id": "Sapi",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "🐄",
+            "ex": "牛乳 (ぎゅうにゅう), 牛肉 (ぎゅうにく)"
+      },
+      {
+            "k": "鳥",
+            "rd": "とり、ちょう",
+            "romaji": "tori, chou",
+            "id": "Burung, Ayam",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "🐦",
+            "ex": "鳥 (とり), 焼き鳥 (やきとり)"
+      },
+      {
+            "k": "犬",
+            "rd": "いぬ、けん",
+            "romaji": "inu, ken",
+            "id": "Anjing",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "🐕",
+            "ex": "犬 (いぬ), 番犬 (ばんけん)"
+      },
+      {
+            "k": "飯",
+            "rd": "めし、はん",
+            "romaji": "meshi, han",
+            "id": "Nasi, Makanan",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "🍱",
+            "ex": "ご飯 (ごはん), 朝ご飯 (あさごはん)"
+      },
+      {
+            "k": "料",
+            "rd": "りょう",
+            "romaji": "ryou",
+            "id": "Bahan, Biaya",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "🍳",
+            "ex": "料理 (りょうり), 無料 (むりょう)"
+      },
+      {
+            "k": "理",
+            "rd": "り",
+            "romaji": "ri",
+            "id": "Logika, Alasan, Mengatur",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "🧠",
+            "ex": "料理 (りょうり), 理由 (りゆう)"
+      },
+      {
+            "k": "物",
+            "rd": "もの、ぶつ、もつ",
+            "romaji": "mono, butsu, motsu",
+            "id": "Benda, Barang",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "📦",
+            "ex": "食べ物 (たべもの), 動物 (どうぶつ)"
+      },
+      {
+            "k": "品",
+            "rd": "しな、ひん",
+            "romaji": "shina, hin",
+            "id": "Barang, Produk",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "🛍️",
+            "ex": "品物 (しなもの), 作品 (さくひん)"
+      },
+      {
+            "k": "服",
+            "rd": "ふく",
+            "romaji": "fuku",
+            "id": "Pakaian",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "👕",
+            "ex": "洋服 (ようふく), 制服 (せいふく)"
+      },
+      {
+            "k": "洋",
+            "rd": "よう",
+            "romaji": "you",
+            "id": "Barat, Samudra",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "👗",
+            "ex": "洋服 (ようふく), 西洋 (せいよう)"
+      },
+      {
+            "k": "和",
+            "rd": "やわ・らぐ、わ",
+            "romaji": "yawaragu, wa",
+            "id": "Jepang, Harmoni, Damai",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "👘",
+            "ex": "和食 (わしょく), 平和 (へいわ)"
+      },
+      {
+            "k": "紙",
+            "rd": "かみ、し",
+            "romaji": "kami, shi",
+            "id": "Kertas",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "📄",
+            "ex": "手紙 (てがみ), 用紙 (ようし)"
+      },
+      {
+            "k": "薬",
+            "rd": "くすり、やく",
+            "romaji": "kusuri, yaku",
+            "id": "Obat",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "💊",
+            "ex": "薬 (くすり), 薬局 (やっきょく)"
+      },
+      {
+            "k": "銀",
+            "rd": "ぎん",
+            "romaji": "gin",
+            "id": "Perak",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "🏦",
+            "ex": "銀行 (ぎんこう), 銀色 (ぎんいろ)"
+      },
+      {
+            "k": "鉄",
+            "rd": "てつ",
+            "romaji": "tetsu",
+            "id": "Besi",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "🚇",
+            "ex": "地下鉄 (ちかてつ), 鉄道 (てつどう)"
+      },
+      {
+            "k": "色",
+            "rd": "いろ、しょく、しき",
+            "romaji": "iro, shoku, shiki",
+            "id": "Warna",
+            "cat": "ALAM",
+            "mandatory": true,
+            "icon": "🎨",
+            "ex": "色 (いろ), 黄色 (きいろ)"
+      },
+      {
+            "k": "漢",
+            "rd": "かん",
+            "romaji": "kan",
+            "id": "Tiongkok, Aksara Kanji",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "🈳",
+            "ex": "漢字 (かんじ), 漢文 (かんぶん)"
+      },
+      {
+            "k": "字",
+            "rd": "あざ、じ",
+            "romaji": "aza, ji",
+            "id": "Huruf, Karakter",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "🔤",
+            "ex": "漢字 (かんじ), 文字 (もじ)"
+      },
+      {
+            "k": "文",
+            "rd": "ふみ、ぶん、もん",
+            "romaji": "fumi, bun, mon",
+            "id": "Kalimat, Sastra",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "📝",
+            "ex": "作文 (さくぶん), 文化 (ぶんか)"
+      },
+      {
+            "k": "英",
+            "rd": "えい",
+            "romaji": "ei",
+            "id": "Inggris, Unggul",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "🇬🇧",
+            "ex": "英語 (えいご), 英国 (えいこく)"
+      },
+      {
+            "k": "音",
+            "rd": "おと、ね、おん",
+            "romaji": "oto, ne, on",
+            "id": "Suara, Bunyi",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "🎵",
+            "ex": "音楽 (おんがく), 音 (おと)"
+      },
+      {
+            "k": "楽",
+            "rd": "たの・しい、らく、がく",
+            "romaji": "tanoshii, raku, gaku",
+            "id": "Musik, Menyenangkan",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "🎶",
+            "ex": "音楽 (おんがく), 楽しい (たのしい)"
+      },
+      {
+            "k": "歌",
+            "rd": "うた、うた・う、か",
+            "romaji": "uta, utau, ka",
+            "id": "Lagu, Bernyanyi",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "🎤",
+            "ex": "歌 (うた), 歌手 (かしゅ)"
+      },
+      {
+            "k": "画",
+            "rd": "が、かく",
+            "romaji": "ga, kaku",
+            "id": "Gambar, Lukisan",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "🖼️",
+            "ex": "映画 (えいが), 計画 (けいかく)"
+      },
+      {
+            "k": "映",
+            "rd": "うつ・る、えい",
+            "romaji": "utsuru, ei",
+            "id": "Memantul, Proyeksi",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "🎬",
+            "ex": "映画 (えいが), 映る (うつる)"
+      },
+      {
+            "k": "写",
+            "rd": "うつ・す、しゃ",
+            "romaji": "utsusu, sha",
+            "id": "Menyalin, Memotret",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "📷",
+            "ex": "写真 (しゃしん), 写す (うつす)"
+      },
+      {
+            "k": "真",
+            "rd": "ま、しん",
+            "romaji": "ma, shin",
+            "id": "Benar, Sejati",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "✔️",
+            "ex": "写真 (しゃしん), 真ん中 (まんなか)"
+      },
+      {
+            "k": "旅",
+            "rd": "たび、りょ",
+            "romaji": "tabi, ryo",
+            "id": "Perjalanan, Wisata",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "🧳",
+            "ex": "旅行 (りょこう), 旅館 (りょかん)"
+      },
+      {
+            "k": "研",
+            "rd": "と・ぐ、けん",
+            "romaji": "togu, ken",
+            "id": "Mengasah, Meneliti",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "🔬",
+            "ex": "研究 (けんきゅう), 研修 (けんしゅう)"
+      },
+      {
+            "k": "究",
+            "rd": "きわ・める、きゅう",
+            "romaji": "kiwameru, kyuu",
+            "id": "Menyelidiki, Riset",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "🧪",
+            "ex": "研究 (けんきゅう), 研究室 (けんきゅうしつ)"
+      },
+      {
+            "k": "質",
+            "rd": "しつ、しち",
+            "romaji": "shitsu, shichi",
+            "id": "Kualitas, Pertanyaan",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "❓",
+            "ex": "質問 (しつもん), 品質 (ひんしつ)"
+      },
+      {
+            "k": "問",
+            "rd": "と・う、もん",
+            "romaji": "tou, mon",
+            "id": "Bertanya, Masalah",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "❔",
+            "ex": "質問 (しつもん), 問題 (もんだい)"
+      },
+      {
+            "k": "題",
+            "rd": "だい",
+            "romaji": "dai",
+            "id": "Topik, Soal",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "📋",
+            "ex": "問題 (もんだい), 宿題 (しゅくだい)"
+      },
+      {
+            "k": "答",
+            "rd": "こた・える、とう",
+            "romaji": "kotaeru, tou",
+            "id": "Menjawab, Jawaban",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "💡",
+            "ex": "答え (こたえ), 回答 (かいとう)"
+      },
+      {
+            "k": "試",
+            "rd": "こころ・みる、ため・す、し",
+            "romaji": "kokoromiru, tamesu, shi",
+            "id": "Mencoba, Ujian",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "📝",
+            "ex": "試験 (しけん), 試合 (しあい)"
+      },
+      {
+            "k": "験",
+            "rd": "けん",
+            "romaji": "ken",
+            "id": "Menguji, Pengalaman",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "🎓",
+            "ex": "試験 (しけん), 経験 (けいけん)"
+      },
+      {
+            "k": "意",
+            "rd": "い",
+            "romaji": "i",
+            "id": "Pikiran, Makna, Niat",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "💭",
+            "ex": "意味 (いみ), 注意 (ちゅうい)"
+      },
+      {
+            "k": "味",
+            "rd": "あじ、み",
+            "romaji": "aji, mi",
+            "id": "Rasa, Makna",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "😋",
+            "ex": "意味 (いみ), 趣味 (しゅみ)"
+      },
+      {
+            "k": "注",
+            "rd": "そそ・ぐ、ちゅう",
+            "romaji": "sosogu, chuu",
+            "id": "Menuang, Perhatian",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "⚠️",
+            "ex": "注意 (ちゅうい), 注文 (ちゅうもん)"
+      },
+      {
+            "k": "事",
+            "rd": "こと、じ",
+            "romaji": "koto, ji",
+            "id": "Hal, Urusan, Pekerjaan",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "💼",
+            "ex": "仕事 (しごと), 大事 (だいじ)"
+      },
+      {
+            "k": "仕",
+            "rd": "つか・える、し",
+            "romaji": "tsukaeru, shi",
+            "id": "Melayani, Melakukan",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "🛠️",
+            "ex": "仕事 (しごと), 仕方 (しかた)"
+      },
+      {
+            "k": "業",
+            "rd": "わざ、ぎょう",
+            "romaji": "waza, gyou",
+            "id": "Bisnis, Industri, Pelajaran",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "🏢",
+            "ex": "授業 (じゅぎょう), 産業 (さんぎょう)"
+      },
+      {
+            "k": "代",
+            "rd": "か・わる、よ、だい",
+            "romaji": "kawaru, yo, dai",
+            "id": "Mengganti, Era, Biaya",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "💴",
+            "ex": "時代 (じだい), 電気代 (でんきだい)"
+      },
+      {
+            "k": "用",
+            "rd": "もち・いる、よう",
+            "romaji": "mochiiru, you",
+            "id": "Menggunakan, Urusan",
+            "cat": "BUDAYA",
+            "mandatory": true,
+            "icon": "📌",
+            "ex": "用意 (ようい), 用事 (ようじ)"
+      },
+      {
+            "k": "思",
+            "rd": "おも・う、し",
+            "romaji": "omou, shi",
+            "id": "Berpikir, Merasa",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "💭",
+            "ex": "思う (おもう), 思い出す (おもいだす)"
+      },
+      {
+            "k": "考",
+            "rd": "かんが・える、こう",
+            "romaji": "kangaeru, kou",
+            "id": "Memikirkan, Mempertimbangkan",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🤔",
+            "ex": "考える (かんがえる), 考え (かんがえ)"
+      },
+      {
+            "k": "知",
+            "rd": "し・る、ち",
+            "romaji": "shiru, chi",
+            "id": "Tahu, Mengenal",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "💡",
+            "ex": "知る (しる), 知り合い (しりあい)"
+      },
+      {
+            "k": "作",
+            "rd": "つく・る、さく、さ",
+            "romaji": "tsukuru, saku, sa",
+            "id": "Membuat",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🔨",
+            "ex": "作る (つくる), 作文 (さくぶん)"
+      },
+      {
+            "k": "使",
+            "rd": "つか・う、し",
+            "romaji": "tsukau, shi",
+            "id": "Menggunakan",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🔧",
+            "ex": "使う (つかう), 大使館 (たいしかん)"
+      },
+      {
+            "k": "持",
+            "rd": "も・つ、じ",
+            "romaji": "motsu, ji",
+            "id": "Membawa, Memiliki",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "👜",
+            "ex": "持つ (もつ), 気持ち (きもち)"
+      },
+      {
+            "k": "待",
+            "rd": "ま・つ、たい",
+            "romaji": "matsu, tai",
+            "id": "Menunggu",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "⏳",
+            "ex": "待つ (まつ), 招待 (しょうたい)"
+      },
+      {
+            "k": "止",
+            "rd": "と・まる、と・める、し",
+            "romaji": "tomaru, tomeru, shi",
+            "id": "Berhenti, Menghentikan",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🛑",
+            "ex": "止まる (とまる), 中止 (ちゅうし)"
+      },
+      {
+            "k": "歩",
+            "rd": "ある・く、あゆ・む、ほ",
+            "romaji": "aruku, ayumu, ho",
+            "id": "Berjalan Kaki",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🚶",
+            "ex": "歩く (あるく), 散歩 (さんぽ)"
+      },
+      {
+            "k": "走",
+            "rd": "はし・る、そう",
+            "romaji": "hashiru, sou",
+            "id": "Berlari",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🏃",
+            "ex": "走る (はしる), 競走 (きょうそう)"
+      },
+      {
+            "k": "起",
+            "rd": "お・きる、お・こす、き",
+            "romaji": "okiru, okosu, ki",
+            "id": "Bangun, Terjadi",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "⏰",
+            "ex": "起きる (おきる), 起こす (おこす)"
+      },
+      {
+            "k": "寝",
+            "rd": "ね・る、ね・かす、しん",
+            "romaji": "neru, nekasu, shin",
+            "id": "Tidur",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🛌",
+            "ex": "寝る (ねる), 昼寝 (ひるね)"
+      },
+      {
+            "k": "開",
+            "rd": "あ・く、あ・ける、ひら・く、かい",
+            "romaji": "aku, akeru, hiraku, kai",
+            "id": "Membuka",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "📖",
+            "ex": "開ける (あける), 開く (ひらく)"
+      },
+      {
+            "k": "閉",
+            "rd": "し・まる、し・める、と・じる、へい",
+            "romaji": "shimaru, shimeru, tojiru, hei",
+            "id": "Menutup",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "📕",
+            "ex": "閉める (しめる), 閉じる (とじる)"
+      },
+      {
+            "k": "教",
+            "rd": "おし・える、きょう",
+            "romaji": "oshieru, kyou",
+            "id": "Mengajar, Memberitahu",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🧑‍🏫",
+            "ex": "教える (おしえる), 教室 (きょうしつ)"
+      },
+      {
+            "k": "習",
+            "rd": "なら・う、しゅう",
+            "romaji": "narau, shuu",
+            "id": "Belajar, Berlatih",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "✍️",
+            "ex": "習う (ならう), 練習 (れんしゅう)"
+      },
+      {
+            "k": "勉",
+            "rd": "べん",
+            "romaji": "ben",
+            "id": "Berusaha, Belajar",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "📚",
+            "ex": "勉強 (べんきょう)"
+      },
+      {
+            "k": "強",
+            "rd": "つよ・い、きょう、ごう",
+            "romaji": "tsuyoi, kyou, gou",
+            "id": "Kuat, Belajar",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "💪",
+            "ex": "勉強 (べんきょう), 強い (つよい)"
+      },
+      {
+            "k": "貸",
+            "rd": "か・す、たい",
+            "romaji": "kasu, tai",
+            "id": "Meminjamkan",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "📤",
+            "ex": "貸す (かす), 貸し出し (かしだし)"
+      },
+      {
+            "k": "借",
+            "rd": "か・りる、しゃく",
+            "romaji": "kariru, shaku",
+            "id": "Meminjam",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "📥",
+            "ex": "借りる (かりる), 借金 (しゃっきん)"
+      },
+      {
+            "k": "送",
+            "rd": "おく・る、そう",
+            "romaji": "okuru, sou",
+            "id": "Mengirim, Mengantar",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "✉️",
+            "ex": "送る (おくる), 見送り (みおくり)"
+      },
+      {
+            "k": "切",
+            "rd": "き・る、き・れる、せつ",
+            "romaji": "kiru, kireru, setsu",
+            "id": "Memotong, Tiket",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "✂️",
+            "ex": "切る (きる), 切手 (きって), 親切 (しんせつ)"
+      },
+      {
+            "k": "売",
+            "rd": "う・る、う・れる、ばい",
+            "romaji": "uru, ureru, bai",
+            "id": "Menjual",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🏷️",
+            "ex": "売る (うる), 売り場 (うりば)"
+      },
+      {
+            "k": "買",
+            "rd": "か・う、ばい",
+            "romaji": "kau, bai",
+            "id": "Membeli",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🛒",
+            "ex": "買う (かう), 売買 (ばいばい)"
+      },
+      {
+            "k": "洗",
+            "rd": "あら・う、せん",
+            "romaji": "arau, sen",
+            "id": "Mencuci",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🫧",
+            "ex": "洗う (あらう), 洗濯 (せんたく)"
+      },
+      {
+            "k": "働",
+            "rd": "はたら・く、どう",
+            "romaji": "hataraku, dou",
+            "id": "Bekerja",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "💼",
+            "ex": "働く (はたらく), 労働 (ろうどう)"
+      },
+      {
+            "k": "動",
+            "rd": "うご・く、うご・かす、どう",
+            "romaji": "ugoku, ugokasu, dou",
+            "id": "Bergerak",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "⚙️",
+            "ex": "動く (うごく), 運動 (うんどう)"
+      },
+      {
+            "k": "運",
+            "rd": "はこ・ぶ、うん",
+            "romaji": "hakobu, un",
+            "id": "Mengangkut, Keberuntungan",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🚚",
+            "ex": "運ぶ (はこぶ), 運転 (うんてん)"
+      },
+      {
+            "k": "転",
+            "rd": "ころ・がる、てん",
+            "romaji": "korogaru, ten",
+            "id": "Berputar, Jatuh, Berpindah",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🚲",
+            "ex": "自転車 (じてんしゃ), 運転 (うんてん)"
+      },
+      {
+            "k": "乗",
+            "rd": "の・る、の・せる、じょう",
+            "romaji": "noru, noseru, jou",
+            "id": "Naik (Kendaraan)",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🚆",
+            "ex": "乗る (のる), 乗り場 (のりば)"
+      },
+      {
+            "k": "降",
+            "rd": "お・りる、ふ・る、こう",
+            "romaji": "oriru, furu, kou",
+            "id": "Turun (Kendaraan), Turun (Hujan)",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "☔",
+            "ex": "降りる (おりる), 雨が降る (あめがふる)"
+      },
+      {
+            "k": "着",
+            "rd": "き・る、つ・く、ちゃく",
+            "romaji": "kiru, tsuku, chaku",
+            "id": "Memakai (Baju), Tiba",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🧥",
+            "ex": "着る (きる), 着く (つく), 着物 (きもの)"
+      },
+      {
+            "k": "通",
+            "rd": "とお・る、かよ・う、つう",
+            "romaji": "tooru, kayou, tsuu",
+            "id": "Melewati, Pulang-pergi",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🛤️",
+            "ex": "通る (とおる), 通う (かよう), 交通 (こうつう)"
+      },
+      {
+            "k": "進",
+            "rd": "すす・む、しん",
+            "romaji": "susumu, shin",
+            "id": "Maju, Melanjutkan",
+            "cat": "VERBA",
+            "mandatory": false,
+            "icon": "⏩",
+            "ex": "進む (すすむ), 進学 (しんがく)"
+      },
+      {
+            "k": "集",
+            "rd": "あつ・まる、あつ・める、しゅう",
+            "romaji": "atsumaru, atsumeru, shuu",
+            "id": "Berkumpul, Mengumpulkan",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "👥",
+            "ex": "集まる (あつまる), 集める (あつめる)"
+      },
+      {
+            "k": "住",
+            "rd": "す・む、じゅう",
+            "romaji": "sumu, juu",
+            "id": "Tinggal, Menetap",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🏡",
+            "ex": "住む (すむ), 住所 (じゅうしょ)"
+      },
+      {
+            "k": "建",
+            "rd": "た・てる、た・つ、けん",
+            "romaji": "tateru, tatsu, ken",
+            "id": "Membangun",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🏗️",
+            "ex": "建てる (たてる), 建物 (たてもの)"
+      },
+      {
+            "k": "発",
+            "rd": "はつ、ほつ",
+            "romaji": "hatsu, hotsu",
+            "id": "Berangkat, Memancarkan",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🚀",
+            "ex": "出発 (しゅっぱつ), 発音 (はつおん)"
+      },
+      {
+            "k": "計",
+            "rd": "はか・る、けい",
+            "romaji": "hakaru, kei",
+            "id": "Mengukur, Merencanakan",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "⏱️",
+            "ex": "時計 (とけい), 計画 (けいかく)"
+      },
+      {
+            "k": "説",
+            "rd": "と・く、せつ",
+            "romaji": "toku, setsu",
+            "id": "Menjelaskan, Teori",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🗣️",
+            "ex": "説明 (せつめい), 小説 (しょうせつ)"
+      },
+      {
+            "k": "合",
+            "rd": "あ・う、ごう、がっ",
+            "romaji": "au, gou, ga",
+            "id": "Cocok, Sesuai, Bergabung",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🤝",
+            "ex": "合う (あう), 都合 (つごう), 試合 (しあい)"
+      },
+      {
+            "k": "急",
+            "rd": "いそ・ぐ、きゅう",
+            "romaji": "isogu, kyuu",
+            "id": "Buru-buru, Darurat",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "⚡",
+            "ex": "急ぐ (いそぐ), 急行 (きゅうこう)"
+      },
+      {
+            "k": "立",
+            "rd": "た・つ、りつ",
+            "romaji": "tatsu, ritsu",
+            "id": "Berdiri",
+            "cat": "VERBA",
+            "mandatory": false,
+            "icon": "🧍",
+            "ex": "役に立つ (やくにたつ)"
+      },
+      {
+            "k": "引",
+            "rd": "ひ・く、いん",
+            "romaji": "hiku, in",
+            "id": "Menarik",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🧲",
+            "ex": "引く (ひく), 引き出し (ひきだし)"
+      },
+      {
+            "k": "去",
+            "rd": "さ・る、きょ、こ",
+            "romaji": "saru, kyo, ko",
+            "id": "Pergi, Berlalu",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "📅",
+            "ex": "去年 (きょねん), 過去 (かこ)"
+      },
+      {
+            "k": "広",
+            "rd": "ひろ・い、こう",
+            "romaji": "hiroi, kou",
+            "id": "Luas",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🏟️",
+            "ex": "広い (ひろい), 広場 (ひろば)"
+      },
+      {
+            "k": "短",
+            "rd": "みじか・い、たん",
+            "romaji": "mijikai, tan",
+            "id": "Pendek",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "📏",
+            "ex": "短い (みじかい), 短所 (たんしょ)"
+      },
+      {
+            "k": "重",
+            "rd": "おも・い、かさ・ねる、じゅう",
+            "romaji": "omoi, kasaneru, juu",
+            "id": "Berat, Penting",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🏋️",
+            "ex": "重い (おもい), 重要 (じゅうよう)"
+      },
+      {
+            "k": "軽",
+            "rd": "かる・い、けい",
+            "romaji": "karui, kei",
+            "id": "Ringan",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🪶",
+            "ex": "軽い (かるい), 気軽 (きがる)"
+      },
+      {
+            "k": "早",
+            "rd": "はや・い、そう",
+            "romaji": "hayai, sou",
+            "id": "Cepat, Dini (Waktu)",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🌅",
+            "ex": "早い (はやい), 早朝 (そうちょう)"
+      },
+      {
+            "k": "速",
+            "rd": "はや・い、そく",
+            "romaji": "hayai, soku",
+            "id": "Cepat (Kecepatan)",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🚄",
+            "ex": "速い (はやい), 速度 (そくど)"
+      },
+      {
+            "k": "遅",
+            "rd": "おそ・い、おく・れる、ち",
+            "romaji": "osoi, okureru, chi",
+            "id": "Lambat, Terlambat",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🐢",
+            "ex": "遅い (おそい), 遅れる (おくれる)"
+      },
+      {
+            "k": "明",
+            "rd": "あか・るい、めい、みょう",
+            "romaji": "akarui, mei, myou",
+            "id": "Terang, Jelas",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "☀️",
+            "ex": "明るい (あかるい), 説明 (せつめい)"
+      },
+      {
+            "k": "暗",
+            "rd": "くら・い、あん",
+            "romaji": "kurai, an",
+            "id": "Gelap",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🌑",
+            "ex": "暗い (くらい), 暗記 (あんき)"
+      },
+      {
+            "k": "暑",
+            "rd": "あつ・い、しょ",
+            "romaji": "atsui, sho",
+            "id": "Panas (Cuaca)",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🥵",
+            "ex": "暑い (あつい), 暑さ (あつさ)"
+      },
+      {
+            "k": "寒",
+            "rd": "さむ・い、かん",
+            "romaji": "samui, kan",
+            "id": "Dingin (Cuaca)",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🥶",
+            "ex": "寒い (さむい), 寒気 (さむけ)"
+      },
+      {
+            "k": "暖",
+            "rd": "あたた・かい、だん",
+            "romaji": "atatakai, dan",
+            "id": "Hangat",
+            "cat": "ADJEKTIVA",
+            "mandatory": false,
+            "icon": "🌤️",
+            "ex": "暖かい (あたたかい), 暖房 (だんぼう)"
+      },
+      {
+            "k": "涼",
+            "rd": "すず・しい、りょう",
+            "romaji": "suzushii, ryou",
+            "id": "Sejuk",
+            "cat": "ADJEKTIVA",
+            "mandatory": false,
+            "icon": "🍃",
+            "ex": "涼しい (すずしい), 納涼 (のうりょう)"
+      },
+      {
+            "k": "悪",
+            "rd": "わる・い、あく",
+            "romaji": "warui, aku",
+            "id": "Buruk, Jahat",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "👎",
+            "ex": "悪い (わるい), 最悪 (さいあく)"
+      },
+      {
+            "k": "良",
+            "rd": "よ・い、りょう",
+            "romaji": "yoi, ryou",
+            "id": "Baik, Bagus",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "👍",
+            "ex": "良い (よい), 良好 (りょうこう)"
+      },
+      {
+            "k": "正",
+            "rd": "ただ・しい、せい、しょう",
+            "romaji": "tadashii, sei, shou",
+            "id": "Benar, Tepat",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "✅",
+            "ex": "正しい (ただしい), お正月 (おしょうがつ)"
+      },
+      {
+            "k": "同",
+            "rd": "おな・じ、どう",
+            "romaji": "onaji, dou",
+            "id": "Sama",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🟰",
+            "ex": "同じ (おなじ), 同時 (どうじ)"
+      },
+      {
+            "k": "別",
+            "rd": "わか・れる、べつ",
+            "romaji": "wakareru, betsu",
+            "id": "Berbeda, Berpisah",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🔀",
+            "ex": "特別 (とくべつ), 別れる (わかれる)"
+      },
+      {
+            "k": "特",
+            "rd": "とく",
+            "romaji": "toku",
+            "id": "Khusus, Spesial",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🌟",
+            "ex": "特別 (とくべつ), 特急 (とっきゅう)"
+      },
+      {
+            "k": "便",
+            "rd": "たよ・り、べん、びん",
+            "romaji": "tayori, ben, bin",
+            "id": "Praktis, Surat/Penerbangan",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "✨",
+            "ex": "便利 (べんり), 郵便局 (ゆうびんきょく)"
+      },
+      {
+            "k": "利",
+            "rd": "き・く、り",
+            "romaji": "kiku, ri",
+            "id": "Keuntungan, Praktis",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "💡",
+            "ex": "便利 (べんり), 利用 (りよう)"
+      },
+      {
+            "k": "不",
+            "rd": "ふ、ぶ",
+            "romaji": "fu, bu",
+            "id": "Tidak, Kurang (Prefiks)",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🚫",
+            "ex": "不便 (ふべん), 不安 (ふあん)"
+      },
+      {
+            "k": "有",
+            "rd": "あ・る、ゆう",
+            "romaji": "aru, yuu",
+            "id": "Ada, Memiliki, Terkenal",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "⭐",
+            "ex": "有名 (ゆうめい), 有料 (ゆうりょう)"
+      },
+      {
+            "k": "無",
+            "rd": "な・い、む、ぶ",
+            "romaji": "nai, mu, bu",
+            "id": "Tidak Ada, Gratis",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🆓",
+            "ex": "無料 (むりょう), 無理 (むり)"
+      },
+      {
+            "k": "近",
+            "rd": "ちか・い、きん",
+            "romaji": "chikai, kin",
+            "id": "Dekat",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "📍",
+            "ex": "近い (ちかい), 近所 (きんじょ)"
+      },
+      {
+            "k": "遠",
+            "rd": "とお・い、えん",
+            "romaji": "tooi, en",
+            "id": "Jauh",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🔭",
+            "ex": "遠い (とおい), 遠慮 (えんりょ)"
+      },
+      {
+            "k": "低",
+            "rd": "ひく・い、てい",
+            "romaji": "hikui, tei",
+            "id": "Rendah",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "📉",
+            "ex": "低い (ひくい), 最低 (さいてい)"
+      },
+      {
+            "k": "弱",
+            "rd": "よわ・い、じゃく",
+            "romaji": "yowai, jaku",
+            "id": "Lemah",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🥀",
+            "ex": "弱い (よわい), 弱点 (じゃくてん)"
+      },
+      {
+            "k": "太",
+            "rd": "ふと・い、たい、た",
+            "romaji": "futoi, tai, ta",
+            "id": "Gemuk, Tebal",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "⭕",
+            "ex": "太い (ふとい), 太陽 (たいよう)"
+      },
+      {
+            "k": "細",
+            "rd": "ほそ・い、こま・かい、さい",
+            "romaji": "hosoi, komakai, sai",
+            "id": "Tipis, Halus, Rinci",
+            "cat": "ADJEKTIVA",
+            "mandatory": false,
+            "icon": "🧵",
+            "ex": "細い (ほそい), 細かい (こまかい)"
+      },
+      {
+            "k": "赤",
+            "rd": "あか、あか・い、せき",
+            "romaji": "aka, akai, seki",
+            "id": "Merah",
+            "cat": "ADJEKTIVA",
+            "mandatory": false,
+            "icon": "🔴",
+            "ex": "赤ちゃん (あかちゃん)"
+      },
+      {
+            "k": "青",
+            "rd": "あお、あお・い、せい",
+            "romaji": "ao, aoi, sei",
+            "id": "Biru, Muda",
+            "cat": "ADJEKTIVA",
+            "mandatory": false,
+            "icon": "🔵",
+            "ex": "青年 (せいねん)"
+      },
+      {
+            "k": "黒",
+            "rd": "くろ、くろ・い、こく",
+            "romaji": "kuro, kuroi, koku",
+            "id": "Hitam",
+            "cat": "ADJEKTIVA",
+            "mandatory": false,
+            "icon": "⬛",
+            "ex": "黒板 (こくばん)"
+      },
+      {
+            "k": "白",
+            "rd": "しろ、しろ・い、はく",
+            "romaji": "shiro, shiroi, haku",
+            "id": "Putih",
+            "cat": "ADJEKTIVA",
+            "mandatory": false,
+            "icon": "⬜",
+            "ex": "白鳥 (はくちょう)"
+      },
+      {
+            "k": "元",
+            "rd": "もと、げん、がん",
+            "romaji": "moto, gen, gan",
+            "id": "Asal, Sehat",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "💪",
+            "ex": "元気 (げんき), 元日 (がんじつ)"
+      },
+      {
+            "k": "静",
+            "rd": "しず・か、せい",
+            "romaji": "shizuka, sei",
+            "id": "Tenang, Sepi",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🤫",
+            "ex": "静か (しずか), 静止 (せいし)"
+      },
+      {
+            "k": "由",
+            "rd": "よし、ゆう、ゆ",
+            "romaji": "yoshi, yuu, yu",
+            "id": "Alasan, Bebas",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🕊️",
+            "ex": "自由 (じゆう), 理由 (りゆう)"
+      },
+      {
+            "k": "直",
+            "rd": "なお・す、ただ・ちに、ちょく",
+            "romaji": "naosu, tadachini, choku",
+            "id": "Lurus, Memperbaiki",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🔧",
+            "ex": "直す (なおす), 真っ直ぐ (まっすぐ)"
+      },
+      {
+            "k": "全",
+            "rd": "すべ・て、まった・く、ぜん",
+            "romaji": "subete, mattaku, zen",
+            "id": "Semua, Seluruh",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🌐",
+            "ex": "全部 (ぜんぶ), 安全 (あんぜん)"
+      },
+      {
+            "k": "部",
+            "rd": "ぶ",
+            "romaji": "bu",
+            "id": "Bagian, Klub",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🧩",
+            "ex": "全部 (ぜんぶ), 部屋 (へや)"
+      },
+      {
+            "k": "半",
+            "rd": "はん",
+            "romaji": "han",
+            "id": "Setengah",
+            "cat": "ADJEKTIVA",
+            "mandatory": false,
+            "icon": "🌗",
+            "ex": "半分 (はんぶん)"
+      },
+      {
+            "k": "両",
+            "rd": "りょう",
+            "romaji": "ryou",
+            "id": "Kedua-duanya",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "✌️",
+            "ex": "両親 (りょうしん), 両方 (りょうほう)"
+      },
+      {
+            "k": "方",
+            "rd": "かた、ほう",
+            "romaji": "kata, hou",
+            "id": "Cara, Arah",
+            "cat": "ADJEKTIVA",
+            "mandatory": false,
+            "icon": "🧭",
+            "ex": "使い方 (つかいかた)"
+      },
+      {
+            "k": "民",
+            "rd": "たみ、みん",
+            "romaji": "tami, min",
+            "id": "Rakyat, Warga",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "👥",
+            "ex": "市民 (しみん), 国民 (こくみん)"
+      },
+      {
+            "k": "公",
+            "rd": "おおやけ、こう",
+            "romaji": "ooyake, kou",
+            "id": "Publik, Umum",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🏞️",
+            "ex": "公園 (こうえん), 公務員 (こうむいん)"
+      },
+      {
+            "k": "園",
+            "rd": "その、えん",
+            "romaji": "sono, en",
+            "id": "Taman, Kebun",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🌳",
+            "ex": "公園 (こうえん), 動物園 (どうぶつえん)"
+      },
+      {
+            "k": "力",
+            "rd": "ちから、りょく、りき",
+            "romaji": "chikara, ryoku, riki",
+            "id": "Kekuatan, Tenaga",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "⚡",
+            "ex": "力 (ちから), 電力 (でんりょく)"
+      },
+      {
+            "k": "口",
+            "rd": "くち、こう",
+            "romaji": "kuchi, kou",
+            "id": "Populasi, Mulut",
+            "cat": "ADJEKTIVA",
+            "mandatory": false,
+            "icon": "🗣️",
+            "ex": "人口 (じんこう)"
+      },
+      {
+            "k": "目",
+            "rd": "め、もく",
+            "romaji": "me, moku",
+            "id": "Tujuan, Mata",
+            "cat": "ADJEKTIVA",
+            "mandatory": false,
+            "icon": "🎯",
+            "ex": "目的 (もくてき)"
+      },
+      {
+            "k": "的",
+            "rd": "まと、てき",
+            "romaji": "mato, teki",
+            "id": "Target, Bersifat (-tik)",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🎯",
+            "ex": "目的 (もくてき), 文化的 (ぶんかてき)"
+      },
+      {
+            "k": "安",
+            "rd": "やす・い、あん",
+            "romaji": "yasui, an",
+            "id": "Aman, Tenang",
+            "cat": "ADJEKTIVA",
+            "mandatory": false,
+            "icon": "🛡️",
+            "ex": "安全 (あんぜん)"
+      },
+      {
+            "k": "化",
+            "rd": "ば・ける、か、け",
+            "romaji": "bakeru, ka, ke",
+            "id": "Berubah, -isasi",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🦋",
+            "ex": "文化 (ぶんか), 化粧 (けしょう)"
+      },
+      {
+            "k": "産",
+            "rd": "う・む、さん",
+            "romaji": "umu, san",
+            "id": "Melahirkan, Produksi",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "🎁",
+            "ex": "お土産 (おみやげ), 産業 (さんぎょう)"
+      },
+      {
+            "k": "以",
+            "rd": "い",
+            "romaji": "i",
+            "id": "Lebih dari, Dengan",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "📊",
+            "ex": "以上 (いじょう), 以下 (いか)"
+      },
+      {
+            "k": "会",
+            "rd": "あ・う、かい",
+            "romaji": "au, kai",
+            "id": "Bertemu",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🤝",
+            "ex": "会話 (かいわ)"
+      },
+      {
+            "k": "台",
+            "rd": "だい、たい",
+            "romaji": "dai, tai",
+            "id": "Alas, Satuan Mesin",
+            "cat": "TEMPAT",
+            "mandatory": true,
+            "icon": "🖥️",
+            "ex": "台風 (たいふう), 一台 (いちだい)"
+      },
+      {
+            "k": "好",
+            "rd": "す・き、この・む、こう",
+            "romaji": "suki, konomu, kou",
+            "id": "Suka, Gemar",
+            "cat": "ADJEKTIVA",
+            "mandatory": true,
+            "icon": "❤️",
+            "ex": "好き (すき), 大好き (だいすき)"
+      },
+      {
+            "k": "帰",
+            "rd": "かえ・る、き",
+            "romaji": "kaeru, ki",
+            "id": "Pulang",
+            "cat": "VERBA",
+            "mandatory": true,
+            "icon": "🏠",
+            "ex": "帰る (かえる)"
+      },
+      {
+            "k": "田",
+            "rd": "た、でん",
+            "romaji": "ta, den",
+            "id": "Sawah",
+            "cat": "ALAM",
+            "mandatory": false,
+            "icon": "🌾",
+            "ex": "田んぼ (たんぼ)"
+      }
+];
+
+    let currentPriorityFilter = "ALL";
+    let currentCategoryFilter = "ALL";
+    let filteredKanjiList = [...kanjiN4MasterData];
+    let currentFlashIndex = 0;
+    let currentViewMode = 'flip';
+
+    function initKanjiApp() {
+      applyKanjiFilter();
+    }
+
+    function setPriorityFilter(priorityKey, btn) {
+      currentPriorityFilter = priorityKey;
+      document.getElementById('btnFilterAll').className = `btn-priority ${priorityKey === 'ALL' ? 'all-active' : ''}`;
+      document.getElementById('btnFilterMandatory').className = `btn-priority ${priorityKey === 'MANDATORY' ? 'active' : ''}`;
+      applyKanjiFilter();
+    }
+
+    function setCategoryFilter(categoryKey, btn) {
+      currentCategoryFilter = categoryKey;
+      document.querySelectorAll('.btn-cat').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyKanjiFilter();
+    }
+
+    function handleSearch() {
+      applyKanjiFilter();
+    }
+
+    function switchViewMode(mode) {
+      currentViewMode = mode;
+      document.getElementById('btnModeFlip').classList.toggle('active', mode === 'flip');
+      document.getElementById('btnModeFlex').classList.toggle('active', mode === 'flex');
+      document.getElementById('btnModeList').classList.toggle('active', mode === 'list');
+
+      document.getElementById('flipModeView').style.display = (mode === 'flip') ? 'flex' : 'none';
+      document.getElementById('flexModeSection').style.display = (mode === 'flex') ? 'block' : 'none';
+      document.getElementById('listModeView').style.display = (mode === 'list') ? 'grid' : 'none';
+    }
+
+    function applyKanjiFilter() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      
+      filteredKanjiList = kanjiN4MasterData.filter(item => {
+        const matchPriority = (currentPriorityFilter === "ALL") || (item.mandatory === true);
+        const matchCategory = (currentCategoryFilter === "ALL") || (item.cat === currentCategoryFilter);
+        const matchQuery = !query || 
+                           item.k.toLowerCase().includes(query) || 
+                           item.rd.toLowerCase().includes(query) || 
+                           item.romaji.toLowerCase().includes(query) || 
+                           item.id.toLowerCase().includes(query) || 
+                           item.ex.toLowerCase().includes(query);
+        return matchPriority && matchCategory && matchQuery;
+      });
+
+      currentFlashIndex = 0;
+      updateFlashcardDisplay();
+      renderFlexView();
+      renderListView();
+    }
+
+    // --- LOGIKA FLIP CARD TUNGGAL ---
+    function toggleCardFlip() {
+      const card = document.getElementById('flipCardInner');
+      card.classList.toggle('is-flipped');
+    }
+
+    function updateFlashcardDisplay() {
+      const card = document.getElementById('flipCardInner');
+      card.classList.remove('is-flipped');
+
+      if (filteredKanjiList.length === 0) {
+        document.getElementById('flipFrontKanji').innerText = "無";
+        document.getElementById('flipFrontPriorityBadge').style.display = "none";
+        document.getElementById('flipBackMeaning').innerText = "Kanji Tidak Ditemukan";
+        document.getElementById('flipBackReading').innerText = "-";
+        document.getElementById('flipBackRomaji').innerText = "";
+        document.getElementById('flipBackExample').innerText = "Coba gunakan kata kunci pencarian lain";
+        document.getElementById('flipBackPriorityBadge').style.display = "none";
+        document.getElementById('flipCounterText').innerText = "0 dari 0 Kartu";
+        return;
+      }
+
+      const item = filteredKanjiList[currentFlashIndex];
+      
+      // Sisi Depan
+      document.getElementById('flipFrontKanji').innerText = item.k;
+      const frontBadge = document.getElementById('flipFrontPriorityBadge');
+      frontBadge.style.display = "inline-block";
+      frontBadge.className = item.mandatory ? 'badge-mandatory' : 'badge-support';
+      frontBadge.innerText = item.mandatory ? '⭐ WAJIB' : '📘 PENDUKUNG';
+
+      // Sisi Belakang
+      document.getElementById('flipBackMeaning').innerText = item.id;
+      document.getElementById('flipBackReading').innerText = item.rd;
+      document.getElementById('flipBackRomaji').innerText = item.romaji;
+      document.getElementById('flipBackExample').innerText = `Contoh: ${item.ex}`;
+      const backBadge = document.getElementById('flipBackPriorityBadge');
+      backBadge.style.display = "inline-block";
+      backBadge.className = item.mandatory ? 'badge-mandatory' : 'badge-support';
+      backBadge.innerText = item.mandatory ? '⭐ WAJIB' : '📘 PENDUKUNG';
+
+      document.getElementById('flipCounterText').innerText = `Kartu ${currentFlashIndex + 1} dari ${filteredKanjiList.length}`;
+    }
+
+    function navigateFlashcard(step) {
+      if (filteredKanjiList.length === 0) return;
+      currentFlashIndex += step;
+      if (currentFlashIndex < 0) currentFlashIndex = filteredKanjiList.length - 1;
+      if (currentFlashIndex >= filteredKanjiList.length) currentFlashIndex = 0;
+      updateFlashcardDisplay();
+    }
+
+    function shuffleCurrentList() {
+      if (filteredKanjiList.length <= 1) return;
+      for (let i = filteredKanjiList.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredKanjiList[i], filteredKanjiList[j]] = [filteredKanjiList[j], filteredKanjiList[i]];
+      }
+      currentFlashIndex = 0;
+      updateFlashcardDisplay();
+      renderFlexView();
+      renderListView();
+    }
+
+    function playCurrentFlashVoice() {
+      if (filteredKanjiList.length === 0) return;
+      playAudioVoice(filteredKanjiList[currentFlashIndex].k);
+    }
+
+    // --- LOGIKA MODE FLEKSIBEL (GRID MULTI FLIP) ---
+    function renderFlexView() {
+      const container = document.getElementById('flexModeView');
+      const countEl = document.getElementById('flexTotalText');
+      container.innerHTML = '';
+      countEl.innerText = `Menampilkan ${filteredKanjiList.length} Kanji`;
+
+      if (filteredKanjiList.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size: 2rem; margin-bottom: 8px;">🔍</div>
+            <p style="font-weight: 700;">Kanji tidak ditemukan</p>
+          </div>
+        `;
+        return;
+      }
+
+      filteredKanjiList.forEach(item => {
+        const card = document.createElement('div');
+        card.className = `flex-card ${item.mandatory ? 'is-must' : ''}`;
+        card.onclick = () => card.classList.toggle('flipped');
+
+        card.innerHTML = `
+          <div class="flex-card-inner">
+            <div class="flex-card-front">
+              ${item.mandatory ? '<div class="flex-tag-must">⭐ Wajib N4</div>' : ''}
+              <div class="flex-kanji-char">${item.k}</div>
+              <div class="flex-hint-tap">Ketuk balik 🔄</div>
+            </div>
+            <div class="flex-card-back">
+              <div class="flex-visual-icon">${item.icon || '📖'}</div>
+              <div class="flex-hiragana">${item.rd}</div>
+              <div class="flex-romaji">${item.romaji}</div>
+              <div class="flex-meaning">${item.id}</div>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // --- LOGIKA DAFTAR GRID KAMUS ---
+    function renderListView() {
+      const container = document.getElementById('listModeView');
+      container.innerHTML = '';
+
+      if (filteredKanjiList.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size: 2rem; margin-bottom: 8px;">🔍</div>
+            <p style="font-weight: 700;">Kanji tidak ditemukan</p>
+          </div>
+        `;
+        return;
+      }
+
+      filteredKanjiList.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'vocab-card';
+        card.innerHTML = `
+          <div class="vocab-top">
+            <div class="vocab-mini-illus">${item.k}</div>
+            <div class="vocab-text-group">
+              <div class="vocab-jp">${item.k}</div>
+              <div class="vocab-reading-mini">${item.rd} &bull; <i>${item.romaji}</i></div>
+              <div class="vocab-id">${item.id}</div>
+              <div class="vocab-examples-mini">${item.ex}</div>
+            </div>
+          </div>
+          <div class="vocab-bottom">
+            <div style="display:flex; align-items:center; gap:4px;">
+              <span class="${item.mandatory ? 'badge-mandatory' : 'badge-support'}">${item.mandatory ? '⭐ WAJIB' : '📘 PENDUKUNG'}</span>
+              <span class="tag-category">${item.cat}</span>
+            </div>
+            <button class="btn-audio-mini" onclick="playAudioVoice('${item.k}')">🔊 Dengar</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function playAudioVoice(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'ja-JP';
+        utterance.rate = 0.85;
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    window.onload = initKanjiApp;
+  </script>
+</body>
+</html>
+
