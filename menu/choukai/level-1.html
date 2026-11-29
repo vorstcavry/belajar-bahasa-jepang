@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 1 - Latihan Choukai JLPT N5</title>
+
+    <!-- Inisialisasi Tema Instan untuk Mencegah Efek Kedip (FOUC) -->
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem('theme_preference');
+                if (savedTheme === 'light' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+                    document.documentElement.classList.add('light-theme');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <style>
+        /* ================= TEMA DEFAULT (DARK MODE) ================= */
+        :root {
+            --primary: #818cf8;
+            --primary-dark: #f8fafc;
+            --primary-light: #60a5fa;
+            --accent: #f59e0b;
+            --accent-red: #f87171;
+            --accent-green: #4ade80;
+            --bg-body: #0f172a;
+            --bg-card: #1e293b;
+            --bg-subtle: #0f172a;
+            --bg-header-sub: #172033;
+            --bg-audio: rgba(37, 99, 235, 0.14);
+            --border-audio: rgba(96, 165, 250, 0.45);
+            --text-audio: #93c5fd;
+            --bg-analysis: rgba(22, 163, 74, 0.15);
+            --border-analysis: rgba(74, 222, 128, 0.35);
+            --text-analysis: #86efac;
+            --bg-correct: rgba(22, 163, 74, 0.22);
+            --text-correct: #86efac;
+            --bg-wrong: rgba(220, 38, 38, 0.22);
+            --text-wrong: #fca5a5;
+            --badge-card-bg: #1e1b4b;
+            --badge-card-text: #a5b4fc;
+            --header-gradient: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            --toggle-btn-bg: #1e293b;
+            --toggle-btn-border: #475569;
+            --toggle-btn-text: #f8fafc;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --font-family: 'Segoe UI', 'Meiryo', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+        }
+
+        /* ================= TEMA TERANG (LIGHT MODE) ================= */
+        html.light-theme, body.light-theme {
+            --primary: #1e3a8a;
+            --primary-dark: #0f172a;
+            --primary-light: #3b82f6;
+            --accent: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-green: #10b981;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-header-sub: #f1f5f9;
+            --bg-audio: #eff6ff;
+            --border-audio: #93c5fd;
+            --text-audio: #1e40af;
+            --bg-analysis: #f0fdf4;
+            --border-analysis: #bbf7d0;
+            --text-analysis: #166534;
+            --bg-correct: #dcfce7;
+            --text-correct: #166534;
+            --bg-wrong: #fee2e2;
+            --text-wrong: #991b1b;
+            --badge-card-bg: #e0e7ff;
+            --badge-card-text: #3730a3;
+            --header-gradient: linear-gradient(135deg, #1e3a8a 0%, #1e293b 100%);
+            --toggle-btn-bg: #ffffff;
+            --toggle-btn-border: #cbd5e1;
+            --toggle-btn-text: #0f172a;
+            --shadow-color: rgba(100, 116, 139, 0.12);
+
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px 16px 60px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Top Navigation Controls */
+        .top-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-back-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-back-hub {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--toggle-btn-bg);
+            border: 1.5px solid var(--toggle-btn-border);
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 0.84rem;
+            padding: 8px 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            box-shadow: 0 2px 8px var(--shadow-color);
+            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-back-hub:hover {
+            transform: translateX(-3px);
+        }
+
+        .theme-toggle-btn {
+            background: var(--toggle-btn-bg);
+            border: 1.5px solid var(--toggle-btn-border);
+            color: var(--toggle-btn-text);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px var(--shadow-color);
+            font-size: 1.2rem;
+            user-select: none;
+            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .theme-toggle-btn:hover {
+            transform: scale(1.08);
+        }
+
+        /* Header */
+        .chapter-header {
+            background: var(--header-gradient);
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 24px 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px var(--shadow-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .badge-series {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.2);
+            border: 1px solid var(--accent);
+            color: #fef08a;
+            font-size: 0.75rem;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .chapter-header h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+            color: #ffffff;
+        }
+
+        .chapter-header p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        .page-badge {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 8px;
+        }
+
+        /* Choukai Card */
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 6px var(--shadow-color);
+            margin-bottom: 24px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-header {
+            background: var(--bg-header-sub);
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .card-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: var(--badge-card-bg);
+            color: var(--badge-card-text);
+        }
+
+        .card-body {
+            padding: 18px;
+        }
+
+        /* Audio Box TTS */
+        .audio-player-box {
+            background: var(--bg-audio);
+            border: 1px dashed var(--border-audio);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .audio-controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-tts {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-tts:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .btn-tts-slow {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-tts-slow:hover {
+            background: var(--bg-header-sub);
+        }
+
+        .btn-stop {
+            background: var(--bg-wrong);
+            color: var(--text-wrong);
+            border: 1px solid var(--accent-red);
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-stop:hover {
+            opacity: 0.9;
+        }
+
+        .audio-status {
+            font-size: 0.8rem;
+            color: var(--text-audio);
+            font-weight: 600;
+        }
+
+        /* Question Box */
+        .question-box {
+            background: var(--bg-subtle);
+            border-left: 4px solid var(--primary-light);
+            padding: 10px 14px;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 14px;
+        }
+
+        .question-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 3px;
+        }
+
+        .question-romaji {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* Options */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .opt-btn {
+            text-align: left;
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 14px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .opt-btn:hover {
+            background: var(--bg-header-sub);
+            border-color: var(--text-muted);
+        }
+
+        .opt-btn.correct {
+            background: var(--bg-correct) !important;
+            border-color: var(--accent-green) !important;
+            color: var(--text-correct) !important;
+            font-weight: 700;
+        }
+
+        .opt-btn.wrong {
+            background: var(--bg-wrong) !important;
+            border-color: var(--accent-red) !important;
+            color: var(--text-wrong) !important;
+        }
+
+        /* Accordion / Script Reveal */
+        details {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.88rem;
+            margin-top: 10px;
+        }
+
+        summary {
+            font-weight: 700;
+            color: var(--primary);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .script-content {
+            margin-top: 10px;
+            line-height: 1.6;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 10px;
+        }
+
+        .script-dialog {
+            margin-bottom: 8px;
+        }
+
+        .script-dialog strong {
+            color: var(--primary-dark);
+        }
+
+        .script-analysis {
+            background: var(--bg-analysis);
+            border: 1px solid var(--border-analysis);
+            color: var(--text-analysis);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.83rem;
+            margin-top: 8px;
+        }
+
+        /* Full Width Card */
+        .full-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 6px var(--shadow-color);
+            margin-bottom: 24px;
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        .full-card h3 {
+            font-size: 1.15rem;
+            color: var(--primary-dark);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            margin-top: 8px;
+        }
+
+        .styled-table th, .styled-table td {
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .styled-table th {
+            background-color: var(--bg-header-sub);
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Top Navigation Controls -->
+        <div class="top-controls">
+            <div class="nav-back-group">
+                <a href="/menu/choukai/latihan-choukai.html" class="btn-back-hub">
+                    <span>←</span> Kembali
+                </a>
+            </div>
+            <button class="theme-toggle-btn" id="themeToggleBtn" type="button" title="Ubah Tema">
+                <span id="themeIcon">🌙</span>
+            </button>
+        </div>
+
+        <!-- Header Section -->
+        <header class="chapter-header">
+            <div>
+                <span class="badge-series">Latihan Choukai • Level 01</span>
+                <h1>Level 1: Angka, Jam, Tanggal &amp; Harga</h1>
+                <p>Latihan melatih kepekaan telinga menangkap angka, waktu, nomor telepon, dan nominal belanja.</p>
+            </div>
+            <div class="page-badge">Made by Vorst Cavry</div>
+        </header>
+
+        <!-- SOAL 1 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Mondai 1: Menentukan Jam Janji Temu</div>
+                <span class="card-badge">Audio Latihan 01</span>
+            </div>
+            <div class="card-body">
+                <div class="audio-player-box">
+                    <div class="audio-controls">
+                        <button class="btn-tts" onclick="playChoukaiDialog([
+                            { speaker: 'female', text: '明日、何時に会いましょうか。7時はどうですか。' },
+                            { speaker: 'male', text: '7時は、ちょっと早いですね… 8時はどうですか。' },
+                            { speaker: 'female', text: 'いいですよ。じゃ、8時に会いましょう。' }
+                        ], 1.0)">
+                            🔊 Putar Suara Alami (1.0x)
+                        </button>
+                        <button class="btn-tts-slow" onclick="playChoukaiDialog([
+                            { speaker: 'female', text: '明日、何時に会いましょうか。7時はどうですか。' },
+                            { speaker: 'male', text: '7時は、ちょっと早いですね… 8時はどうですか。' },
+                            { speaker: 'female', text: 'いいですよ。じゃ、8時に会いましょう。' }
+                        ], 0.82)">
+                            🐢 Lambat (0.8x)
+                        </button>
+                        <button class="btn-stop" onclick="stopAudio()">⏹ Stop</button>
+                    </div>
+                    <span class="audio-status">Voice Dialog Alami Aktif</span>
+                </div>
+
+                <div class="question-box">
+                    <p class="question-title">男の人と 女の人が 話しています。２人は 何時に 会いますか。</p>
+                    <p class="question-romaji">(Otoko no hito to onna no hito ga hanashite imasu. Futari wa nan-ji ni aimasu ka?)</p>
+                </div>
+
+                <div class="options-grid">
+                    <button class="opt-btn" onclick="checkAnswer(this, false)">1. 7じ (Pukul 07.00) <span></span></button>
+                    <button class="opt-btn" onclick="checkAnswer(this, false)">2. 7じはん (Pukul 07.30) <span></span></button>
+                    <button class="opt-btn" onclick="checkAnswer(this, true)">3. 8じ (Pukul 08.00) <span></span></button>
+                    <button class="opt-btn" onclick="checkAnswer(this, false)">4. 8じはん (Pukul 08.30) <span></span></button>
+                </div>
+
+                <details>
+                    <summary>🔍 Lihat Transkrip &amp; Pembahasan</summary>
+                    <div class="script-content">
+                        <div class="script-dialog">
+                            <p><strong>女：</strong>あした 何時に 会いましょうか。7時は どうですか。<br>
+                            <em>(Ashita nan-ji ni aimashou ka. Shichi-ji wa dou desu ka.)</em></p>
+                            <p><strong>男：</strong>7時は ちょっと 早いですね… 8時は どうですか。<br>
+                            <em>(Shichi-ji wa chotto hayai desu ne... Hachi-ji wa dou desu ka.)</em></p>
+                            <p><strong>女：</strong>いいですよ。じゃ、8時に 会いましょう。<br>
+                            <em>(Ii desu yo. Ja, hachi-ji ni aimashou.)</em></p>
+                        </div>
+                        <div class="script-analysis">
+                            <strong>💡 Kunci Jawaban: 3 (8じ / Jam 8)</strong><br>
+                            Wanita mengusulkan jam 7, tetapi pria menolak secara halus (<em>7時はちょっと早い</em> / jam 7 agak kepagian) dan mengusulkan jam 8. Wanita menyetujuinya (<em>8時に会いましょう</em>).
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- SOAL 2 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Mondai 2: Menangkap Angka Menit Kereta</div>
+                <span class="card-badge">Audio Latihan 02</span>
+            </div>
+            <div class="card-body">
+                <div class="audio-player-box">
+                    <div class="audio-controls">
+                        <button class="btn-tts" onclick="playChoukaiDialog([
+                            { speaker: 'announcer', text: 'みなさま、次の東京行き電車は、9時40分に出発いたします。' }
+                        ], 1.0)">
+                            🔊 Putar Suara Alami (1.0x)
+                        </button>
+                        <button class="btn-tts-slow" onclick="playChoukaiDialog([
+                            { speaker: 'announcer', text: 'みなさま、次の東京行き電車は、9時40分に出発いたします。' }
+                        ], 0.82)">
+                            🐢 Lambat (0.8x)
+                        </button>
+                        <button class="btn-stop" onclick="stopAudio()">⏹ Stop</button>
+                    </div>
+                    <span class="audio-status">Voice Dialog Alami Aktif</span>
+                </div>
+
+                <div class="question-box">
+                    <p class="question-title">駅で アナウンスを 聞いています。次の 電車は 何分に 出ますか。</p>
+                    <p class="question-romaji">(Eki de anaunsu o kiite imasu. Tsugi no densha wa nan-pun ni demasu ka?)</p>
+                </div>
+
+                <div class="options-grid">
+                    <button class="opt-btn" onclick="checkAnswer(this, false)">1. 9じ 14ふん (Pukul 09.14) <span></span></button>
+                    <button class="opt-btn" onclick="checkAnswer(this, true)">2. 9じ 40ぷん (Pukul 09.40) <span></span></button>
+                    <button class="opt-btn" onclick="checkAnswer(this, false)">3. 9じ 45ふん (Pukul 09.45) <span></span></button>
+                    <button class="opt-btn" onclick="checkAnswer(this, false)">4. 10じ 4ふん (Pukul 10.04) <span></span></button>
+                </div>
+
+                <details>
+                    <summary>🔍 Lihat Transkrip &amp; Pembahasan</summary>
+                    <div class="script-content">
+                        <div class="script-dialog">
+                            <p><strong>アナウンス：</strong>みなさま、次の とうきょう行き 電車は、9時 40分に 出発いたします。<br>
+                            <em>(Minasama, tsugi no Toukyou-yuki densha wa, ku-ji yon-juppun ni shuppatsu itashimasu.)</em></p>
+                        </div>
+                        <div class="script-analysis">
+                            <strong>💡 Kunci Jawaban: 2 (9じ 40ぷん / 09.40)</strong><br>
+                            Perhatikan perbedaan pelafalan <strong>yon-juppun (40 menit)</strong> dengan <em>juu-yon-fun (14 menit)</em>. Kereta berangkat pukul 9 lewat 40 menit.
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- SOAL 3 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Mondai 3: Total Harga Belanja Toko</div>
+                <span class="card-badge">Audio Latihan 03</span>
+            </div>
+            <div class="card-body">
+                <div class="audio-player-box">
+                    <div class="audio-controls">
+                        <button class="btn-tts" onclick="playChoukaiDialog([
+                            { speaker: 'male', text: 'すみません、このパンとジュースをください。' },
+                            { speaker: 'female', text: 'はい。パンが150円で、ジュースが800円ですね。合わせて950円でございます。' }
+                        ], 1.0)">
+                            🔊 Putar Suara Alami (1.0x)
+                        </button>
+                        <button class="btn-tts-slow" onclick="playChoukaiDialog([
+                            { speaker: 'male', text: 'すみません、このパンとジュースをください。' },
+                            { speaker: 'female', text: 'はい。パンが150円で、ジュースが800円ですね。合わせて950円でございます。' }
+                        ], 0.82)">
+                            🐢 Lambat (0.8x)
+                        </button>
+                        <button class="btn-stop" onclick="stopAudio()">⏹ Stop</button>
+                    </div>
+                    <span class="audio-status">Voice Dialog Alami Aktif</span>
+                </div>
+
+                <div class="question-box">
+                    <p class="question-title">店で 男の人と 店員が 話しています。男の人は 全部で いくら 払いますか。</p>
+                    <p class="question-romaji">(Mise de otoko no hito to ten'in ga hanashite imasu. Otoko no hito wa zenbu de ikura haraimasu ka?)</p>
+                </div>
+
+                <div class="options-grid">
+                    <button class="opt-btn" onclick="checkAnswer(this, false)">1. 500えん (500 Yen) <span></span></button>
+                    <button class="opt-btn" onclick="checkAnswer(this, false)">2. 800えん (800 Yen) <span></span></button>
+                    <button class="opt-btn" onclick="checkAnswer(this, true)">3. 950えん (950 Yen) <span></span></button>
+                    <button class="opt-btn" onclick="checkAnswer(this, false)">4. 1,000えん (1.000 Yen) <span></span></button>
+                </div>
+
+                <details>
+                    <summary>🔍 Lihat Transkrip &amp; Pembahasan</summary>
+                    <div class="script-content">
+                        <div class="script-dialog">
+                            <p><strong>男：</strong>すみません、この パンと ジュースを ください。<br>
+                            <em>(Sumimasen, kono pan to juusu o kudasai.)</em></p>
+                            <p><strong>店員：</strong>はい。パンが 150円で、ジュースが 800円ですね。合わせて 950円で ございます。<br>
+                            <em>(Hai. Pan ga hyaku go-juu en de, juusu ga happyaku en desu ne. Awasete kyuu-hyaku go-juu en de gozaimasu.)</em></p>
+                        </div>
+                        <div class="script-analysis">
+                            <strong>💡 Kunci Jawaban: 3 (950えん / Kyuu-hyaku go-juu en)</strong><br>
+                            Roti seharga 150 Yen ditambah jus 800 Yen, total gabungan yang harus dibayarkan (<em>合わせて / awasete</em>) adalah 950 Yen.
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- SOAL 4 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Mondai 4: Mencatat Tanggal Ulang Tahun</div>
+                <span class="card-badge">Audio Latihan 04</span>
+            </div>
+            <div class="card-body">
+                <div class="audio-player-box">
+                    <div class="audio-controls">
+                        <button class="btn-tts" onclick="playChoukaiDialog([
+                            { speaker: 'male', text: 'マリアさんの誕生日は、8月ですか。' },
+                            { speaker: 'female', text: 'いいえ、4月ですよ。4月8日です。' }
+                        ], 1.0)">
+                            🔊 Putar Suara Alami (1.0x)
+                        </button>
+                        <button class="btn-tts-slow" onclick="playChoukaiDialog([
+                            { speaker: 'male', text: 'マリアさんの誕生日は、8月ですか。' },
+                            { speaker: 'female', text: 'いいえ、4月ですよ。4月8日です。' }
+                        ], 0.82)">
+                            🐢 Lambat (0.8x)
+                        </button>
+                        <button class="btn-stop" onclick="stopAudio()">⏹ Stop</button>
+                    </div>
+                    <span class="audio-status">Voice Dialog Alami Aktif</span>
+                </div>
+
+                <div class="question-box">
+                    <p class="question-title">女の人の たんじょうびは いつですか。</p>
+                    <p class="question-romaji">(Onna no hito no tanjoubi wa itsu desu ka?)</p>
+                </div>
+
+                <div class="options-grid">
+                    <button class="opt-btn" onclick="checkAnswer(this, false)">1. 4がつ 4にち (4 April) <span></span></button>
+                    <button class="opt-btn" onclick="checkAnswer(this, true)">2. 4がつ 8にち (8 April) <span></span></button>
+                    <button class="opt-btn" onclick="checkAnswer(this, false)">3. 8がつ 4にち (4 Agustus) <span></span></button>
+                    <button class="opt-btn" onclick="checkAnswer(this, false)">4. 8がつ 8にち (8 Agustus) <span></span></button>
+                </div>
+
+                <details>
+                    <summary>🔍 Lihat Transkrip &amp; Pembahasan</summary>
+                    <div class="script-content">
+                        <div class="script-dialog">
+                            <p><strong>男：</strong>マリアさんの たんじょうびは 8月ですか。<br>
+                            <em>(Maria-san no tanjoubi wa hachi-gatsu desu ka.)</em></p>
+                            <p><strong>女：</strong>いいえ、4月ですよ。4月 8日（ようか）です。<br>
+                            <em>(Iie, shi-gatsu desu yo. Shi-gatsu youka desu.)</em></p>
+                        </div>
+                        <div class="script-analysis">
+                            <strong>💡 Kunci Jawaban: 2 (4がつ 8にち / Shi-gatsu youka)</strong><br>
+                            Pria mengira bulan Agustus (<em>hachi-gatsu</em>), tetapi wanita menyangkal dan menyatakan tanggal lahirnya adalah 4 April (<em>shi-gatsu</em>) tanggal 8 (<em>youka</em>).
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- SOAL 5 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Mondai 5: Menulis Nomor Telepon</div>
+                <span class="card-badge">Audio Latihan 05</span>
+            </div>
+            <div class="card-body">
+                <div class="audio-player-box">
+                    <div class="audio-controls">
+                        <button class="btn-tts" onclick="playChoukaiDialog([
+                            { speaker: 'male', text: '山田さん、電話番号を教えてください。' },
+                            { speaker: 'female', text: 'はい。ゼロ・ハチ・ゼロの、サン・ヨン・イチ・ナナの、キュウ・ニ・ゴ・ハチです。' }
+                        ], 1.0)">
+                            🔊 Putar Suara Alami (1.0x)
+                        </button>
+                        <button class="btn-tts-slow" onclick="playChoukaiDialog([
+                            { speaker: 'male', text: '山田さん、電話番号を教えてください。' },
+                            { speaker: 'female', text: 'はい。ゼロ・ハチ・ゼロの、サン・ヨン・イチ・ナナの、キュウ・ニ・ゴ・ハチです。' }
+                        ], 0.82)">
+                            🐢 Lambat (0.8x)
+                        </button>
+                        <button class="btn-stop" onclick="stopAudio()">⏹ Stop</button>
+                    </div>
+                    <span class="audio-status">Voice Dialog Alami Aktif</span>
+                </div>
+
+                <div class="question-box">
+                    <p class="question-title">山田さんの 電話番号は どれですか。</p>
+                    <p class="question-romaji">(Yamada-san no denwa bangou wa dore desu ka?)</p>
+                </div>
+
+                <div class="options-grid">
+                    <button class="opt-btn" onclick="checkAnswer(this, false)">1. 080-3471-9258 <span></span></button>
+                    <button class="opt-btn" onclick="checkAnswer(this, true)">2. 080-3417-9258 <span></span></button>
+                    <button class="opt-btn" onclick="checkAnswer(this, false)">3. 090-3417-9258 <span></span></button>
+                    <button class="opt-btn" onclick="checkAnswer(this, false)">4. 080-3417-9285 <span></span></button>
+                </div>
+
+                <details>
+                    <summary>🔍 Lihat Transkrip &amp; Pembahasan</summary>
+                    <div class="script-content">
+                        <div class="script-dialog">
+                            <p><strong>男：</strong>山田さん、電話番号を 教えて ください。<br>
+                            <em>(Yamada-san, denwa bangou o oshiete kudasai.)</em></p>
+                            <p><strong>女：</strong>はい、ゼロ・ハチ・ゼロの、サン・ヨン・イチ・ナナの、キュウ・ニ・ゴ・ハチ です。<br>
+                            <em>(Hai, zero-hachi-zero no, san-yon-ichi-nana no, kyuu-ni-go-hachi desu.)</em></p>
+                        </div>
+                        <div class="script-analysis">
+                            <strong>💡 Kunci Jawaban: 2 (080-3417-9258)</strong><br>
+                            Perhatikan deret angka tengah: <em>san-yon-ichi-nana (3417)</em> dan angka akhir: <em>kyuu-ni-go-hachi (9258)</em>.
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- Tabel Tips Pendengaran Angka Choukai N5 -->
+        <div class="full-card">
+            <h3>🎧 Tips Choukai N5: Hafalan Angka &amp; Jebakan Bunyi Mirip</h3>
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Kategori</th>
+                        <th>Pelafalan Kunci (Wajib Tepat)</th>
+                        <th>Jebakan Pendengaran</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Jam 4, 7, 9</strong></td>
+                        <td>4: <strong>よじ (yo-ji)</strong> | 7: <strong>しちじ (shichi-ji)</strong> | 9: <strong>くじ (ku-ji)</strong></td>
+                        <td>Sering tertukar antara <em>shichi-ji (jam 7)</em> dengan <em>ichi-ji (jam 1)</em>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Menit 14 vs 40</strong></td>
+                        <td>14: <strong>じゅうよんふん (juu-yon-fun)</strong><br>40: <strong>よんじゅっぷん (yon-juppun)</strong></td>
+                        <td>Bunyi <em>juu-yon</em> (14) terdengar terbalik dengan <em>yon-juu</em> (40).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tanggal 4 vs 8</strong></td>
+                        <td>Tgl 4: <strong>よっか (yokka)</strong><br>Tgl 8: <strong>ようか (youka)</strong></td>
+                        <td>Perhatikan bunyi konsonan rangkap (<em>yokka</em> pendek) vs bunyi vokal panjang (<em>youka</em>).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tanggal 1 &amp; 20</strong></td>
+                        <td>Tgl 1: <strong>ついたち (tsuitachi)</strong><br>Tgl 20: <strong>はつか (hatsuka)</strong></td>
+                        <td>Penanggalan bentuk khusus tanpa akhiran <em>-nichi</em>.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            <p>Bunpou N5 &bull; Latihan Choukai Level 1 (Angka &amp; Waktu)</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- 1. SINKRONISASI & PENGENDALI TEMA ---
+        const themeBtn = document.getElementById('themeToggleBtn');
+        const themeIcon = document.getElementById('themeIcon');
+        const rootHtml = document.documentElement;
+        const bodyEl = document.body;
+
+        function applyThemeState(isLight) {
+            if (isLight) {
+                rootHtml.classList.add('light-theme');
+                bodyEl.classList.add('light-theme');
+                themeIcon.textContent = '☀️';
+                try { localStorage.setItem('theme_preference', 'light'); } catch (e) {}
+            } else {
+                rootHtml.classList.remove('light-theme');
+                bodyEl.classList.remove('light-theme');
+                themeIcon.textContent = '🌙';
+                try { localStorage.setItem('theme_preference', 'dark'); } catch (e) {}
+            }
+        }
+
+        let savedTheme = null;
+        try { savedTheme = localStorage.getItem('theme_preference'); } catch (e) {}
+
+        if (savedTheme === 'light' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+            applyThemeState(true);
+        } else {
+            applyThemeState(false);
+        }
+
+        themeBtn.addEventListener('click', () => {
+            const isCurrentlyLight = rootHtml.classList.contains('light-theme') || bodyEl.classList.contains('light-theme');
+            applyThemeState(!isCurrentlyLight);
+        });
+
+        // --- 2. SPEECH SYNTHESIS CHOUKAI ---
+        let availableVoices = [];
+
+        function updateVoices() {
+            if ('speechSynthesis' in window) {
+                availableVoices = window.speechSynthesis.getVoices().filter(v => v.lang === 'ja-JP' || v.lang.startsWith('ja'));
+            }
+        }
+
+        if ('speechSynthesis' in window) {
+            updateVoices();
+            window.speechSynthesis.onvoiceschanged = updateVoices;
+        }
+
+        // Fungsi memilih voice alami penutur asli Jepang (Neural / Google / Microsoft)
+        function getBestJapaneseVoice(gender = 'female') {
+            if (!availableVoices.length) updateVoices();
+
+            const isFemale = gender === 'female' || gender === 'announcer';
+            
+            // Prioritas voice berkualitas tinggi (Neural / Natural / Google)
+            const premiumVoices = availableVoices.filter(v => 
+                v.name.includes('Google') || 
+                v.name.includes('Natural') || 
+                v.name.includes('Neural') || 
+                v.name.includes('Enhanced') ||
+                v.name.includes('Premium')
+            );
+
+            const searchPool = premiumVoices.length ? premiumVoices : availableVoices;
+
+            if (isFemale) {
+                const femaleVoice = searchPool.find(v => 
+                    v.name.includes('Nanami') || 
+                    v.name.includes('Ayumi') || 
+                    v.name.includes('Haruka') || 
+                    v.name.includes('Kyoko') ||
+                    v.name.includes('Female') ||
+                    v.name.includes('Google 日本語')
+                );
+                return femaleVoice || searchPool[0] || null;
+            } else {
+                const maleVoice = searchPool.find(v => 
+                    v.name.includes('Keita') || 
+                    v.name.includes('Daichi') || 
+                    v.name.includes('Ichiro') || 
+                    v.name.includes('Otoya') ||
+                    v.name.includes('Male')
+                );
+                return maleVoice || searchPool[1] || searchPool[0] || null;
+            }
+        }
+
+        // Memutar dialog percakapan secara bergantian dengan jeda alami
+        function playChoukaiDialog(lines, speed = 1.0) {
+            if (!('speechSynthesis' in window)) {
+                alert('Browser Anda belum mendukung Web Speech Synthesis.');
+                return;
+            }
+
+            window.speechSynthesis.cancel(); // Reset audio berjalan
+
+            let currentIndex = 0;
+
+            function speakNextLine() {
+                if (currentIndex >= lines.length) return;
+
+                const current = lines[currentIndex];
+                const utterance = new SpeechSynthesisUtterance(current.text);
+                utterance.lang = 'ja-JP';
+                utterance.rate = speed;
+                
+                // Menyesuaikan pitch dan voice sesuai gender
+                if (current.speaker === 'female') {
+                    utterance.pitch = 1.1;
+                    utterance.voice = getBestJapaneseVoice('female');
+                } else if (current.speaker === 'male') {
+                    utterance.pitch = 0.9;
+                    utterance.voice = getBestJapaneseVoice('male');
+                } else {
+                    utterance.pitch = 1.05;
+                    utterance.voice = getBestJapaneseVoice('female');
+                }
+
+                utterance.onend = function() {
+                    currentIndex++;
+                    // Beri jeda 400ms antar kalimat agar ritme dialog lebih natural
+                    setTimeout(speakNextLine, 400);
+                };
+
+                window.speechSynthesis.speak(utterance);
+            }
+
+            speakNextLine();
+        }
+
+        function stopAudio() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function checkAnswer(btn, isCorrect) {
+            const parent = btn.parentElement;
+            const buttons = parent.querySelectorAll('.opt-btn');
+            
+            buttons.forEach(b => {
+                b.classList.remove('correct', 'wrong');
+                b.querySelector('span').textContent = '';
+            });
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+                btn.querySelector('span').textContent = '✔ Benar';
+            } else {
+                btn.classList.add('wrong');
+                btn.querySelector('span').textContent = '✖ Salah';
+            }
+        }
+    </script>
+
+</body>
+</html>
