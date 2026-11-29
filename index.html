@@ -29,7 +29,7 @@
       --card-bg: #1e293b;
       --card-border: #334155;
       --modal-bg: #1e293b;
-      --modal-overlay: rgba(15, 23, 42, 0.75);
+      --modal-overlay: rgba(15, 23, 42, 0.78);
       --badge-bg: #312e81;
       --badge-text: #a5b4fc;
       --badge-border: #4338ca;
@@ -42,6 +42,8 @@
       --toggle-btn-text: #f8fafc;
       --footer-bg: #1e293b;
       --footer-border: #334155;
+      --notice-box-bg: rgba(56, 189, 248, 0.08);
+      --notice-box-border: rgba(56, 189, 248, 0.3);
     }
 
     /* ================= TEMA TERANG (LIGHT MODE) ================= */
@@ -52,7 +54,7 @@
       --card-bg: #ffffff;
       --card-border: #e2e8f0;
       --modal-bg: #ffffff;
-      --modal-overlay: rgba(15, 23, 42, 0.4);
+      --modal-overlay: rgba(15, 23, 42, 0.5);
       --badge-bg: #e0e7ff;
       --badge-text: #4338ca;
       --badge-border: #c7d2fe;
@@ -65,6 +67,8 @@
       --toggle-btn-text: #0f172a;
       --footer-bg: #ffffff;
       --footer-border: #e2e8f0;
+      --notice-box-bg: #f0f9ff;
+      --notice-box-border: #bae6fd;
     }
 
     * {
@@ -317,7 +321,7 @@
       transform: translateX(5px);
     }
 
-    /* Modal / Pop-up Share */
+    /* Modal / Pop-up Base */
     .modal-overlay {
       position: fixed;
       top: 0;
@@ -353,6 +357,13 @@
       transition: all 0.25s ease;
       border: 1px solid var(--card-border);
       position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-box.migration-box {
+      max-width: 520px;
+      padding: 28px 24px;
     }
 
     .modal-overlay.active .modal-box {
@@ -395,6 +406,135 @@
       color: var(--text-muted);
       line-height: 1.5;
       margin-bottom: 18px;
+    }
+
+    /* Elemen Khusus Popup Perpindahan Website */
+    .migration-badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--badge-border);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      margin-bottom: 10px;
+    }
+
+    .migration-message {
+      background: var(--notice-box-bg);
+      border: 1px solid var(--notice-box-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .migration-message p {
+      font-size: 0.88rem;
+      color: var(--text-main);
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    .migration-message p:last-child {
+      margin-bottom: 0;
+    }
+
+    .new-url-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .new-url-text {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #38bdf8;
+      word-break: break-all;
+    }
+    html.light-theme .new-url-text, body.light-theme .new-url-text {
+      color: #0284c7;
+    }
+
+    .btn-go-new {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-decoration: none;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+    }
+
+    .btn-go-new:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .modal-contact-box {
+      border-top: 1px dashed var(--card-border);
+      padding-top: 16px;
+      text-align: center;
+    }
+
+    .modal-contact-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .modal-contact-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .modal-social-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .modal-social-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .modal-sub-btn {
+      margin-top: 14px;
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .modal-sub-btn:hover {
+      color: var(--text-main);
+      background: var(--close-btn-bg);
     }
 
     .share-grid {
@@ -459,6 +599,7 @@
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn-copy:hover {
@@ -547,6 +688,16 @@
       color: var(--text-muted);
       border-top: 1px solid var(--card-border);
       padding-top: 12px;
+    }
+
+    .reopen-notice-link {
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -740,6 +891,53 @@
 
   </div>
 
+  <!-- POPUP NOTIFIKASI PERPINDAHAN WEBSITE -->
+  <div class="modal-overlay" id="migrationModal" role="dialog" aria-modal="true" aria-labelledby="migrationModalTitle">
+    <div class="modal-box migration-box" id="migrationModalBox">
+      <button class="modal-close-btn" id="closeMigrationBtn" type="button" aria-label="Tutup notifikasi">✕</button>
+
+      <div class="migration-badge">PEMBERITAHUAN RESMI • VORST CAVRY</div>
+      <div class="modal-icon">🚀</div>
+      <h3 class="modal-title" id="migrationModalTitle">Website Telah Pindah ke Alamat Baru!</h3>
+
+      <div class="migration-message">
+        <p>Halo! Terima kasih telah belajar bahasa Jepang bersama <strong>Vorst Cavry - JLPT N5 Learning Hub</strong>.</p>
+        <p>Mulai sekarang, seluruh materi, modul interaktif, dan pembaruan terbaru telah dipindahkan ke alamat website resmi yang baru. Silakan perbarui <em>bookmark</em> Anda dan lanjutkan belajar melalui tautan di bawah ini.</p>
+      </div>
+
+      <div class="new-url-box">
+        <span class="new-url-text" id="newSiteUrlText">https://belajar-bahasa-jepang-ten.vercel.app</span>
+        <button class="btn-copy" id="copyNewUrlBtn" type="button">Salin Link</button>
+      </div>
+      <div class="copy-status" id="copyNewUrlStatus">✅ Link website baru berhasil disalin!</div>
+
+      <a href="https://belajar-bahasa-jepang-ten.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-go-new">
+        Buka Website Baru Sekarang →
+      </a>
+
+      <div class="modal-contact-box">
+        <div class="modal-contact-title">Hubungi Pengembang &amp; Dukung Proyek Ini</div>
+        <div class="modal-contact-desc">Punya pertanyaan, kritik, saran, atau ingin memberikan dukungan donasi? Hubungi lewat tautan resmi berikut:</div>
+
+        <div class="modal-social-group">
+          <a href="https://wa.me/6285726996330" target="_blank" rel="noopener noreferrer" class="social-btn btn-wa">💬 WhatsApp</a>
+          <a href="mailto:vorstcavry@gmail.com" target="_blank" rel="noopener noreferrer" class="social-btn btn-email">✉️ Email</a>
+          <a href="https://www.facebook.com/VorstCavry.VendyVannessa/" target="_blank" rel="noopener noreferrer" class="social-btn btn-fb">🌐 Facebook</a>
+          <a href="https://www.instagram.com/vorst_cavry/" target="_blank" rel="noopener noreferrer" class="social-btn btn-ig">📸 Instagram</a>
+        </div>
+
+        <div class="modal-social-group">
+          <a href="https://saweria.co/VorstCavry" target="_blank" rel="noopener noreferrer" class="social-btn btn-saweria">☕ Saweria</a>
+          <a href="https://trakteer.id/vorstcavry/tip" target="_blank" rel="noopener noreferrer" class="social-btn btn-trakteer">🍜 Trakteer</a>
+          <a href="https://ko-fi.com/vorstcavry" target="_blank" rel="noopener noreferrer" class="social-btn btn-kofi">🍵 Ko-fi</a>
+        </div>
+      </div>
+
+      <button type="button" class="modal-sub-btn" id="dismissMigrationBtn">Tutup &amp; Lanjutkan ke Halaman Ini</button>
+    </div>
+  </div>
+
+  <!-- MODAL BERBAGI -->
   <div class="modal-overlay" id="shareModal">
     <div class="modal-box" id="modalBox">
       <button class="modal-close-btn" id="closeModalBtn" type="button">✕</button>
@@ -781,7 +979,8 @@
     </div>
 
     <div class="copyright">
-      &copy; 2026 Vorst Cavry &bull; Modul Pembelajaran Interaktif Bahasa Jepang
+      &copy; 2026 Vorst Cavry &bull; Modul Pembelajaran Interaktif Bahasa Jepang &bull;
+      <button type="button" class="reopen-notice-link" id="reopenMigrationBtn">Info Perpindahan Web</button>
     </div>
   </div>
 
@@ -807,7 +1006,6 @@
         }
       }
 
-      // Cek preferensi awal
       let savedTheme = null;
       try { savedTheme = localStorage.getItem('theme_preference'); } catch (e) {}
 
@@ -822,7 +1020,69 @@
         updateTheme(!isCurrentLight);
       });
 
-      // 2. MODAL & BERBAGI
+      // 2. POPUP NOTIFIKASI PERPINDAHAN WEBSITE
+      const NEW_SITE_URL = 'https://belajar-bahasa-jepang-ten.vercel.app';
+      const NEW_SITE_HOST = 'belajar-bahasa-jepang-ten.vercel.app';
+      const migrationModal = document.getElementById('migrationModal');
+      const migrationModalBox = document.getElementById('migrationModalBox');
+      const closeMigrationBtn = document.getElementById('closeMigrationBtn');
+      const dismissMigrationBtn = document.getElementById('dismissMigrationBtn');
+      const reopenMigrationBtn = document.getElementById('reopenMigrationBtn');
+      const copyNewUrlBtn = document.getElementById('copyNewUrlBtn');
+      const copyNewUrlStatus = document.getElementById('copyNewUrlStatus');
+
+      function isAlreadyOnNewSite() {
+        const currentHost = (window.location.hostname || '').toLowerCase();
+        const currentHref = (window.location.href || '').toLowerCase();
+        return currentHost === NEW_SITE_HOST || currentHref.startsWith(NEW_SITE_URL.toLowerCase());
+      }
+
+      function openMigrationModal() {
+        migrationModal.classList.add('active');
+      }
+
+      function closeMigrationModal() {
+        migrationModal.classList.remove('active');
+        copyNewUrlStatus.style.display = 'none';
+      }
+
+      // Nonaktif otomatis jika user sudah berada di https://belajar-bahasa-jepang-ten.vercel.app
+      if (!isAlreadyOnNewSite()) {
+        setTimeout(openMigrationModal, 200);
+      }
+
+      closeMigrationBtn.addEventListener('click', closeMigrationModal);
+      dismissMigrationBtn.addEventListener('click', closeMigrationModal);
+      reopenMigrationBtn.addEventListener('click', openMigrationModal);
+
+      migrationModal.addEventListener('click', (e) => {
+        if (!migrationModalBox.contains(e.target)) {
+          closeMigrationModal();
+        }
+      });
+
+      copyNewUrlBtn.addEventListener('click', () => {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(NEW_SITE_URL).then(showCopiedNewUrl);
+        } else {
+          const tempInput = document.createElement('input');
+          tempInput.value = NEW_SITE_URL;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showCopiedNewUrl();
+        }
+      });
+
+      function showCopiedNewUrl() {
+        copyNewUrlStatus.style.display = 'block';
+        setTimeout(() => {
+          copyNewUrlStatus.style.display = 'none';
+        }, 3000);
+      }
+
+      // 3. MODAL & BERBAGI
       const currentUrl = window.location.href.split('#')[0];
       const shareText = "Yuk belajar Bahasa Jepang JLPT N5 lengkap (Hiragana, Kanji, Bunpou, Kotoba & Audio Choukai) di JLPT N5 Learning Hub:";
       const shareModal = document.getElementById('shareModal');
@@ -862,7 +1122,6 @@
         }
       });
 
-      // Tombol Media Sosial di Modal
       document.querySelectorAll('.share-action-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const platform = btn.getAttribute('data-platform');
@@ -879,7 +1138,6 @@
         });
       });
 
-      // Tombol Salin Tautan
       copyBtn.addEventListener('click', () => {
         shareUrlInput.select();
         shareUrlInput.setSelectionRange(0, 99999);
