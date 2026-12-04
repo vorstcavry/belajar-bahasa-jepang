@@ -1,11 +1,17 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Kamus &amp; Flashcard Kanji N5 Lengkap &amp; Prioritas</title>
-
-  <!-- Inisialisasi Tema Instan untuk Mencegah Efek Kedip (FOUC) -->
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     (function () {
       try {
@@ -13,157 +19,173 @@
         if (savedTheme === 'light' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) {
           document.documentElement.classList.add('light-theme');
         } else {
-          document.documentElement.classList.remove('light-theme');
+          document.documentElement.classList.add('dark');
         }
-      } catch (e) {}
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
     })();
+
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans JP"', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+          }
+        }
+      }
+    }
   </script>
-
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
-
-    /* ================= TEMA DEFAULT (DARK MODE) ================= */
     :root {
-      --primary: #f87171;
-      --primary-dark: #dc2626;
-      --primary-light: #450a0a;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --primary-light: #082f49;
       --bg: #0f172a;
       --card-bg: #1e293b;
       --text: #f8fafc;
       --subtext: #94a3b8;
       --border: #334155;
       --accent: #fbbf24;
-      --gold: #fbbf24;
-      --gold-bg: #451a03;
+      --purple: #a78bfa;
       --shadow-color: rgba(0, 0, 0, 0.3);
       --toggle-btn-bg: #1e293b;
       --toggle-btn-border: #475569;
       --toggle-btn-text: #f8fafc;
       --app-header-bg: #1e293b;
       --view-tab-bg: #0f172a;
-      --btn-priority-bg: #0f172a;
-      --btn-cat-bg: #0f172a;
-      --flip-front-bg: linear-gradient(145deg, #1e293b 0%, #450a0a 100%);
-      --flip-front-border: #7f1d1d;
-      --flip-back-bg: linear-gradient(145deg, #1e293b 0%, #451a03 100%);
-      --flip-back-border: #b45309;
-      --flip-reading-box-bg: rgba(15, 23, 42, 0.85);
-      --flip-reading-box-border: #f59e0b;
-      --flip-id-text: #fde68a;
-      --flex-back-bg: #064e3b;
-      --flex-back-border: #059669;
-      --flex-hiragana-text: #86efac;
-      --flex-meaning-bg: #052e16;
-      --flex-meaning-text: #86efac;
-      --mini-illus-bg: #450a0a;
-      --mini-illus-border: #7f1d1d;
-      --mini-illus-text: #fca5a5;
-      --btn-audio-bg: #450a0a;
-      --btn-audio-border: #991b1b;
-      --btn-audio-text: #fca5a5;
+      --btn-chap-bg: #0f172a;
+      --btn-chap-border: #334155;
+      --btn-chap-text: #cbd5e1;
+      --flip-front-bg: linear-gradient(145deg, #1e293b 0%, #0c4a6e 100%);
+      --flip-front-border: #0369a1;
+      --flip-back-bg: linear-gradient(145deg, #1e293b 0%, #064e3b 100%);
+      --flip-back-border: #047857;
+      --flip-reading-box-bg: rgba(15, 23, 42, 0.8);
+      --flip-reading-box-border: #10b981;
+      --flip-id-text: #a7f3d0;
+      --mini-illus-bg: #0c4a6e;
+      --mini-illus-border: #0284c7;
+      --tag-bab-bg: #0f172a;
+      --tag-bab-text: #94a3b8;
+      --btn-audio-bg: #082f49;
+      --btn-audio-border: #0284c7;
+      --btn-audio-text: #38bdf8;
       --footer-bg: #1e293b;
       --footer-border: #334155;
-      --jp-font: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
     }
 
-    /* ================= TEMA TERANG (LIGHT MODE) ================= */
     html.light-theme, body.light-theme {
-      --primary: #dc2626;
-      --primary-dark: #991b1b;
-      --primary-light: #fee2e2;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
       --bg: #f8fafc;
       --card-bg: #ffffff;
       --text: #0f172a;
       --subtext: #64748b;
       --border: #cbd5e1;
       --accent: #f59e0b;
-      --gold: #d97706;
-      --gold-bg: #fef3c7;
+      --purple: #7c3aed;
       --shadow-color: rgba(100, 116, 139, 0.12);
       --toggle-btn-bg: #ffffff;
       --toggle-btn-border: #cbd5e1;
       --toggle-btn-text: #0f172a;
       --app-header-bg: #ffffff;
       --view-tab-bg: #e2e8f0;
-      --btn-priority-bg: #f8fafc;
-      --btn-cat-bg: #f8fafc;
-      --flip-front-bg: linear-gradient(145deg, #ffffff 0%, #fef2f2 100%);
-      --flip-front-border: #fca5a5;
-      --flip-back-bg: linear-gradient(145deg, #ffffff 0%, #fef3c7 100%);
-      --flip-back-border: #fde68a;
-      --flip-reading-box-bg: rgba(255, 255, 255, 0.85);
-      --flip-reading-box-border: #f59e0b;
-      --flip-id-text: #92400e;
-      --flex-back-bg: #f0fdf4;
-      --flex-back-border: #86efac;
-      --flex-hiragana-text: #15803d;
-      --flex-meaning-bg: #dcfce7;
-      --flex-meaning-text: #14532d;
-      --mini-illus-bg: #fef2f2;
-      --mini-illus-border: #fca5a5;
-      --mini-illus-text: var(--primary-dark);
-      --btn-audio-bg: #fee2e2;
-      --btn-audio-border: #fca5a5;
-      --btn-audio-text: var(--primary-dark);
+      --btn-chap-bg: #f8fafc;
+      --btn-chap-border: #cbd5e1;
+      --btn-chap-text: #334155;
+      --flip-front-bg: linear-gradient(145deg, #ffffff 0%, #f0f9ff 100%);
+      --flip-front-border: #bae6fd;
+      --flip-back-bg: linear-gradient(145deg, #ffffff 0%, #ecfdf5 100%);
+      --flip-back-border: #a7f3d0;
+      --flip-reading-box-bg: rgba(255, 255, 255, 0.8);
+      --flip-reading-box-border: #10b981;
+      --flip-id-text: #065f46;
+      --mini-illus-bg: #f0f9ff;
+      --mini-illus-border: #bae6fd;
+      --tag-bab-bg: #f1f5f9;
+      --tag-bab-text: #475569;
+      --btn-audio-bg: #e0f2fe;
+      --btn-audio-border: #7dd3fc;
+      --btn-audio-text: #0369a1;
       --footer-bg: #ffffff;
       --footer-border: #e2e8f0;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
       font-family: 'Plus Jakarta Sans', sans-serif;
       -webkit-tap-highlight-color: transparent;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding-bottom: 60px;
+      padding-bottom: env(safe-area-inset-bottom, 30px);
       min-height: 100vh;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
-    /* Header Navigasi */
     .app-header {
       background: var(--app-header-bg);
       border-bottom: 2px solid var(--border);
-      padding: 12px 16px;
+      padding-top: max(10px, env(safe-area-inset-top));
+      padding-bottom: 10px;
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
       position: sticky;
       top: 0;
       z-index: 100;
       box-shadow: 0 2px 8px var(--shadow-color);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease;
+      will-change: transform;
+      width: 100%;
+    }
+
+    .app-header.header-hidden {
+      transform: translateY(-100%);
     }
 
     .header-inner {
-      max-width: 1140px;
+      max-width: 1024px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
+      flex-shrink: 0;
     }
 
     .brand-title {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      white-space: nowrap;
+      min-width: 0;
     }
 
     .brand-badge {
       background: var(--primary-dark);
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.78rem;
-      padding: 4px 10px;
+      font-size: clamp(0.65rem, 1.5vw, 0.72rem);
+      padding: 3px 8px;
       border-radius: 6px;
       letter-spacing: 0.5px;
     }
 
     .brand-text {
-      font-size: 1.05rem;
+      font-size: clamp(0.85rem, 2vw, 0.98rem);
       font-weight: 800;
       color: var(--text);
     }
@@ -172,47 +194,54 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 0;
     }
 
     .btn-back-hub {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 4px;
       background: var(--card-bg);
       border: 1.5px solid var(--border);
       color: var(--text);
       font-weight: 700;
-      font-size: 0.82rem;
-      padding: 6px 12px;
-      border-radius: 10px;
+      font-size: clamp(0.72rem, 1.8vw, 0.78rem);
+      padding: 6px 10px;
+      border-radius: 8px;
       text-decoration: none;
       box-shadow: 0 2px 6px var(--shadow-color);
-      transition: transform 0.2s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .btn-back-hub:hover {
-      transform: translateX(-2px);
+      border-color: var(--primary);
     }
 
     .theme-toggle-btn {
       background: var(--toggle-btn-bg);
       border: 1.5px solid var(--toggle-btn-border);
       color: var(--toggle-btn-text);
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       box-shadow: 0 2px 6px var(--shadow-color);
-      font-size: 1.1rem;
+      font-size: 0.95rem;
       user-select: none;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
     .theme-toggle-btn:hover {
-      transform: scale(1.08);
+      border-color: var(--primary);
     }
 
     .view-mode-tabs {
@@ -222,19 +251,24 @@
       border-radius: 10px;
       gap: 3px;
       border: 1px solid var(--border);
+      min-width: 0;
     }
 
     .btn-view-mode {
       padding: 6px 12px;
       border: none;
       background: transparent;
-      border-radius: 8px;
-      font-size: 0.75rem;
+      border-radius: 7px;
+      font-size: clamp(0.7rem, 1.8vw, 0.78rem);
       font-weight: 800;
       color: var(--subtext);
       cursor: pointer;
       transition: all 0.2s;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
     }
 
     .btn-view-mode.active {
@@ -243,677 +277,147 @@
       box-shadow: 0 2px 4px var(--shadow-color);
     }
 
-    .container {
-      max-width: 1140px;
-      margin: 16px auto;
-      padding: 0 12px;
+    @media (max-width: 768px) {
+      .app-header {
+        padding-top: max(8px, env(safe-area-inset-top));
+        padding-bottom: 8px;
+        padding-left: max(12px, env(safe-area-inset-left));
+        padding-right: max(12px, env(safe-area-inset-right));
+      }
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .header-top-row {
+        width: 100%;
+      }
+      .header-actions {
+        width: 100%;
+        justify-content: stretch;
+      }
+      .view-mode-tabs {
+        width: 100%;
+        flex: 1;
+      }
+      .btn-view-mode {
+        flex: 1;
+        padding: 7px 6px;
+      }
     }
 
-    /* Kontrol Pencarian & Filter */
-    .control-card {
+    @media (max-width: 380px) {
+      .brand-badge {
+        padding: 2px 6px;
+      }
+      .btn-back-hub {
+        padding: 5px 8px;
+      }
+      .theme-toggle-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 0.85rem;
+      }
+      .btn-view-mode {
+        padding: 6px 4px;
+        font-size: 0.68rem;
+        gap: 2px;
+      }
+    }
+
+    .theme-card {
       background: var(--card-bg);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      border-color: var(--border);
       box-shadow: 0 4px 12px var(--shadow-color);
     }
 
-    .search-input-box {
-      width: 100%;
-      position: relative;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 12px 14px 12px 40px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
+    .theme-input {
       background: var(--bg);
+      border-color: var(--border);
       color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 600;
-      outline: none;
-      transition: all 0.2s;
     }
 
-    .search-input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 1rem;
-      color: var(--subtext);
-    }
-
-    /* Filter Prioritas */
-    .priority-filter-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-priority {
-      flex: 1;
-      min-width: 160px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: var(--btn-priority-bg);
-      color: var(--text);
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.2s;
-    }
-
-    .btn-priority.active {
-      background: var(--gold-bg);
-      color: var(--gold);
-      border-color: var(--accent);
-      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.15);
-    }
-
-    .btn-priority.all-active {
-      background: var(--primary-dark);
-      color: #ffffff;
-      border-color: var(--primary);
-      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.2);
-    }
-
-    .category-scroll-group {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-
-    .category-scroll-group::-webkit-scrollbar {
-      display: none;
-    }
-
-    .btn-cat {
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1.5px solid var(--border);
-      background: var(--btn-cat-bg);
-      color: var(--text);
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
-
-    .btn-cat.active {
-      background: var(--primary-dark);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-
-    /* MODE 1: FLIP CARD TUNGGAL */
-    .flashcard-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      max-width: 520px;
-      margin: 20px auto;
-    }
-
-    .flip-scene {
-      width: 100%;
-      height: 310px;
-      perspective: 1000px;
-      cursor: pointer;
-    }
-
-    .flip-card-inner {
-      width: 100%;
-      height: 100%;
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-      border-radius: 20px;
-      box-shadow: 0 10px 25px -5px var(--shadow-color);
-    }
-
-    .flip-card-inner.is-flipped {
-      transform: rotateY(180deg);
-    }
-
-    .flip-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      border-radius: 20px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      text-align: center;
-      border: 2px solid var(--border);
-      background: var(--card-bg);
-    }
-
-    .flip-face-front {
+    .theme-flip-front {
       background: var(--flip-front-bg);
       border-color: var(--flip-front-border);
     }
 
-    .flip-face-back {
+    .theme-flip-back {
       background: var(--flip-back-bg);
       border-color: var(--flip-back-border);
-      transform: rotateY(180deg);
-    }
-
-    .flip-header-meta {
-      width: 100%;
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-    }
-
-    .badge-mandatory {
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--gold-bg);
-      color: var(--gold);
-      border: 1px solid var(--accent);
-    }
-
-    .badge-support {
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--btn-cat-bg);
-      color: var(--subtext);
-      border: 1px solid var(--border);
-    }
-
-    .flip-center-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      flex: 1;
-      width: 100%;
-    }
-
-    .flip-kanji-big {
-      font-family: var(--jp-font);
-      font-size: 4.8rem;
-      font-weight: 900;
       color: var(--text);
-      line-height: 1.1;
-      margin: 4px 0;
-      text-shadow: 0 2px 4px var(--shadow-color);
     }
 
-    .flip-reading-box {
+    .theme-flip-reading-box {
       background: var(--flip-reading-box-bg);
       border: 1px dashed var(--flip-reading-box-border);
-      border-radius: 12px;
-      padding: 8px 16px;
-      margin-bottom: 10px;
-      width: 100%;
-      max-width: 360px;
     }
 
-    .flip-reading-text {
-      font-family: var(--jp-font);
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--primary);
-      letter-spacing: 0.5px;
-    }
-
-    .flip-romaji-text {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--accent);
-      font-style: italic;
-      margin-top: 2px;
-    }
-
-    .flip-id-text {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--flip-id-text);
-      line-height: 1.35;
-      margin-bottom: 6px;
-    }
-
-    .flip-example-text {
-      font-family: var(--jp-font);
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--subtext);
-      background: var(--bg);
-      padding: 4px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      max-width: 95%;
-    }
-
-    .flip-hint {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--subtext);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .flip-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      gap: 10px;
-    }
-
-    .btn-flash-nav {
-      flex: 1;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: var(--card-bg);
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .btn-flash-nav:hover {
-      background: var(--bg);
-      border-color: var(--primary);
-    }
-
-    .btn-flash-audio {
-      background: var(--primary-dark);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-
-    .btn-flash-audio:hover {
-      background: var(--primary);
-    }
-
-    .card-counter {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--subtext);
-    }
-
-    /* MODE 2: DAFTAR GRID KAMUS */
-    .vocab-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 12px;
-    }
-
-    .vocab-card {
-      background: var(--card-bg);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      transition: all 0.2s;
-      box-shadow: 0 2px 6px var(--shadow-color);
-    }
-
-    .vocab-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 16px rgba(220, 38, 38, 0.15);
-    }
-
-    .vocab-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .vocab-mini-illus {
-      width: 46px;
-      height: 46px;
-      border-radius: 10px;
-      background: var(--mini-illus-bg);
-      border: 1.5px solid var(--mini-illus-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--jp-font);
-      font-size: 1.75rem;
-      font-weight: 900;
-      color: var(--mini-illus-text);
-      flex-shrink: 0;
-    }
-
-    .vocab-text-group {
-      flex: 1;
-    }
-
-    .vocab-jp {
-      font-family: var(--jp-font);
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.35;
-    }
-
-    .vocab-reading-mini {
-      font-family: var(--jp-font);
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-top: 1px;
-    }
-
-    .vocab-id {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--subtext);
-      line-height: 1.35;
-      margin-top: 3px;
-    }
-
-    .vocab-examples-mini {
-      font-size: 0.74rem;
-      color: var(--subtext);
-      margin-top: 3px;
-      font-family: var(--jp-font);
-    }
-
-    .vocab-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px dashed var(--border);
-      padding-top: 8px;
-      margin-top: 4px;
-    }
-
-    .btn-audio-mini {
+    .theme-audio-btn {
       background: var(--btn-audio-bg);
       border: 1px solid var(--btn-audio-border);
       color: var(--btn-audio-text);
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
     }
 
-    .tag-category {
-      font-size: 0.7rem;
-      font-weight: 800;
-      background: var(--btn-cat-bg);
-      color: var(--subtext);
-      padding: 3px 8px;
-      border-radius: 6px;
+    .theme-tag-bab {
+      background: var(--tag-bab-bg);
+      color: var(--tag-bab-text);
       border: 1px solid var(--border);
     }
 
-    /* MODE 3: GRID FLEKSIBEL */
-    .flex-header-action {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      gap: 10px;
+    .theme-mini-illus {
+      background: var(--mini-illus-bg);
+      border: 1px solid var(--mini-illus-border);
     }
 
-    .flex-total-count {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--subtext);
-    }
-
-    .btn-flex-shuffle {
-      background: var(--card-bg);
-      border: 1.5px solid var(--border);
-      color: var(--text);
-      font-size: 0.8rem;
-      font-weight: 800;
-      padding: 8px 16px;
-      border-radius: 10px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s;
-    }
-
-    .btn-flex-shuffle:hover {
-      border-color: var(--primary);
-      background: var(--bg);
-      color: var(--primary);
-    }
-
-    .flex-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-      gap: 12px;
-      margin-top: 8px;
-      margin-bottom: 20px;
-    }
-
-    .flex-card {
-      perspective: 1000px;
-      height: 200px;
-      cursor: pointer;
-      user-select: none;
-      position: relative;
-    }
-
-    .flex-card-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      text-align: center;
-      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-      transform-style: preserve-3d;
-      border-radius: 16px;
-      box-shadow: 0 3px 10px var(--shadow-color);
-    }
-
-    .flex-card.flipped .flex-card-inner {
-      transform: rotateY(180deg);
-    }
-
-    .flex-card-front, .flex-card-back {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      -webkit-backface-visibility: hidden;
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden {
       backface-visibility: hidden;
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 12px 8px;
-      border: 1.5px solid var(--border);
+      -webkit-backface-visibility: hidden;
     }
+    .rotate-y-180 { transform: rotateY(180deg); }
 
-    .flex-card-front {
-      background-color: var(--card-bg);
-      transition: all 0.2s ease;
-    }
-
-    .flex-card-front:hover {
-      border-color: var(--primary);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(220, 38, 38, 0.15);
-    }
-
-    .flex-card.is-must .flex-card-front {
-      border-color: #fde68a;
-    }
-
-    .flex-card-back {
-      background-color: var(--flex-back-bg);
-      transform: rotateY(180deg);
-      border-color: var(--flex-back-border);
-    }
-
-    .flex-tag-must {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: var(--gold-bg);
-      color: var(--gold);
-      border: 1px solid #fde68a;
-      font-size: 0.65rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      letter-spacing: 0.2px;
-      display: flex;
-      align-items: center;
-      gap: 3px;
-    }
-
-    .flex-kanji-char {
-      font-family: var(--jp-font);
-      font-size: 2.3rem;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.15;
-      letter-spacing: 1px;
-      word-break: break-all;
-      margin-top: 8px;
-    }
-
-    .flex-hint-tap {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--subtext);
-      margin-top: 10px;
-      background: var(--bg);
-      padding: 3px 9px;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-    }
-
-    .flex-visual-icon {
-      font-size: 1.8rem;
-      margin-bottom: 2px;
-      line-height: 1;
-    }
-
-    .flex-hiragana {
-      font-family: var(--jp-font);
-      font-size: 0.95rem;
-      color: var(--flex-hiragana-text);
-      font-weight: 800;
-      margin-bottom: 2px;
-      line-height: 1.2;
-    }
-
-    .flex-romaji {
-      font-size: 0.75rem;
-      color: var(--accent);
-      font-style: italic;
-      font-weight: 700;
-      margin-bottom: 4px;
-      letter-spacing: 0.3px;
-    }
-
-    .flex-meaning {
-      font-size: 0.78rem;
-      color: var(--flex-meaning-text);
-      font-weight: 700;
-      background: var(--flex-meaning-bg);
-      padding: 3px 8px;
-      border-radius: 6px;
-      max-width: 95%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      line-height: 1.2;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 40px 16px;
-      color: var(--subtext);
-      grid-column: 1 / -1;
-      background: var(--card-bg);
-      border-radius: 16px;
-      border: 1.5px dashed var(--border);
-    }
-
-    /* Footer Section */
     .footer-section {
       width: 100%;
-      max-width: 1140px;
-      margin: 36px auto 0;
+      max-width: 1000px;
+      margin: 28px auto 0;
       background: var(--footer-bg);
       border: 1.5px solid var(--footer-border);
-      border-radius: 20px;
-      padding: 24px 20px;
+      border-radius: 16px;
+      padding: 18px 14px;
       text-align: center;
       box-shadow: 0 4px 12px var(--shadow-color);
     }
 
     .footer-title {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 800;
       color: var(--text);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .footer-desc {
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       color: var(--subtext);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .social-group {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
     .social-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 16px;
-      border-radius: 10px;
-      font-size: 0.84rem;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
       font-weight: 700;
       text-decoration: none;
       transition: all 0.2s ease;
@@ -940,142 +444,351 @@
     html.light-theme .btn-kofi, body.light-theme .btn-kofi { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
 
     .copyright {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       color: var(--subtext);
       border-top: 1px solid var(--border);
-      padding-top: 12px;
-    }
-
-    @media (max-width: 480px) {
-      .flex-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
-      }
-      .flex-card {
-        height: 185px;
-      }
-      .flex-kanji-char {
-        font-size: 2rem;
-      }
+      padding-top: 10px;
     }
   </style>
 </head>
-<body>
+<body class="min-h-screen font-sans">
 
-  <!-- Sticky Header -->
-  <header class="app-header">
+  <header class="app-header" id="mainHeader">
     <div class="header-inner">
-      <div class="brand-title">
-        <span class="brand-badge">KANJI N5</span>
-        <span class="brand-text">Bank Kanji Lengkap &amp; Prioritas</span>
+      <div class="header-top-row">
+        <div class="brand-title">
+          <span class="brand-badge">KANJI N5</span>
+          <span class="brand-text">Lengkap &amp; Prioritas</span>
+        </div>
+
+        <div class="flex items-center gap-2 md:hidden">
+          <a href="/menu/kanji/kanji.html" class="btn-back-hub">
+            <span>←</span> Kembali
+          </a>
+          <button class="theme-toggle-btn" id="themeToggleBtnMobile" type="button" title="Ubah Tema">
+            <span class="theme-icon-display">🌙</span>
+          </button>
+        </div>
       </div>
 
       <div class="header-actions">
-        <a href="/menu/kanji/kanji.html" class="btn-back-hub">
+        <a href="/menu/kanji/kanji.html" class="btn-back-hub hidden md:inline-flex">
           <span>←</span> Kembali
         </a>
 
-        <!-- Tab Pilihan Mode Belajar (3 Mode) -->
         <div class="view-mode-tabs">
-          <button class="btn-view-mode active" id="btnModeFlip" onclick="switchViewMode('flip')">🎴 Flashcard</button>
-          <button class="btn-view-mode" id="btnModeFlex" onclick="switchViewMode('flex')">⚡ Fleksibel</button>
-          <button class="btn-view-mode" id="btnModeList" onclick="switchViewMode('list')">📑 Kamus</button>
+          <button class="btn-view-mode active" id="tab-flip" type="button">🎴 Mode Flip</button>
+          <button class="btn-view-mode" id="tab-dictionary" type="button">📑 Mode Kamus</button>
+          <button class="btn-view-mode" id="tab-quiz" type="button">❓ Mode Kuis</button>
         </div>
 
-        <button class="theme-toggle-btn" id="themeToggleBtn" type="button" title="Ubah Tema">
-          <span id="themeIcon">🌙</span>
+        <button class="theme-toggle-btn hidden md:flex" id="themeToggleBtn" type="button" title="Ubah Tema">
+          <span class="theme-icon-display">🌙</span>
         </button>
       </div>
     </div>
   </header>
 
-  <div class="container">
-    <!-- Kontrol Filter Kategori & Pencarian -->
-    <div class="control-card">
-      <div class="search-input-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" class="search-input" placeholder="Cari kanji, cara baca hiragana/romaji, atau arti..." oninput="handleSearch()">
-      </div>
+  <main class="max-w-5xl mx-auto px-4 py-5">
+    <section class="p-4 sm:p-5 rounded-2xl border mb-6 theme-card transition-colors">
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch">
+        <div class="sm:col-span-4 relative flex items-center">
+          <i data-lucide="search" style="color: var(--subtext);" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Cari kanji, bacaan, romaji, atau arti..."
+            class="w-full h-[46px] pl-10 pr-4 rounded-xl text-sm border theme-input focus:outline-none focus:ring-2 focus:ring-sky-500 transition-colors"
+          />
+        </div>
 
-      <!-- Filter Prioritas (Wajib vs Semua) -->
-      <div class="priority-filter-group">
-        <button class="btn-priority all-active" id="btnFilterAll" onclick="setPriorityFilter('ALL', this)">
-          📚 Semua Kanji (160+ Kanji)
-        </button>
-        <button class="btn-priority" id="btnFilterMandatory" onclick="setPriorityFilter('MANDATORY', this)">
-          ⭐ Kanji Wajib Diketahui (Core N5)
-        </button>
-      </div>
+        <div class="sm:col-span-4 relative min-w-0">
+          <i data-lucide="filter" style="color: var(--subtext);" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <select
+            id="bab-select"
+            class="w-full h-[46px] pl-10 pr-4 py-2 rounded-xl text-sm border theme-input focus:outline-none focus:ring-2 focus:ring-sky-500 appearance-none cursor-pointer transition-colors"
+          >
+            <option value="ALL">Semua Kategori &amp; Prioritas</option>
+          </select>
+        </div>
 
-      <!-- Filter Kategori Tematik -->
-      <div class="category-scroll-group" id="categoryFilterButtons">
-        <button class="btn-cat active" onclick="setCategoryFilter('ALL', this)">Semua Kategori</button>
-        <button class="btn-cat" onclick="setCategoryFilter('ANGKA', this)">🔢 Angka &amp; Bilangan</button>
-        <button class="btn-cat" onclick="setCategoryFilter('WAKTU', this)">📅 Waktu &amp; Hari</button>
-        <button class="btn-cat" onclick="setCategoryFilter('ARAH', this)">🧭 Arah &amp; Posisi</button>
-        <button class="btn-cat" onclick="setCategoryFilter('MANUSIA', this)">👥 Manusia &amp; Tubuh</button>
-        <button class="btn-cat" onclick="setCategoryFilter('ALAM', this)">🌲 Alam &amp; Lingkungan</button>
-        <button class="btn-cat" onclick="setCategoryFilter('VERBA', this)">⚡ Kata Kerja</button>
-        <button class="btn-cat" onclick="setCategoryFilter('ADJEKTIVA', this)">🎨 Kata Sifat &amp; Ukuran</button>
-      </div>
-    </div>
+        <div class="sm:col-span-4 min-w-0">
+          <select
+            id="status-select"
+            class="w-full h-[46px] px-3.5 py-2 rounded-xl text-sm border theme-input focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer transition-colors"
+          >
+            <option value="ALL">Semua Status</option>
+            <option value="UNMASTERED">Belum Hafal</option>
+            <option value="MASTERED">Sudah Hafal</option>
+          </select>
+        </div>
 
-    <!-- TAMPILAN 1: MODE FLIP CARD TUNGGAL -->
-    <div id="flipModeView" class="flashcard-wrapper">
-      <div class="card-counter" id="flipCounterText">Kartu 1 dari 1</div>
-      
-      <div class="flip-scene" onclick="toggleCardFlip()">
-        <div class="flip-card-inner" id="flipCardInner">
-          <!-- Sisi Depan -->
-          <div class="flip-face flip-face-front">
-            <div class="flip-header-meta">
-              <span id="flipFrontPriorityBadge" class="badge-mandatory">⭐ WAJIB</span>
+        <div id="flip-bab-selector-card" class="sm:col-span-12 min-w-0 p-3.5 rounded-xl border theme-card transition-colors">
+          <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-3">
+            <div class="flex items-center gap-2 text-xs font-bold min-w-0">
+              <i data-lucide="layers" style="color: var(--primary);" class="w-3.5 h-3.5"></i>
+              <span id="flip-bab-selector-label">Pilih Kategori untuk Mode Flip (Semua Kategori)</span>
             </div>
-            <div class="flip-center-content">
-              <div class="flip-kanji-big" id="flipFrontKanji">日</div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                id="btn-flip-select-all"
+                type="button"
+                style="background: var(--primary-light); color: var(--primary); border-color: var(--primary);"
+                class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors"
+              >Semua</button>
+              <button
+                id="btn-flip-clear-babs"
+                type="button"
+                class="hidden px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-500/15 text-rose-500 border border-rose-500/30 transition-colors"
+              >Reset</button>
             </div>
-            <div class="flip-hint">👆 Klik kartu untuk melihat cara baca &amp; arti</div>
           </div>
-          <!-- Sisi Belakang -->
-          <div class="flip-face flip-face-back">
-            <div class="flip-header-meta">
-              <span id="flipBackPriorityBadge" class="badge-mandatory">⭐ WAJIB</span>
-            </div>
-            <div class="flip-center-content">
-              <div class="flip-reading-box">
-                <div class="flip-reading-text" id="flipBackReading">ひ、にち</div>
-                <div class="flip-romaji-text" id="flipBackRomaji">hi, nichi</div>
-              </div>
-              <div class="flip-id-text" id="flipBackMeaning">Hari, Matahari</div>
-              <div class="flip-example-text" id="flipBackExample">Contoh: 日本 (にほん), 日曜日 (にちようび)</div>
-            </div>
-            <div class="flip-hint">👆 Klik kartu untuk kembali</div>
-          </div>
+          <div id="flip-bab-chips" class="flex flex-wrap items-center gap-2"></div>
         </div>
       </div>
 
-      <!-- Kontrol Navigasi Flashcard -->
-      <div class="flip-controls">
-        <button class="btn-flash-nav" onclick="navigateFlashcard(-1)">← Sebelumnya</button>
-        <button class="btn-flash-nav btn-flash-audio" onclick="playCurrentFlashVoice()">🔊 Dengar Suara</button>
-        <button class="btn-flash-nav" onclick="navigateFlashcard(1)">Selanjutnya →</button>
+      <div style="border-color: var(--border);" class="flex flex-wrap items-center justify-between gap-2 mt-3.5 pt-3.5 border-t">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btn-toggle-kanji"
+            type="button"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-all"
+          >
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span id="label-kanji">Kanji: Aktif</span>
+          </button>
+
+          <button
+            id="btn-toggle-reading"
+            type="button"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-all"
+            title="Sembunyikan bacaan & romaji untuk melatih baca Kanji"
+          >
+            <i id="icon-reading" data-lucide="eye" class="w-3.5 h-3.5"></i>
+            <span>Tanpa Cara Baca</span>
+          </button>
+
+          <button
+            id="btn-toggle-emoji"
+            type="button"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-all"
+            title="Sembunyikan ikon emoji agar tidak membocorkan arti kanji"
+          >
+            <i data-lucide="smile-plus" class="w-3.5 h-3.5"></i>
+            <span id="label-emoji">Tanpa Emoji</span>
+          </button>
+
+          <div class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border bg-emerald-500/10 border-emerald-500/30 text-emerald-500">
+            <i data-lucide="award" class="w-3.5 h-3.5"></i>
+            <span id="mastered-badge">Hafal: 0/0 (0%)</span>
+          </div>
+        </div>
+
+        <div id="flip-order-controls" class="flex items-center gap-2">
+          <button
+            id="btn-shuffle"
+            type="button"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-all"
+          >
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+            <span>Acak Kartu</span>
+          </button>
+
+          <button
+            id="btn-reset-order"
+            type="button"
+            class="hidden flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-all"
+          >
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Urutkan</span>
+          </button>
+        </div>
       </div>
-      <button class="btn-flash-nav" style="width: 100%;" onclick="shuffleCurrentList()">🎲 Acak Kartu</button>
-    </div>
+    </section>
 
-    <!-- TAMPILAN 2: MODE FLEKSIBEL (GRID MULTI FLIP CARD) -->
-    <div id="flexModeSection" style="display: none;">
-      <div class="flex-header-action">
-        <div class="flex-total-count" id="flexTotalText">Menampilkan 0 Kanji</div>
-        <button class="btn-flex-shuffle" onclick="shuffleCurrentList()">🎲 Acak Posisi Kanji</button>
+    <!-- VIEW 1: MODE FLASHCARD (FLIP 3D) -->
+    <section id="view-flip" class="max-w-xl mx-auto">
+      <div id="flip-empty" style="color: var(--subtext);" class="hidden text-center p-10 rounded-3xl border theme-card">
+        <p class="text-base font-semibold mb-1">Tidak ada kanji ditemukan</p>
+        <p class="text-xs">Coba ubah filter kategori, status hafalan, atau kata kunci pencarian.</p>
       </div>
-      <div id="flexModeView" class="flex-grid"></div>
-    </div>
 
-    <!-- TAMPILAN 3: MODE DAFTAR GRID KAMUS -->
-    <div id="listModeView" class="vocab-grid" style="display: none;"></div>
+      <div id="flip-content">
+        <div class="flex items-center justify-between text-xs font-semibold mb-3 px-1">
+          <span id="flip-counter" style="color: var(--subtext);">Kartu 1 dari 1</span>
+          <span id="flip-bab-badge" class="px-2.5 py-0.5 rounded-full theme-tag-bab font-bold">ANGKA</span>
+        </div>
 
-    <!-- Kontak & Donasi Section -->
+        <div id="flashcard-wrapper" class="perspective-1000 w-full h-80 sm:h-96 cursor-pointer select-none">
+          <div id="flashcard-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d">
+            <div class="absolute inset-0 backface-hidden rounded-3xl border-2 p-6 flex flex-col justify-between shadow-lg theme-flip-front transition-colors">
+              <div class="flex items-center justify-between">
+                <button
+                  id="btn-card-mastered"
+                  type="button"
+                  class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all theme-tag-bab"
+                >
+                  <i id="icon-card-mastered" data-lucide="circle" class="w-4 h-4"></i>
+                  <span id="label-card-mastered">Tandai Hafal</span>
+                </button>
+
+                <button
+                  id="btn-card-speak-front"
+                  type="button"
+                  class="p-2.5 rounded-full theme-audio-btn hover:opacity-85 transition-colors"
+                  title="Dengarkan Pengucapan"
+                >
+                  <i data-lucide="volume-2" class="w-5 h-5"></i>
+                </button>
+              </div>
+
+              <div class="my-auto text-center px-2">
+                <div id="card-front-emoji" class="text-4xl sm:text-5xl mb-3 select-none">1️⃣</div>
+                <h2 id="card-front-main" class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-3 break-words leading-snug font-jp">一</h2>
+                <div id="card-front-reading-box" class="space-y-1">
+                  <p id="card-front-kana" style="color: var(--primary);" class="text-base sm:text-lg font-bold font-jp">いち、ひと・つ</p>
+                  <p id="card-front-romaji" style="color: var(--subtext);" class="text-xs sm:text-sm font-mono">ichi, hitotsu</p>
+                </div>
+              </div>
+
+              <p style="color: var(--subtext);" class="text-center text-[11px] font-medium">
+                Ketuk kartu atau tekan Spasi untuk melihat arti
+              </p>
+            </div>
+
+            <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl border-2 p-6 flex flex-col justify-between shadow-xl theme-flip-back">
+              <div class="flex items-center justify-between">
+                <span id="card-back-bab" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500">ANGKA</span>
+                <button
+                  id="btn-card-speak-back"
+                  type="button"
+                  class="p-2.5 rounded-full theme-audio-btn hover:opacity-85 transition-colors"
+                  title="Dengarkan Pengucapan"
+                >
+                  <i data-lucide="volume-2" class="w-5 h-5"></i>
+                </button>
+              </div>
+
+              <div class="my-auto text-center px-2">
+                <div id="card-back-emoji" class="text-4xl sm:text-5xl mb-2 select-none">1️⃣</div>
+                <p style="color: var(--subtext);" class="text-xs uppercase tracking-widest font-semibold mb-1">Arti Bahasa Indonesia</p>
+                <h3 id="card-back-arti" style="color: var(--flip-id-text);" class="text-xl sm:text-2xl font-extrabold leading-snug mb-2">Satu</h3>
+                <p id="card-back-example" style="color: var(--subtext);" class="text-xs font-medium mb-3 font-jp">一人 (ひとり), 一月 (いちがつ)</p>
+                <div class="inline-block px-4 py-2 rounded-2xl theme-flip-reading-box">
+                  <p id="card-back-jp" class="text-base font-bold font-jp text-emerald-500">一</p>
+                  <p id="card-back-sub" style="color: var(--subtext);" class="text-xs font-semibold">いち、ひと・つ • ichi, hitotsu</p>
+                </div>
+              </div>
+
+              <p style="color: var(--subtext);" class="text-center text-[11px] font-medium">
+                Ketuk kembali untuk membalik kartu
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 mt-5">
+          <button
+            id="btn-prev-card"
+            type="button"
+            class="flex-1 flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl font-bold text-sm border theme-card hover:opacity-90 transition-all active:scale-95"
+          >
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            <span>Sebelumnya</span>
+          </button>
+
+          <button
+            id="btn-next-card"
+            type="button"
+            style="background: var(--primary-dark); border-color: var(--primary);"
+            class="flex-1 flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl font-bold text-sm border text-white hover:opacity-90 shadow-md transition-all active:scale-95"
+          >
+            <span>Berikutnya</span>
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MODE KAMUS -->
+    <section id="view-dictionary" class="hidden">
+      <div class="flex items-center justify-between mb-4 px-1">
+        <p id="dict-count-label" style="color: var(--subtext);" class="text-xs font-semibold">
+          Menampilkan 0 kanji
+        </p>
+      </div>
+
+      <div id="dict-empty" style="color: var(--subtext);" class="hidden text-center p-10 rounded-3xl border theme-card">
+        <p class="text-base font-semibold mb-1">Kanji tidak ditemukan</p>
+        <p class="text-xs">Silakan gunakan kata kunci lain atau ubah filter kategori.</p>
+      </div>
+
+      <div id="dict-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- VIEW 3: MODE KUIS -->
+    <section id="view-quiz" class="hidden max-w-xl mx-auto">
+      <div id="quiz-result-box" class="hidden p-8 rounded-3xl border text-center theme-card">
+        <div class="w-16 h-16 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="award" class="w-9 h-9"></i>
+        </div>
+        <h2 class="text-2xl font-extrabold mb-1">Kuis Selesai!</h2>
+        <p style="color: var(--subtext);" class="text-sm mb-6">Berikut hasil latihan Kanji N5 Anda</p>
+
+        <div style="background: var(--primary-dark);" class="inline-block px-8 py-4 rounded-2xl text-white mb-6">
+          <p class="text-xs uppercase tracking-wider text-sky-200 font-semibold">Skor Akhir</p>
+          <p id="quiz-final-score" class="text-4xl font-extrabold mt-1">0 / 10</p>
+        </div>
+
+        <div>
+          <button
+            id="btn-restart-quiz"
+            type="button"
+            style="background: var(--primary-dark);"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl hover:opacity-90 text-white font-bold text-sm transition-all"
+          >
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>Mulai Kuis Baru</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-active-box" class="p-6 sm:p-8 rounded-3xl border theme-card">
+        <div class="flex items-center justify-between text-xs font-bold mb-4">
+          <span id="quiz-progress-badge" style="background: var(--primary-light); color: var(--primary);" class="px-3 py-1 rounded-full">Soal 1 / 10</span>
+          <span id="quiz-score-badge" class="text-emerald-500">Skor: 0</span>
+        </div>
+
+        <div class="text-center my-6">
+          <div id="quiz-emoji" class="text-4xl mb-3 select-none">1️⃣</div>
+          <p style="color: var(--subtext);" class="text-xs uppercase tracking-widest font-semibold mb-2">Apa arti dari kanji berikut?</p>
+          <div class="flex items-center justify-center gap-2">
+            <h3 id="quiz-question-text" class="text-4xl sm:text-5xl font-extrabold font-jp">一</h3>
+            <button
+              id="btn-quiz-speak"
+              type="button"
+              class="p-2 rounded-full theme-audio-btn hover:opacity-85"
+              title="Dengar Pengucapan"
+            >
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <p id="quiz-reading-text" style="color: var(--subtext);" class="text-xs mt-1.5 font-mono">いち、ひと・つ (ichi, hitotsu)</p>
+        </div>
+
+        <div id="quiz-options-container" class="space-y-2.5 mt-6"></div>
+
+        <button
+          id="btn-quiz-next"
+          type="button"
+          style="background: var(--primary-dark);"
+          class="hidden w-full mt-5 py-3.5 px-4 rounded-2xl hover:opacity-90 text-white font-bold text-sm transition-all"
+        >
+          Soal Berikutnya
+        </button>
+      </div>
+    </section>
+
     <div class="footer-section">
       <div class="footer-title">Hubungi Pengembang &amp; Dukung Proyek Ini</div>
       <div class="footer-desc">Punya pertanyaan, kritik, saran, atau ingin memberikan dukungan donasi? Hubungi lewat tautan resmi berikut:</div>
@@ -1097,60 +810,13 @@
         &copy; 2026 Vorst Cavry &bull; Modul Pembelajaran Interaktif Bahasa Jepang
       </div>
     </div>
-  </div>
+  </main>
 
   <script>
-    // --- 1. SINKRONISASI TEMA OTOMATIS & INTEGRATIF ---
-    const themeBtn = document.getElementById('themeToggleBtn');
-    const themeIcon = document.getElementById('themeIcon');
-    const rootHtml = document.documentElement;
-    const bodyEl = document.body;
-
-    function applyThemeState(isLight) {
-      if (isLight) {
-        rootHtml.classList.add('light-theme');
-        if (bodyEl) bodyEl.classList.add('light-theme');
-        if (themeIcon) themeIcon.textContent = '☀️';
-        try { localStorage.setItem('theme_preference', 'light'); } catch (e) {}
-      } else {
-        rootHtml.classList.remove('light-theme');
-        if (bodyEl) bodyEl.classList.remove('light-theme');
-        if (themeIcon) themeIcon.textContent = '🌙';
-        try { localStorage.setItem('theme_preference', 'dark'); } catch (e) {}
-      }
-    }
-
-    function initTheme() {
-      let savedTheme = null;
-      try { savedTheme = localStorage.getItem('theme_preference'); } catch (e) {}
-
-      if (savedTheme === 'light' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) {
-        applyThemeState(true);
-      } else {
-        applyThemeState(false);
-      }
-    }
-
-    // Inisialisasi tema saat script dimuat
-    initTheme();
-
-    if (themeBtn) {
-      themeBtn.addEventListener('click', () => {
-        const isCurrentlyLight = rootHtml.classList.contains('light-theme') || (bodyEl && bodyEl.classList.contains('light-theme'));
-        applyThemeState(!isCurrentlyLight);
-      });
-    }
-
-    // Sinkronisasi otomatis jika tema diubah dari tab lain
-    window.addEventListener('storage', (event) => {
-      if (event.key === 'theme_preference') {
-        applyThemeState(event.newValue === 'light');
-      }
-    });
-
-    // --- 2. DATA KANJI MASTER N5 ---
+    // =========================================================================
+    // 1. DATABASE KANJI MASTER N5 (DINORMALISASI KE STRUKTUR VOCAB_DATA)
+    // =========================================================================
     const kanjiN5MasterData = [
-      // 1. ANGKA & BILANGAN
       { k: "一", rd: "いち、ひと・つ", romaji: "ichi, hitotsu", id: "Satu", cat: "ANGKA", mandatory: true, icon: "1️⃣", ex: "一人 (ひとり), 一月 (いちがつ)" },
       { k: "二", rd: "に、ふた・つ", romaji: "ni, futatsu", id: "Dua", cat: "ANGKA", mandatory: true, icon: "2️⃣", ex: "二人 (ふたり), 二月 (にがつ)" },
       { k: "三", rd: "さん、みっ・つ", romaji: "san, mittsu", id: "Tiga", cat: "ANGKA", mandatory: true, icon: "3️⃣", ex: "三人 (さんにん), 三日 (みっか)" },
@@ -1167,7 +833,6 @@
       { k: "円", rd: "えん、まる・い", romaji: "en, marui", id: "Yen, Lingkaran", cat: "ANGKA", mandatory: true, icon: "🪙", ex: "百円 (ひゃくえん), 円い (まるい)" },
       { k: "何", rd: "なに、なん", romaji: "nani, nan", id: "Apa", cat: "ANGKA", mandatory: true, icon: "❓", ex: "何時 (なんじ), 何人 (なんにん)" },
 
-      // 2. WAKTU & HARI
       { k: "日", rd: "ひ、にち、び、か", romaji: "hi, nichi, bi, ka", id: "Hari, Matahari", cat: "WAKTU", mandatory: true, icon: "☀️", ex: "日曜日 (にちようび), 毎日 (まいにち)" },
       { k: "月", rd: "つき、げつ、がつ", romaji: "tsuki, getsu, gatsu", id: "Bulan", cat: "WAKTU", mandatory: true, icon: "🌙", ex: "月曜日 (げつようび), 一月 (いちがつ)" },
       { k: "火", rd: "ひ、か", romaji: "hi, ka", id: "Api, Hari Selasa", cat: "WAKTU", mandatory: true, icon: "🔥", ex: "火曜日 (かようび), 火事 (かじ)" },
@@ -1196,7 +861,6 @@
       { k: "秋", rd: "あき、しゅう", romaji: "aki, shuu", id: "Musim Gugur", cat: "WAKTU", mandatory: false, icon: "🍁", ex: "秋祭り (あきまつり), 晩秋 (ばんしゅう)" },
       { k: "冬", rd: "ふゆ、とう", romaji: "fuyu, tou", id: "Musim Dingin", cat: "WAKTU", mandatory: false, icon: "⛄", ex: "冬休み (ふゆやすみ), 春夏秋冬 (しゅんかしゅうとう)" },
 
-      // 3. ARAH & POSISI
       { k: "上", rd: "うえ、じょう", romaji: "ue, jou", id: "Atas, Naik", cat: "ARAH", mandatory: true, icon: "⬆️", ex: "机の上 (つくえのうえ), 上手 (じょうず)" },
       { k: "下", rd: "した、か、げ", romaji: "shita, ka, ge", id: "Bawah, Turun", cat: "ARAH", mandatory: true, icon: "⬇️", ex: "地下鉄 (ちかてつ), 下手 (へた)" },
       { k: "左", rd: "ひだり、さ", romaji: "hidari, sa", id: "Kiri", cat: "ARAH", mandatory: true, icon: "⬅️", ex: "左手 (ひだりて), 左側 (ひだりがわ)" },
@@ -1213,7 +877,6 @@
       { k: "近", rd: "ちか・い、きん", romaji: "chikai, kin", id: "Dekat", cat: "ARAH", mandatory: false, icon: "📍", ex: "近く (ちかく), 近所 (きんじょ)" },
       { k: "遠", rd: "とお・い、えん", romaji: "tooi, en", id: "Jauh", cat: "ARAH", mandatory: false, icon: "🔭", ex: "遠い (とおい), 遠慮 (えんりょ)" },
 
-      // 4. MANUSIA & TUBUH
       { k: "人", rd: "ひと、じん、にん", romaji: "hito, jin, nin", id: "Orang, Manusia", cat: "MANUSIA", mandatory: true, icon: "👤", ex: "日本人 (にほんじん), 三人 (さんにん)" },
       { k: "男", rd: "おとこ、だん", romaji: "otoko, dan", id: "Laki-laki", cat: "MANUSIA", mandatory: true, icon: "👨", ex: "男の子 (おとこのこ), 男性 (だんせい)" },
       { k: "女", rd: "おんな、じょ", romaji: "onna, jo", id: "Perempuan", cat: "MANUSIA", mandatory: true, icon: "👩", ex: "女の子 (おんなのこ), 女性 (じょせい)" },
@@ -1238,7 +901,6 @@
       { k: "顔", rd: "かお、がん", romaji: "kao, gan", id: "Wajah", cat: "MANUSIA", mandatory: false, icon: "🙂", ex: "顔 (かお), 笑顔 (えがお)" },
       { k: "心", rd: "こころ、しん", romaji: "kokoro, shin", id: "Hati, Pikiran", cat: "MANUSIA", mandatory: false, icon: "❤️", ex: "安心 (あんしん), 心配 (しんぱい)" },
 
-      // 5. ALAM & LINGKUNGAN
       { k: "山", rd: "やま、さん", romaji: "yama, san", id: "Gunung", cat: "ALAM", mandatory: true, icon: "⛰️", ex: "富士山 (ふじさん), 山 (やま)" },
       { k: "川", rd: "かわ、がわ、せん", romaji: "kawa, gawa, sen", id: "Sungai", cat: "ALAM", mandatory: true, icon: "🏞️", ex: "川 (かわ), 小川 (おがわ)" },
       { k: "田", rd: "た、でん", romaji: "ta, den", id: "Sawah", cat: "ALAM", mandatory: true, icon: "🌾", ex: "田んぼ (たんぼ), 田中 (たなか)" },
@@ -1272,7 +934,6 @@
       { k: "屋", rd: "や、おく", romaji: "ya, oku", id: "Atap, Toko", cat: "ALAM", mandatory: false, icon: "🏪", ex: "本屋 (ほんや), 部屋 (へや)" },
       { k: "家", rd: "いえ、や、か", romaji: "ie, ya, ka", id: "Rumah, Keluarga", cat: "ALAM", mandatory: false, icon: "🏠", ex: "家族 (かぞく), 家内 (かない)" },
 
-      // 6. KATA KERJA (VERBA)
       { k: "行", rd: "い・く、こう、ぎょう", romaji: "iku, kou, gyou", id: "Pergi, Melaksanakan", cat: "VERBA", mandatory: true, icon: "🚶", ex: "行く (いく), 旅行 (りょこう)" },
       { k: "来", rd: "く・る、らい", romaji: "kuru, rai", id: "Datang", cat: "VERBA", mandatory: true, icon: "🏃", ex: "来る (くる), 来年 (らいねん)" },
       { k: "帰", rd: "かえ・る、き", romaji: "kaeru, ki", id: "Pulang, Kembali", cat: "VERBA", mandatory: true, icon: "🏠", ex: "帰る (かえる), 帰国 (きこく)" },
@@ -1312,7 +973,6 @@
       { k: "起", rd: "お・きる、き", romaji: "okiru, ki", id: "Bangun", cat: "VERBA", mandatory: false, icon: "⏰", ex: "起きる (おきる), 早起き (はやおき)" },
       { k: "寝", rd: "ね・る、しん", romaji: "neru, shin", id: "Tidur", cat: "VERBA", mandatory: false, icon: "🛌", ex: "寝る (ねる), 寝坊 (ねぼう)" },
 
-      // 7. KATA SIFAT & UKURAN (ADJEKTIVA)
       { k: "大", rd: "おお・きい、だい、たい", romaji: "ookii, dai, tai", id: "Besar", cat: "ADJEKTIVA", mandatory: true, icon: "🐘", ex: "大きい (おおきい), 大学 (だいがく)" },
       { k: "小", rd: "ちい・さい、しょう", romaji: "chiisai, shou", id: "Kecil", cat: "ADJEKTIVA", mandatory: true, icon: "🐭", ex: "小さい (ちいさい), 小学校 (しょうがっこう)" },
       { k: "高", rd: "たか・い、こう", romaji: "takai, kou", id: "Tinggi, Mahal", cat: "ADJEKTIVA", mandatory: true, icon: "🗼", ex: "高い (たかい), 高校 (こうこう)" },
@@ -1336,227 +996,869 @@
       { k: "広", rd: "ひろ・い、こう", romaji: "hiroi, kou", id: "Luas", cat: "ADJEKTIVA", mandatory: false, icon: "🏟️", ex: "広い (ひろい), 広島 (ひろしま)" }
     ];
 
-    let currentPriorityFilter = "ALL";
-    let currentCategoryFilter = "ALL";
-    let filteredKanjiList = [...kanjiN5MasterData];
-    let currentFlashIndex = 0;
-    let currentViewMode = 'flip';
+    const CATEGORY_META = [
+      { key: 'MANDATORY', label: '⭐ Wajib N5' },
+      { key: 'ANGKA', label: '🔢 Angka' },
+      { key: 'WAKTU', label: '📅 Waktu' },
+      { key: 'ARAH', label: '🧭 Arah' },
+      { key: 'MANUSIA', label: '👥 Manusia' },
+      { key: 'ALAM', label: '🌲 Alam & Kota' },
+      { key: 'VERBA', label: '⚡ Kata Kerja' },
+      { key: 'ADJEKTIVA', label: '🎨 Kata Sifat' }
+    ];
 
-    function initKanjiApp() {
-      applyKanjiFilter();
+    const VOCAB_DATA = kanjiN5MasterData.map((item, idx) => ({
+      id: idx + 1,
+      bab: item.cat,
+      mandatory: item.mandatory,
+      jp: item.k,
+      r: item.rd,
+      romaji: item.romaji,
+      arti: item.id,
+      ex: item.ex,
+      icon: item.icon || '📘'
+    }));
+
+    function getCategoryLabel(key) {
+      const found = CATEGORY_META.find((c) => c.key === key);
+      return found ? found.label : key;
     }
 
-    function setPriorityFilter(priorityKey, btn) {
-      currentPriorityFilter = priorityKey;
-      document.getElementById('btnFilterAll').className = `btn-priority ${priorityKey === 'ALL' ? 'all-active' : ''}`;
-      document.getElementById('btnFilterMandatory').className = `btn-priority ${priorityKey === 'MANDATORY' ? 'active' : ''}`;
-      applyKanjiFilter();
-    }
-
-    function setCategoryFilter(categoryKey, btn) {
-      currentCategoryFilter = categoryKey;
-      document.querySelectorAll('.btn-cat').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      applyKanjiFilter();
-    }
-
-    function handleSearch() {
-      applyKanjiFilter();
-    }
-
-    function switchViewMode(mode) {
-      currentViewMode = mode;
-      document.getElementById('btnModeFlip').classList.toggle('active', mode === 'flip');
-      document.getElementById('btnModeFlex').classList.toggle('active', mode === 'flex');
-      document.getElementById('btnModeList').classList.toggle('active', mode === 'list');
-
-      document.getElementById('flipModeView').style.display = (mode === 'flip') ? 'flex' : 'none';
-      document.getElementById('flexModeSection').style.display = (mode === 'flex') ? 'block' : 'none';
-      document.getElementById('listModeView').style.display = (mode === 'list') ? 'grid' : 'none';
-    }
-
-    function applyKanjiFilter() {
-      const query = document.getElementById('searchInput').value.toLowerCase().trim();
-      
-      filteredKanjiList = kanjiN5MasterData.filter(item => {
-        const matchPriority = (currentPriorityFilter === "ALL") || (item.mandatory === true);
-        const matchCategory = (currentCategoryFilter === "ALL") || (item.cat === currentCategoryFilter);
-        const matchQuery = !query || 
-                           item.k.toLowerCase().includes(query) || 
-                           item.rd.toLowerCase().includes(query) || 
-                           item.romaji.toLowerCase().includes(query) || 
-                           item.id.toLowerCase().includes(query) || 
-                           item.ex.toLowerCase().includes(query);
-        return matchPriority && matchCategory && matchQuery;
-      });
-
-      currentFlashIndex = 0;
-      updateFlashcardDisplay();
-      renderFlexView();
-      renderListView();
-    }
-
-    // --- LOGIKA FLIP CARD TUNGGAL ---
-    function toggleCardFlip() {
-      const card = document.getElementById('flipCardInner');
-      card.classList.toggle('is-flipped');
-    }
-
-    function updateFlashcardDisplay() {
-      const card = document.getElementById('flipCardInner');
-      card.classList.remove('is-flipped');
-
-      if (filteredKanjiList.length === 0) {
-        document.getElementById('flipFrontKanji').innerText = "無";
-        document.getElementById('flipFrontPriorityBadge').style.display = "none";
-        document.getElementById('flipBackMeaning').innerText = "Kanji Tidak Ditemukan";
-        document.getElementById('flipBackReading').innerText = "-";
-        document.getElementById('flipBackRomaji').innerText = "";
-        document.getElementById('flipBackExample').innerText = "Coba gunakan kata kunci pencarian lain";
-        document.getElementById('flipBackPriorityBadge').style.display = "none";
-        document.getElementById('flipCounterText').innerText = "0 dari 0 Kartu";
-        return;
+    // =========================================================================
+    // 2. STATE APLIKASI & PENYIMPANAN LOKAL
+    // =========================================================================
+    function getInitialDarkMode() {
+      try {
+        const savedTheme = localStorage.getItem('theme_preference');
+        if (savedTheme === 'light') return false;
+        if (savedTheme === 'dark') return true;
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          return false;
+        }
+      } catch (e) {
+        console.error('Gagal membaca preferensi tema:', e);
       }
-
-      const item = filteredKanjiList[currentFlashIndex];
-      
-      // Sisi Depan
-      document.getElementById('flipFrontKanji').innerText = item.k;
-      const frontBadge = document.getElementById('flipFrontPriorityBadge');
-      frontBadge.style.display = "inline-block";
-      frontBadge.className = item.mandatory ? 'badge-mandatory' : 'badge-support';
-      frontBadge.innerText = item.mandatory ? '⭐ WAJIB' : '📘 PENDUKUNG';
-
-      // Sisi Belakang
-      document.getElementById('flipBackMeaning').innerText = item.id;
-      document.getElementById('flipBackReading').innerText = item.rd;
-      document.getElementById('flipBackRomaji').innerText = item.romaji;
-      document.getElementById('flipBackExample').innerText = `Contoh: ${item.ex}`;
-      const backBadge = document.getElementById('flipBackPriorityBadge');
-      backBadge.style.display = "inline-block";
-      backBadge.className = item.mandatory ? 'badge-mandatory' : 'badge-support';
-      backBadge.innerText = item.mandatory ? '⭐ WAJIB' : '📘 PENDUKUNG';
-
-      document.getElementById('flipCounterText').innerText = `Kartu ${currentFlashIndex + 1} dari ${filteredKanjiList.length}`;
+      return true;
     }
 
-    function navigateFlashcard(step) {
-      if (filteredKanjiList.length === 0) return;
-      currentFlashIndex += step;
-      if (currentFlashIndex < 0) currentFlashIndex = filteredKanjiList.length - 1;
-      if (currentFlashIndex >= filteredKanjiList.length) currentFlashIndex = 0;
-      updateFlashcardDisplay();
-    }
+    const state = {
+      activeTab: 'flip',
+      darkMode: getInitialDarkMode(),
+      showKanji: true,
+      hideReading: false,
+      hideEmoji: JSON.parse(localStorage.getItem('kanji_n5_hide_emoji') || 'false'),
+      selectedBab: 'ALL',
+      flipSelectedBabs: [],
+      filterStatus: 'ALL',
+      searchQuery: '',
+      masteredIds: JSON.parse(localStorage.getItem('kanji_n5_mastered') || '[]'),
+      currentIndex: 0,
+      isFlipped: false,
+      shuffledOrder: null,
+      quizQuestions: [],
+      quizIndex: 0,
+      quizScore: 0,
+      selectedOption: null,
+      quizFinished: false
+    };
 
-    function shuffleCurrentList() {
-      if (filteredKanjiList.length <= 1) return;
-      for (let i = filteredKanjiList.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [filteredKanjiList[i], filteredKanjiList[j]] = [filteredKanjiList[j], filteredKanjiList[i]];
+    function saveMastered() {
+      try {
+        localStorage.setItem('kanji_n5_mastered', JSON.stringify(state.masteredIds));
+      } catch (e) {
+        console.error('Gagal menyimpan progres hafalan:', e);
       }
-      currentFlashIndex = 0;
-      updateFlashcardDisplay();
-      renderFlexView();
-      renderListView();
     }
 
-    function playCurrentFlashVoice() {
-      if (filteredKanjiList.length === 0) return;
-      playAudioVoice(filteredKanjiList[currentFlashIndex].k);
-    }
-
-    // --- LOGIKA MODE FLEKSIBEL (GRID MULTI FLIP) ---
-    function renderFlexView() {
-      const container = document.getElementById('flexModeView');
-      const countEl = document.getElementById('flexTotalText');
-      container.innerHTML = '';
-      countEl.innerText = `Menampilkan ${filteredKanjiList.length} Kanji`;
-
-      if (filteredKanjiList.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <div style="font-size: 2rem; margin-bottom: 8px;">🔍</div>
-            <p style="font-weight: 700;">Kanji tidak ditemukan</p>
-          </div>
-        `;
-        return;
+    function savePreferences() {
+      try {
+        localStorage.setItem('theme_preference', state.darkMode ? 'dark' : 'light');
+        localStorage.setItem('kanji_n5_hide_emoji', JSON.stringify(state.hideEmoji));
+      } catch (e) {
+        console.error('Gagal menyimpan preferensi:', e);
       }
-
-      filteredKanjiList.forEach(item => {
-        const card = document.createElement('div');
-        card.className = `flex-card ${item.mandatory ? 'is-must' : ''}`;
-        card.onclick = () => card.classList.toggle('flipped');
-
-        card.innerHTML = `
-          <div class="flex-card-inner">
-            <div class="flex-card-front">
-              ${item.mandatory ? '<div class="flex-tag-must">⭐ Wajib N5</div>' : ''}
-              <div class="flex-kanji-char">${item.k}</div>
-              <div class="flex-hint-tap">Ketuk balik 🔄</div>
-            </div>
-            <div class="flex-card-back">
-              <div class="flex-visual-icon">${item.icon || '📖'}</div>
-              <div class="flex-hiragana">${item.rd}</div>
-              <div class="flex-romaji">${item.romaji}</div>
-              <div class="flex-meaning">${item.id}</div>
-            </div>
-          </div>
-        `;
-        container.appendChild(card);
-      });
     }
 
-    // --- LOGIKA DAFTAR GRID KAMUS ---
-    function renderListView() {
-      const container = document.getElementById('listModeView');
-      container.innerHTML = '';
-
-      if (filteredKanjiList.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <div style="font-size: 2rem; margin-bottom: 8px;">🔍</div>
-            <p style="font-weight: 700;">Kanji tidak ditemukan</p>
-          </div>
-        `;
-        return;
-      }
-
-      filteredKanjiList.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'vocab-card';
-        card.innerHTML = `
-          <div class="vocab-top">
-            <div class="vocab-mini-illus">${item.k}</div>
-            <div class="vocab-text-group">
-              <div class="vocab-jp">${item.k}</div>
-              <div class="vocab-reading-mini">${item.rd} &bull; <i>${item.romaji}</i></div>
-              <div class="vocab-id">${item.id}</div>
-              <div class="vocab-examples-mini">${item.ex}</div>
-            </div>
-          </div>
-          <div class="vocab-bottom">
-            <div style="display:flex; align-items:center; gap:4px;">
-              <span class="${item.mandatory ? 'badge-mandatory' : 'badge-support'}">${item.mandatory ? '⭐ WAJIB' : '📘 PENDUKUNG'}</span>
-              <span class="tag-category">${item.cat}</span>
-            </div>
-            <button class="btn-audio-mini" onclick="playAudioVoice('${item.k}')">🔊 Dengar</button>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    function playAudioVoice(text) {
+    function speakJapanese(text, e) {
+      if (e) e.stopPropagation();
+      const cleanText = text.replace(/・/g, '').replace(/\./g, '').replace(/-/g, '').split('、')[0].trim();
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
+        const utterance = new SpeechSynthesisUtterance(cleanText);
         utterance.lang = 'ja-JP';
         utterance.rate = 0.85;
         window.speechSynthesis.speak(utterance);
       }
     }
 
-    window.onload = initKanjiApp;
+    function toggleMastered(id, e) {
+      if (e) e.stopPropagation();
+      const idx = state.masteredIds.indexOf(id);
+      if (idx > -1) {
+        state.masteredIds.splice(idx, 1);
+      } else {
+        state.masteredIds.push(id);
+      }
+      saveMastered();
+      renderAll();
+    }
+
+    // =========================================================================
+    // 3. FILTER & PENGOLAHAN DATA
+    // =========================================================================
+    function matchesCategoryFilter(item, filterKey) {
+      if (!filterKey || filterKey === 'ALL') return true;
+      if (filterKey === 'MANDATORY') return item.mandatory === true;
+      return item.bab === filterKey;
+    }
+
+    function getFilteredVocab(mode = state.activeTab) {
+      return VOCAB_DATA.filter((item) => {
+        let matchBab = true;
+        if (mode === 'flip') {
+          if (state.flipSelectedBabs.length > 0) {
+            matchBab = state.flipSelectedBabs.some((key) => matchesCategoryFilter(item, key));
+          } else {
+            matchBab = matchesCategoryFilter(item, state.selectedBab);
+          }
+        } else {
+          matchBab = matchesCategoryFilter(item, state.selectedBab);
+        }
+
+        const isMastered = state.masteredIds.includes(item.id);
+        const matchStatus =
+          state.filterStatus === 'ALL' ||
+          (state.filterStatus === 'MASTERED' && isMastered) ||
+          (state.filterStatus === 'UNMASTERED' && !isMastered);
+
+        const q = state.searchQuery.trim().toLowerCase();
+        const matchQuery =
+          !q ||
+          item.jp.toLowerCase().includes(q) ||
+          item.r.toLowerCase().includes(q) ||
+          item.romaji.toLowerCase().includes(q) ||
+          item.arti.toLowerCase().includes(q) ||
+          item.ex.toLowerCase().includes(q);
+
+        return matchBab && matchStatus && matchQuery;
+      });
+    }
+
+    function getDeckCards() {
+      const filtered = getFilteredVocab('flip');
+      if (!state.shuffledOrder) return filtered;
+      const mapById = new Map(filtered.map((item) => [item.id, item]));
+      const ordered = state.shuffledOrder.map((id) => mapById.get(id)).filter(Boolean);
+      const existingIds = new Set(ordered.map((i) => i.id));
+      const remaining = filtered.filter((i) => !existingIds.has(i.id));
+      return [...ordered, ...remaining];
+    }
+
+    // =========================================================================
+    // 4. LOGIKA KUIS
+    // =========================================================================
+    function generateQuiz() {
+      const filtered = getFilteredVocab('quiz');
+      const sourcePool = filtered.length >= 4 ? filtered : VOCAB_DATA;
+      const shuffledPool = [...sourcePool].sort(() => Math.random() - 0.5);
+      const totalQuestions = Math.min(10, shuffledPool.length);
+      const selectedItems = shuffledPool.slice(0, totalQuestions);
+
+      state.quizQuestions = selectedItems.map((target) => {
+        const distractors = VOCAB_DATA.filter((v) => v.id !== target.id)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3);
+        const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+        return { question: target, options };
+      });
+
+      state.quizIndex = 0;
+      state.quizScore = 0;
+      state.selectedOption = null;
+      state.quizFinished = false;
+      renderQuiz();
+    }
+
+    // =========================================================================
+    // 5. FUNGSI RENDER UI
+    // =========================================================================
+    function renderHeaderAndControls() {
+      const htmlEl = document.documentElement;
+      const bodyEl = document.body;
+      const iconText = state.darkMode ? '🌙' : '☀️';
+      if (state.darkMode) {
+        htmlEl.classList.add('dark');
+        htmlEl.classList.remove('light-theme');
+        if (bodyEl) bodyEl.classList.remove('light-theme');
+      } else {
+        htmlEl.classList.remove('dark');
+        htmlEl.classList.add('light-theme');
+        if (bodyEl) bodyEl.classList.add('light-theme');
+      }
+      document.querySelectorAll('.theme-icon-display').forEach((el) => {
+        el.textContent = iconText;
+      });
+
+      const totalCount = VOCAB_DATA.length;
+      const masteredCount = state.masteredIds.length;
+      const pct = Math.round((masteredCount / totalCount) * 100);
+      document.getElementById('mastered-badge').textContent = `Hafal: ${masteredCount}/${totalCount} (${pct}%)`;
+
+      ['flip', 'dictionary', 'quiz'].forEach((tab) => {
+        const btn = document.getElementById(`tab-${tab}`);
+        if (state.activeTab === tab) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+        const view = document.getElementById(`view-${tab}`);
+        if (state.activeTab === tab) {
+          view.classList.remove('hidden');
+        } else {
+          view.classList.add('hidden');
+        }
+      });
+
+      const btnKanji = document.getElementById('btn-toggle-kanji');
+      const labelKanji = document.getElementById('label-kanji');
+      if (state.showKanji) {
+        btnKanji.style.background = 'var(--primary-light)';
+        btnKanji.style.borderColor = 'var(--primary)';
+        btnKanji.style.color = 'var(--primary)';
+        labelKanji.textContent = 'Kanji: Aktif';
+      } else {
+        btnKanji.style.background = 'var(--card-bg)';
+        btnKanji.style.borderColor = 'var(--border)';
+        btnKanji.style.color = 'var(--subtext)';
+        labelKanji.textContent = 'Bacaan Saja';
+      }
+
+      const btnReading = document.getElementById('btn-toggle-reading');
+      const iconReading = document.getElementById('icon-reading');
+      if (state.hideReading) {
+        btnReading.style.background = 'rgba(167, 139, 250, 0.16)';
+        btnReading.style.borderColor = 'var(--purple)';
+        btnReading.style.color = 'var(--purple)';
+        iconReading.setAttribute('data-lucide', 'eye-off');
+      } else {
+        btnReading.style.background = 'var(--card-bg)';
+        btnReading.style.borderColor = 'var(--border)';
+        btnReading.style.color = 'var(--subtext)';
+        iconReading.setAttribute('data-lucide', 'eye');
+      }
+
+      const btnEmoji = document.getElementById('btn-toggle-emoji');
+      const labelEmoji = document.getElementById('label-emoji');
+      if (state.hideEmoji) {
+        btnEmoji.style.background = 'rgba(244, 63, 94, 0.15)';
+        btnEmoji.style.borderColor = '#f43f5e';
+        btnEmoji.style.color = '#f43f5e';
+        labelEmoji.textContent = 'Tanpa Emoji: ON';
+      } else {
+        btnEmoji.style.background = 'var(--card-bg)';
+        btnEmoji.style.borderColor = 'var(--border)';
+        btnEmoji.style.color = 'var(--subtext)';
+        labelEmoji.textContent = 'Tanpa Emoji';
+      }
+
+      const flipBabSelector = document.getElementById('flip-bab-selector-card');
+      if (state.activeTab === 'flip') {
+        flipBabSelector.classList.remove('hidden');
+      } else {
+        flipBabSelector.classList.add('hidden');
+      }
+
+      const orderControls = document.getElementById('flip-order-controls');
+      const btnShuffle = document.getElementById('btn-shuffle');
+      const btnResetOrder = document.getElementById('btn-reset-order');
+      if (state.activeTab === 'flip') {
+        orderControls.classList.remove('hidden');
+        if (state.shuffledOrder) {
+          btnShuffle.style.background = 'rgba(167, 139, 250, 0.16)';
+          btnShuffle.style.borderColor = 'var(--purple)';
+          btnShuffle.style.color = 'var(--purple)';
+          btnResetOrder.style.background = 'var(--card-bg)';
+          btnResetOrder.style.borderColor = 'var(--border)';
+          btnResetOrder.style.color = 'var(--text)';
+          btnResetOrder.classList.remove('hidden');
+        } else {
+          btnShuffle.style.background = 'var(--card-bg)';
+          btnShuffle.style.borderColor = 'var(--border)';
+          btnShuffle.style.color = 'var(--subtext)';
+          btnResetOrder.classList.add('hidden');
+        }
+      } else {
+        orderControls.classList.add('hidden');
+      }
+    }
+
+    function renderFlipBabChips() {
+      const container = document.getElementById('flip-bab-chips');
+      const label = document.getElementById('flip-bab-selector-label');
+      const btnClear = document.getElementById('btn-flip-clear-babs');
+
+      if (state.flipSelectedBabs.length === 0) {
+        label.textContent = state.selectedBab === 'ALL'
+          ? 'Pilih Kategori untuk Mode Flip (Semua Kategori)'
+          : `Pilih Kategori untuk Mode Flip (${getCategoryLabel(state.selectedBab)})`;
+        btnClear.classList.add('hidden');
+      } else {
+        const names = state.flipSelectedBabs.map((k) => getCategoryLabel(k));
+        label.textContent = `Kategori Terpilih: ${names.join(', ')}`;
+        btnClear.classList.remove('hidden');
+      }
+
+      container.innerHTML = '';
+      CATEGORY_META.forEach((cat) => {
+        const isActive = state.flipSelectedBabs.includes(cat.key);
+        const count = VOCAB_DATA.filter((v) => matchesCategoryFilter(v, cat.key)).length;
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.textContent = `${cat.label} (${count})`;
+        if (isActive) {
+          chip.style.background = 'var(--primary-dark)';
+          chip.style.color = '#ffffff';
+          chip.style.borderColor = 'var(--primary)';
+        } else {
+          chip.style.background = 'var(--btn-chap-bg)';
+          chip.style.color = 'var(--btn-chap-text)';
+          chip.style.borderColor = 'var(--btn-chap-border)';
+        }
+        chip.className = 'shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold border transition-all hover:-translate-y-0.5';
+        chip.addEventListener('click', () => {
+          const idx = state.flipSelectedBabs.indexOf(cat.key);
+          if (idx > -1) {
+            state.flipSelectedBabs.splice(idx, 1);
+          } else {
+            state.flipSelectedBabs.push(cat.key);
+          }
+          state.currentIndex = 0;
+          state.isFlipped = false;
+          renderAll();
+        });
+        container.appendChild(chip);
+      });
+    }
+
+    function renderFlipCard() {
+      renderFlipBabChips();
+      const deck = getDeckCards();
+      const emptyBox = document.getElementById('flip-empty');
+      const contentBox = document.getElementById('flip-content');
+
+      if (deck.length === 0) {
+        emptyBox.classList.remove('hidden');
+        contentBox.classList.add('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      contentBox.classList.remove('hidden');
+
+      if (state.currentIndex >= deck.length) state.currentIndex = 0;
+      const card = deck[state.currentIndex];
+      const isMastered = state.masteredIds.includes(card.id);
+
+      document.getElementById('flip-counter').textContent = `Kartu ${state.currentIndex + 1} dari ${deck.length}`;
+      const catTag = `${card.bab}${card.mandatory ? ' • ⭐ WAJIB' : ''}`;
+      document.getElementById('flip-bab-badge').textContent = catTag;
+      document.getElementById('card-back-bab').textContent = catTag;
+
+      const inner = document.getElementById('flashcard-inner');
+      if (state.isFlipped) {
+        inner.classList.add('rotate-y-180');
+      } else {
+        inner.classList.remove('rotate-y-180');
+      }
+
+      const btnMastered = document.getElementById('btn-card-mastered');
+      const iconMastered = document.getElementById('icon-card-mastered');
+      const labelMastered = document.getElementById('label-card-mastered');
+      if (isMastered) {
+        btnMastered.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all bg-emerald-500/15 text-emerald-500 border border-emerald-500/40';
+        iconMastered.setAttribute('data-lucide', 'check-circle-2');
+        labelMastered.textContent = 'Sudah Hafal';
+      } else {
+        btnMastered.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all theme-tag-bab';
+        iconMastered.setAttribute('data-lucide', 'circle');
+        labelMastered.textContent = 'Tandai Hafal';
+      }
+
+      const frontEmoji = document.getElementById('card-front-emoji');
+      const backEmoji = document.getElementById('card-back-emoji');
+      if (state.hideEmoji) {
+        frontEmoji.classList.add('hidden');
+        backEmoji.classList.add('hidden');
+      } else {
+        frontEmoji.classList.remove('hidden');
+        backEmoji.classList.remove('hidden');
+        frontEmoji.textContent = card.icon;
+        backEmoji.textContent = card.icon;
+      }
+
+      document.getElementById('card-front-main').textContent = state.showKanji ? card.jp : card.r;
+      const readingBox = document.getElementById('card-front-reading-box');
+      const kanaEl = document.getElementById('card-front-kana');
+      const romajiEl = document.getElementById('card-front-romaji');
+
+      if (state.hideReading) {
+        readingBox.classList.add('hidden');
+      } else {
+        readingBox.classList.remove('hidden');
+        if (state.showKanji && card.jp !== card.r) {
+          kanaEl.classList.remove('hidden');
+          kanaEl.textContent = card.r;
+        } else {
+          kanaEl.classList.add('hidden');
+        }
+        romajiEl.textContent = card.romaji;
+      }
+
+      document.getElementById('card-back-arti').textContent = card.arti;
+      document.getElementById('card-back-example').textContent = card.ex;
+      document.getElementById('card-back-jp').textContent = card.jp;
+      document.getElementById('card-back-sub').textContent = `${card.r} • ${card.romaji}`;
+    }
+
+    function renderDictionary() {
+      const list = getFilteredVocab('dictionary');
+      document.getElementById('dict-count-label').textContent = `Menampilkan ${list.length} kanji`;
+
+      const emptyBox = document.getElementById('dict-empty');
+      const grid = document.getElementById('dict-grid');
+
+      if (list.length === 0) {
+        emptyBox.classList.remove('hidden');
+        grid.innerHTML = '';
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      grid.innerHTML = list
+        .map((item) => {
+          const isMastered = state.masteredIds.includes(item.id);
+          const cardStyle = isMastered
+            ? 'border-color: #10b981; background: var(--card-bg);'
+            : '';
+
+          const emojiHtml = state.hideEmoji
+            ? ''
+            : `<span class="text-xl select-none theme-mini-illus w-10 h-10 rounded-xl flex items-center justify-center shrink-0">${item.icon}</span>`;
+
+          const readingHtml = state.hideReading
+            ? ''
+            : `<p style="color: var(--primary);" class="text-xs mb-1.5 font-semibold">
+                 ${state.showKanji && item.jp !== item.r ? `${item.r} • ` : ''}<span class="font-mono">${item.romaji}</span>
+               </p>`;
+
+          const masteredBtnClass = isMastered
+            ? 'text-emerald-500 bg-emerald-500/15'
+            : 'theme-tag-bab';
+
+          const masteredIcon = isMastered ? 'check-circle-2' : 'circle';
+          const badgeHtml = item.mandatory
+            ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-500 border border-amber-500/30">⭐ WAJIB</span>`
+            : '';
+
+          return `
+            <div style="${cardStyle}" class="p-4 rounded-2xl border theme-card transition-all flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                  ${emojiHtml}
+                  <div>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded theme-tag-bab">${item.bab}</span>
+                      ${badgeHtml}
+                    </div>
+                    <h3 class="text-2xl font-extrabold leading-snug font-jp mt-1">${state.showKanji ? item.jp : item.r}</h3>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onclick="speakJapanese('${item.jp.replace(/'/g, "\\'")}', event)"
+                    class="p-2 rounded-xl transition-colors theme-audio-btn hover:opacity-85"
+                    title="Dengar Pengucapan"
+                  >
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="toggleMastered(${item.id}, event)"
+                    class="p-2 rounded-xl transition-colors ${masteredBtnClass}"
+                    title="${isMastered ? 'Sudah Hafal' : 'Tandai Hafal'}"
+                  >
+                    <i data-lucide="${masteredIcon}" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+              <div>
+                ${readingHtml}
+                <p style="color: var(--text);" class="text-xs sm:text-sm font-bold pt-2 border-t border-dashed border-[var(--border)]">
+                  ${item.arti}
+                </p>
+                <p style="color: var(--subtext);" class="text-[11px] mt-1 font-jp">
+                  ${item.ex}
+                </p>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderQuiz() {
+      const resultBox = document.getElementById('quiz-result-box');
+      const activeBox = document.getElementById('quiz-active-box');
+
+      if (state.quizQuestions.length === 0) return;
+
+      if (state.quizFinished) {
+        resultBox.classList.remove('hidden');
+        activeBox.classList.add('hidden');
+        document.getElementById('quiz-final-score').textContent = `${state.quizScore} / ${state.quizQuestions.length}`;
+        return;
+      }
+
+      resultBox.classList.add('hidden');
+      activeBox.classList.remove('hidden');
+
+      const currentQ = state.quizQuestions[state.quizIndex];
+      document.getElementById('quiz-progress-badge').textContent = `Soal ${state.quizIndex + 1} / ${state.quizQuestions.length}`;
+      document.getElementById('quiz-score-badge').textContent = `Skor: ${state.quizScore}`;
+
+      const emojiEl = document.getElementById('quiz-emoji');
+      if (state.hideEmoji) {
+        emojiEl.classList.add('hidden');
+      } else {
+        emojiEl.classList.remove('hidden');
+        emojiEl.textContent = currentQ.question.icon;
+      }
+
+      document.getElementById('quiz-question-text').textContent = state.showKanji
+        ? currentQ.question.jp
+        : currentQ.question.r;
+
+      const readingEl = document.getElementById('quiz-reading-text');
+      if (state.hideReading) {
+        readingEl.classList.add('hidden');
+      } else {
+        readingEl.classList.remove('hidden');
+        readingEl.textContent =
+          state.showKanji && currentQ.question.jp !== currentQ.question.r
+            ? `${currentQ.question.r} (${currentQ.question.romaji})`
+            : currentQ.question.romaji;
+      }
+
+      const optionsContainer = document.getElementById('quiz-options-container');
+      optionsContainer.innerHTML = '';
+
+      currentQ.options.forEach((opt) => {
+        const isAnswered = state.selectedOption !== null;
+        const isCorrect = opt.id === currentQ.question.id;
+        const isChosen = opt.id === state.selectedOption;
+
+        let btnStyle = 'border-color: var(--border); background: var(--bg); color: var(--text);';
+
+        if (isAnswered) {
+          if (isCorrect) {
+            btnStyle = 'background: rgba(16, 185, 129, 0.18); border-color: #10b981; color: #10b981;';
+          } else if (isChosen) {
+            btnStyle = 'background: rgba(244, 63, 94, 0.18); border-color: #f43f5e; color: #f43f5e;';
+          } else {
+            btnStyle = 'border-color: var(--border); background: var(--bg); color: var(--subtext); opacity: 0.6;';
+          }
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        btn.textContent = opt.arti;
+        btn.style.cssText = btnStyle;
+        btn.className = 'w-full text-left px-4 py-3.5 rounded-2xl border-2 text-sm font-semibold transition-all';
+        btn.addEventListener('click', () => {
+          if (state.selectedOption !== null) return;
+          state.selectedOption = opt.id;
+          if (opt.id === currentQ.question.id) {
+            state.quizScore += 1;
+            speakJapanese(currentQ.question.jp);
+          }
+          renderQuiz();
+        });
+        optionsContainer.appendChild(btn);
+      });
+
+      const btnNext = document.getElementById('btn-quiz-next');
+      if (state.selectedOption !== null) {
+        btnNext.classList.remove('hidden');
+        btnNext.textContent =
+          state.quizIndex + 1 < state.quizQuestions.length ? 'Soal Berikutnya' : 'Lihat Hasil Kuis';
+      } else {
+        btnNext.classList.add('hidden');
+      }
+    }
+
+    function renderAll() {
+      renderHeaderAndControls();
+      if (state.activeTab === 'flip') {
+        renderFlipCard();
+      } else if (state.activeTab === 'dictionary') {
+        renderDictionary();
+      } else if (state.activeTab === 'quiz') {
+        renderQuiz();
+      }
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 6. INISIALISASI & EVENT LISTENERS
+    // =========================================================================
+    function initApp() {
+      const babSelect = document.getElementById('bab-select');
+      CATEGORY_META.forEach((cat) => {
+        const count = VOCAB_DATA.filter((v) => matchesCategoryFilter(v, cat.key)).length;
+        const opt = document.createElement('option');
+        opt.value = cat.key;
+        opt.textContent = `${cat.label} (${count} kanji)`;
+        babSelect.appendChild(opt);
+      });
+
+      ['themeToggleBtn', 'themeToggleBtnMobile'].forEach((btnId) => {
+        const btn = document.getElementById(btnId);
+        if (btn) {
+          btn.addEventListener('click', () => {
+            state.darkMode = !state.darkMode;
+            savePreferences();
+            renderAll();
+          });
+        }
+      });
+
+      let lastScrollTop = 0;
+      const header = document.getElementById('mainHeader');
+      const scrollThreshold = 15;
+
+      window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+
+        if (currentScroll <= 10) {
+          header.classList.remove('header-hidden');
+          lastScrollTop = currentScroll;
+          return;
+        }
+
+        if (Math.abs(lastScrollTop - currentScroll) <= scrollThreshold) return;
+
+        if (currentScroll > lastScrollTop && currentScroll > 60) {
+          header.classList.add('header-hidden');
+        } else if (currentScroll < lastScrollTop) {
+          header.classList.remove('header-hidden');
+        }
+
+        lastScrollTop = currentScroll;
+      }, { passive: true });
+
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+          if (!localStorage.getItem('theme_preference')) {
+            state.darkMode = !e.matches;
+            renderAll();
+          }
+        });
+      }
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'theme_preference' && e.newValue) {
+          state.darkMode = e.newValue === 'dark';
+          renderAll();
+        }
+      });
+
+      window.addEventListener('focus', () => {
+        const latestDark = getInitialDarkMode();
+        if (state.darkMode !== latestDark) {
+          state.darkMode = latestDark;
+          renderAll();
+        }
+      });
+
+      ['flip', 'dictionary', 'quiz'].forEach((tab) => {
+        document.getElementById(`tab-${tab}`).addEventListener('click', () => {
+          state.activeTab = tab;
+          if (tab === 'quiz') {
+            generateQuiz();
+          }
+          renderAll();
+        });
+      });
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        state.currentIndex = 0;
+        state.isFlipped = false;
+        renderAll();
+      });
+
+      babSelect.addEventListener('change', (e) => {
+        state.selectedBab = e.target.value;
+        state.flipSelectedBabs = [];
+        state.currentIndex = 0;
+        state.isFlipped = false;
+        if (state.activeTab === 'quiz') generateQuiz();
+        renderAll();
+      });
+
+      document.getElementById('status-select').addEventListener('change', (e) => {
+        state.filterStatus = e.target.value;
+        state.currentIndex = 0;
+        state.isFlipped = false;
+        if (state.activeTab === 'quiz') generateQuiz();
+        renderAll();
+      });
+
+      document.getElementById('btn-toggle-kanji').addEventListener('click', () => {
+        state.showKanji = !state.showKanji;
+        renderAll();
+      });
+
+      document.getElementById('btn-toggle-reading').addEventListener('click', () => {
+        state.hideReading = !state.hideReading;
+        renderAll();
+      });
+
+      document.getElementById('btn-toggle-emoji').addEventListener('click', () => {
+        state.hideEmoji = !state.hideEmoji;
+        savePreferences();
+        renderAll();
+      });
+
+      document.getElementById('btn-shuffle').addEventListener('click', () => {
+        const filtered = getFilteredVocab('flip');
+        const ids = filtered.map((item) => item.id);
+        for (let i = ids.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [ids[i], ids[j]] = [ids[j], ids[i]];
+        }
+        state.shuffledOrder = ids;
+        state.currentIndex = 0;
+        state.isFlipped = false;
+        renderAll();
+      });
+
+      document.getElementById('btn-reset-order').addEventListener('click', () => {
+        state.shuffledOrder = null;
+        state.currentIndex = 0;
+        state.isFlipped = false;
+        renderAll();
+      });
+
+      document.getElementById('btn-flip-select-all').addEventListener('click', () => {
+        state.flipSelectedBabs = [];
+        state.selectedBab = 'ALL';
+        babSelect.value = 'ALL';
+        state.currentIndex = 0;
+        state.isFlipped = false;
+        renderAll();
+      });
+
+      document.getElementById('btn-flip-clear-babs').addEventListener('click', () => {
+        state.flipSelectedBabs = [];
+        state.currentIndex = 0;
+        state.isFlipped = false;
+        renderAll();
+      });
+
+      document.getElementById('flashcard-wrapper').addEventListener('click', () => {
+        state.isFlipped = !state.isFlipped;
+        renderFlipCard();
+        if (window.lucide) lucide.createIcons();
+      });
+
+      document.getElementById('btn-card-mastered').addEventListener('click', (e) => {
+        const deck = getDeckCards();
+        if (deck[state.currentIndex]) {
+          toggleMastered(deck[state.currentIndex].id, e);
+        }
+      });
+
+      document.getElementById('btn-card-speak-front').addEventListener('click', (e) => {
+        const deck = getDeckCards();
+        if (deck[state.currentIndex]) {
+          speakJapanese(deck[state.currentIndex].jp, e);
+        }
+      });
+
+      document.getElementById('btn-card-speak-back').addEventListener('click', (e) => {
+        const deck = getDeckCards();
+        if (deck[state.currentIndex]) {
+          speakJapanese(deck[state.currentIndex].jp, e);
+        }
+      });
+
+      const goNextCard = () => {
+        const deck = getDeckCards();
+        if (deck.length === 0) return;
+        state.isFlipped = false;
+        state.currentIndex = (state.currentIndex + 1) % deck.length;
+        renderFlipCard();
+        if (window.lucide) lucide.createIcons();
+      };
+
+      const goPrevCard = () => {
+        const deck = getDeckCards();
+        if (deck.length === 0) return;
+        state.isFlipped = false;
+        state.currentIndex = (state.currentIndex - 1 + deck.length) % deck.length;
+        renderFlipCard();
+        if (window.lucide) lucide.createIcons();
+      };
+
+      document.getElementById('btn-next-card').addEventListener('click', goNextCard);
+      document.getElementById('btn-prev-card').addEventListener('click', goPrevCard);
+
+      window.addEventListener('keydown', (e) => {
+        if (state.activeTab !== 'flip') return;
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          state.isFlipped = !state.isFlipped;
+          renderFlipCard();
+          if (window.lucide) lucide.createIcons();
+        } else if (e.code === 'ArrowRight') {
+          goNextCard();
+        } else if (e.code === 'ArrowLeft') {
+          goPrevCard();
+        }
+      });
+
+      document.getElementById('btn-quiz-speak').addEventListener('click', (e) => {
+        const currentQ = state.quizQuestions[state.quizIndex];
+        if (currentQ) speakJapanese(currentQ.question.jp, e);
+      });
+
+      document.getElementById('btn-quiz-next').addEventListener('click', () => {
+        if (state.quizIndex + 1 < state.quizQuestions.length) {
+          state.quizIndex += 1;
+          state.selectedOption = null;
+          renderQuiz();
+        } else {
+          state.quizFinished = true;
+          renderQuiz();
+        }
+        if (window.lucide) lucide.createIcons();
+      });
+
+      document.getElementById('btn-restart-quiz').addEventListener('click', () => {
+        generateQuiz();
+        if (window.lucide) lucide.createIcons();
+      });
+
+      renderAll();
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
 </html>
